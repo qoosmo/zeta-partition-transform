@@ -12,6 +12,9 @@ public import Mathlib.Data.Int.Lemmas
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 public import Mathlib.NumberTheory.LSeries.Positivity
 public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.NumberTheory.EulerProduct.Basic
+public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+public import Mathlib.RingTheory.Ideal.Int
 
 /-!
 # Chapter 1: Arithmetic of number fields
@@ -411,5 +414,350 @@ theorem dedekind_positive_real (σ : ℝ) (hσ : 1 < σ) :
   apply LSeries.positive (fun n ↦ by positivity)
   · simp [ideal_count_one]
   · exact h.trans_lt (by exact_mod_cast hσ)
+
+
+/-! ## Third milestone: multiplicativity and rational-prime Euler factors -/
+
+omit [NumberField K] in
+/-- Coprime natural numbers generate comaximal principal ideals. -/
+theorem coprime_integer_ideals (m n : ℕ) (h : m.Coprime n) :
+    (Ideal.span {(m : 𝓞 K)}) ⊔ (Ideal.span {(n : 𝓞 K)}) = ⊤ :=
+  (Ideal.sup_eq_top_iff_isCoprime _ _).mpr h.cast
+
+/-- The canonical two factors of an ideal of norm mn for coprime m,n. -/
+theorem ideal_coprime_split (I : Ideal (𝓞 K)) (m n : ℕ)
+    (hc : m.Coprime n) (hI : I.absNorm = m * n) :
+    (I ⊔ Ideal.span {(m : 𝓞 K)}) * (I ⊔ Ideal.span {(n : 𝓞 K)}) = I := by
+  let M := Ideal.span {(m : 𝓞 K)}
+  let N := Ideal.span {(n : 𝓞 K)}
+  have hMN : M ⊔ N = ⊤ := coprime_integer_ideals K m n hc
+  have hp : M * N ≤ I := by
+    dsimp [M, N]
+    rw [Ideal.span_singleton_mul_span_singleton, ← Nat.cast_mul, ← hI]
+    exact Ideal.span_singleton_absNorm_le I
+  change (I ⊔ M) * (I ⊔ N) = I
+  apply le_antisymm
+  · rw [Ideal.mul_sup, Ideal.sup_mul, Ideal.sup_mul]
+    exact sup_le (sup_le Ideal.mul_le_left Ideal.mul_le_right)
+      (sup_le Ideal.mul_le_left hp)
+  · calc
+      I = I * (M ⊔ N) := by rw [hMN, Ideal.mul_top]
+      _ = I * M ⊔ I * N := Ideal.mul_sup _ _ _
+      _ ≤ (I ⊔ M) * (I ⊔ N) :=
+        sup_le (by rw [mul_comm]; exact mul_le_mul' le_sup_right le_sup_left)
+          (mul_le_mul' le_sup_left le_sup_right)
+
+/-- The norm of each canonical factor is the corresponding integer. -/
+theorem ideal_coprime_split_norms (I : Ideal (𝓞 K)) (m n : ℕ)
+    (hm : 0 < m) (hn : 0 < n) (hc : m.Coprime n) (hI : I.absNorm = m * n) :
+    (I ⊔ Ideal.span {(m : 𝓞 K)}).absNorm = m ∧
+      (I ⊔ Ideal.span {(n : 𝓞 K)}).absNorm = n := by
+  let A := I ⊔ Ideal.span {(m : 𝓞 K)}
+  let B := I ⊔ Ideal.span {(n : 𝓞 K)}
+  have hab : A.absNorm * B.absNorm = m * n := by
+    rw [← map_mul, show A * B = I from ideal_coprime_split K I m n hc hI, hI]
+  have ha : A.absNorm ∣ m ^ Module.finrank ℤ (𝓞 K) := by
+    rw [← Ideal.absNorm_span_natCast]
+    exact Ideal.absNorm_dvd_absNorm_of_le le_sup_right
+  have hb : B.absNorm ∣ n ^ Module.finrank ℤ (𝓞 K) := by
+    rw [← Ideal.absNorm_span_natCast]
+    exact Ideal.absNorm_dvd_absNorm_of_le le_sup_right
+  have han : A.absNorm.Coprime n := (hc.pow_left _).coprime_dvd_left ha
+  have hbm : B.absNorm.Coprime m := (hc.symm.pow_left _).coprime_dvd_left hb
+  have ham : A.absNorm ∣ m := han.dvd_mul_right.mp (hab ▸ dvd_mul_right _ _)
+  have hbn : B.absNorm ∣ n := hbm.dvd_mul_left.mp (hab ▸ dvd_mul_left _ _)
+  have ha' := Nat.le_of_dvd hm ham
+  have hb' := Nat.le_of_dvd hn hbn
+  have he : A.absNorm = m := by
+    by_contra hne
+    have hlt : A.absNorm < m := lt_of_le_of_ne ha' hne
+    have hh : A.absNorm * B.absNorm < m * n :=
+      (Nat.mul_le_mul_left _ hb').trans_lt (Nat.mul_lt_mul_of_pos_right hlt hn)
+    omega
+  have hf : B.absNorm = n := by
+    rw [he] at hab
+    exact Nat.eq_of_mul_eq_mul_left hm hab
+  exact ⟨he, hf⟩
+
+/-- Multiplication and the canonical splitting are inverse on the norm fibers. -/
+noncomputable def idealNormFiberEquiv (m n : ℕ) (hm : 0 < m) (hn : 0 < n)
+    (hc : m.Coprime n) :
+    {I : Ideal (𝓞 K) // I.absNorm = m} × {J : Ideal (𝓞 K) // J.absNorm = n} ≃
+      {I : Ideal (𝓞 K) // I.absNorm = m * n} where
+  toFun IJ := ⟨IJ.1.val * IJ.2.val, by rw [map_mul, IJ.1.property, IJ.2.property]⟩
+  invFun I :=
+    (⟨I.val ⊔ Ideal.span {(m : 𝓞 K)},
+      (ideal_coprime_split_norms K I.val m n hm hn hc I.property).1⟩,
+     ⟨I.val ⊔ Ideal.span {(n : 𝓞 K)},
+      (ideal_coprime_split_norms K I.val m n hm hn hc I.property).2⟩)
+  left_inv := by
+    intro ⟨⟨I, hI⟩, ⟨J, hJ⟩⟩
+    have hM : Ideal.span {(m : 𝓞 K)} ≤ I := hI ▸ Ideal.span_singleton_absNorm_le I
+    have hN : Ideal.span {(n : 𝓞 K)} ≤ J := hJ ▸ Ideal.span_singleton_absNorm_le J
+    have hc' := coprime_integer_ideals K m n hc
+    have hMJ : Ideal.span {(m : 𝓞 K)} ⊔ J = ⊤ :=
+      top_unique (hc' ▸ sup_le_sup_left hN _)
+    have hNI : Ideal.span {(n : 𝓞 K)} ⊔ I = ⊤ :=
+      top_unique (by rw [← hc', sup_comm]; exact sup_le_sup_left hM _)
+    apply Prod.ext
+    · apply Subtype.ext
+      change I * J ⊔ Ideal.span {(m : 𝓞 K)} = I
+      rw [mul_comm, Ideal.mul_sup_eq_of_coprime_left (by simpa [sup_comm] using hMJ),
+        sup_eq_left.mpr hM]
+    · apply Subtype.ext
+      change I * J ⊔ Ideal.span {(n : 𝓞 K)} = J
+      rw [Ideal.mul_sup_eq_of_coprime_left (by simpa [sup_comm] using hNI),
+        sup_eq_left.mpr hN]
+  right_inv I := Subtype.ext (ideal_coprime_split K I.val m n hc I.property)
+
+theorem ideal_count_multiplicative (m n : ℕ) (hc : m.Coprime n) :
+    idealCount K (m * n) = idealCount K m * idealCount K n := by
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · have : n = 1 := by simpa using hc
+    simp [this, ideal_count_one K]
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · have : m = 1 := by simpa using hc
+    simp [this, ideal_count_one K]
+  simpa only [idealCount, Nat.card_prod] using
+    (Nat.card_congr (idealNormFiberEquiv K m n hm hn hc)).symm
+
+theorem ideal_count_zero : idealCount K 0 = 1 := by
+  let : Unique {I : Ideal (𝓞 K) // I.absNorm = 0} :=
+    { default := ⟨⊥, Ideal.absNorm_bot⟩
+      uniq := fun I ↦ Subtype.ext (Ideal.absNorm_eq_zero_iff.mp I.property) }
+  exact Nat.card_unique
+
+
+/-- The Dirichlet summand, with the zero index suppressed, is multiplicative. -/
+theorem dedekind_term_multiplicative (s : ℂ) {m n : ℕ} (hc : m.Coprime n) :
+    LSeries.term (fun k ↦ (idealCount K k : ℂ)) s (m * n) =
+      LSeries.term (fun k ↦ (idealCount K k : ℂ)) s m *
+        LSeries.term (fun k ↦ (idealCount K k : ℂ)) s n := by
+  by_cases hm : m = 0
+  · simp [hm]
+  by_cases hn : n = 0
+  · simp [hn]
+  rw [LSeries.term_of_ne_zero (mul_ne_zero hm hn), LSeries.term_of_ne_zero hm,
+    LSeries.term_of_ne_zero hn, ideal_count_multiplicative K m n hc,
+    Nat.cast_mul, Nat.cast_mul, Complex.natCast_mul_cpow, mul_div_mul_comm]
+
+/-- Euler product grouped by rational primes, including convergence of the product. -/
+theorem dedekind_euler_product_hasProd (s : ℂ) (hs : 1 < s.re) :
+    HasProd
+      (fun p : Nat.Primes ↦ ∑' e : ℕ,
+        LSeries.term (fun k ↦ (idealCount K k : ℂ)) s ((p : ℕ) ^ e))
+      (dedekindZeta K s) := by
+  apply EulerProduct.eulerProduct_hasProd
+  · simp [ideal_count_one K]
+  · exact fun hc ↦ dedekind_term_multiplicative K s hc
+  · exact (dedekind_absolute_convergence K s hs).norm
+  · simp
+
+theorem dedekind_euler_product (s : ℂ) (hs : 1 < s.re) :
+    dedekindZeta K s =
+      ∏' p : Nat.Primes, ∑' e : ℕ,
+        (idealCount K ((p : ℕ) ^ e) : ℂ) / (((p : ℕ) ^ e : ℕ) : ℂ) ^ s := by
+  rw [← (dedekind_euler_product_hasProd K s hs).tprod_eq]
+  congr 1
+  funext p
+  congr 1
+  funext e
+  rw [LSeries.term_of_ne_zero (pow_ne_zero e p.property.ne_zero)]
+
+
+/-- Every nonzero prime ideal has a uniquely underlying rational prime of
+norm p^f; the rational prime is explicitly the norm of its contraction. -/
+theorem prime_ideal_norm_prime_power (P : Ideal (𝓞 K)) [P.IsPrime] [NeZero P] :
+    (P.under ℤ).absNorm.Prime ∧
+      P.absNorm = (P.under ℤ).absNorm ^ P.inertiaDeg ℤ ∧
+      0 < P.inertiaDeg ℤ := by
+  exact ⟨Nat.absNorm_under_prime P, (Ideal.absNorm_pow_inertiaDeg (P.under ℤ) P).symm,
+    Ideal.inertiaDeg_pos P ℤ⟩
+
+/-- The norm of a finite product of prime powers over a rational prime. -/
+theorem local_exponent_norm {ι : Type*} [Fintype ι] (p : ℕ)
+    (P : ι → Ideal (𝓞 K)) (e : ι → ℕ)
+    (hP : ∀ i, (P i).absNorm = p ^ (P i).inertiaDeg ℤ) :
+    (∏ i, P i ^ e i).absNorm = p ^ (∑ i, (P i).inertiaDeg ℤ * e i) := by
+  rw [map_prod]
+  simp_rw [map_pow, hP, ← pow_mul, ← Finset.prod_pow_eq_pow_sum]
+
+/-- The rational field has exactly one integral ideal of any positive norm.
+The same fiber at zero consists of the zero ideal alone. -/
+theorem rational_ideal_count (n : ℕ) : idealCount ℚ n = 1 := by
+  let e := Rat.ringOfIntegersEquiv
+  let f : Ideal (𝓞 ℚ) → Ideal ℤ := Ideal.map e.toRingHom
+  have hnorm (I : Ideal (𝓞 ℚ)) : (f I).absNorm = I.absNorm := by
+    rw [Ideal.absNorm_eq_natCard, Ideal.absNorm_eq_natCard]
+    exact (Nat.card_congr (Ideal.quotientEquiv I (f I) e rfl).toEquiv).symm
+  have hunique (I J : Ideal (𝓞 ℚ)) (h : I.absNorm = J.absNorm) : I = J := by
+    have heq : f I = f J := by
+      rw [← Int.ideal_span_absNorm_eq_self (f I), ← Int.ideal_span_absNorm_eq_self (f J),
+        hnorm I, hnorm J, h]
+    exact (e.idealComapOrderIso.symm.injective heq)
+  have hex : (Ideal.span {(n : 𝓞 ℚ)}).absNorm = n := by
+    rw [Ideal.absNorm_span_natCast, RingOfIntegers.rank ℚ]
+    simp
+  let : Unique {I : Ideal (𝓞 ℚ) // I.absNorm = n} :=
+    { default := ⟨Ideal.span {(n : 𝓞 ℚ)}, hex⟩
+      uniq := fun I ↦ Subtype.ext (hunique I.val _ (I.property.trans hex.symm)) }
+  exact Nat.card_unique
+
+theorem rational_dedekind_eq_riemann (s : ℂ) (hs : 1 < s.re) :
+    dedekindZeta ℚ s = riemannZeta s := by
+  rw [dedekind_dirichlet_series, ← tsum_riemannZetaSummand hs]
+  unfold LSeries
+  apply tsum_congr
+  intro n
+  rw [LSeries.term_of_ne_zero' (by intro h; subst s; norm_num at hs), rational_ideal_count]
+  simp [riemannZetaSummandHom, Complex.cpow_neg, one_div]
+
+
+/-- Every prime ideal factor of an ideal of norm p^k lies above p. -/
+theorem prime_power_norm_factor_support (p k : ℕ) (hp : p.Prime)
+    (I : Ideal (𝓞 K)) (hI : I.absNorm = p ^ k)
+    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+    (hv : v.asIdeal ∣ I) : (v.asIdeal.under ℤ).absNorm = p := by
+  let : v.asIdeal.IsPrime := v.isPrime
+  let : NeZero v.asIdeal := ⟨v.ne_bot⟩
+  obtain ⟨hq, hnorm, hf⟩ := prime_ideal_norm_prime_power K v.asIdeal
+  have hdiv : v.asIdeal.absNorm ∣ p ^ k := hI ▸ map_dvd Ideal.absNorm hv
+  rw [hnorm] at hdiv
+  have hqdiv : (v.asIdeal.under ℤ).absNorm ∣ p ^ k :=
+    (dvd_pow_self _ hf.ne').trans hdiv
+  exact (Nat.dvd_prime hp).mp (hq.dvd_of_dvd_pow hqdiv) |>.resolve_left hq.ne_one
+
+/-- The prime factors in the integral factorization of an ideal of norm p^k
+have contraction of norm p. -/
+theorem prime_power_factorization_support (p k : ℕ) (hp : p.Prime)
+    (I : Ideal (𝓞 K)) (hI : I.absNorm = p ^ k)
+    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+    (hv : v.maxPowDividing I ≠ 1) :
+    (v.asIdeal.under ℤ).absNorm = p :=
+  prime_power_norm_factor_support K p k hp I hI v
+    (UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors (v.maxPowDividing_ne_one_iff.mp hv))
+
+
+/-- Finiteness of the set of primes over p, directly from the finite
+factorization of the nonzero ideal (p). -/
+theorem finite_primes_over_norm (p : ℕ) (hp : p.Prime) :
+    {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) |
+      (v.asIdeal.under ℤ).absNorm = p}.Finite := by
+  classical
+  let M : Ideal (𝓞 K) := Ideal.span {(p : 𝓞 K)}
+  have hM : M ≠ 0 := by
+    change Ideal.span {(p : 𝓞 K)} ≠ ⊥
+    rw [ne_eq, Ideal.span_singleton_eq_bot]
+    exact_mod_cast hp.ne_zero
+  apply Set.Finite.of_finite_image
+    (f := fun v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) ↦ v.asIdeal)
+  · apply Set.Finite.subset (UniqueFactorizationMonoid.normalizedFactors M).toFinset.finite_toSet
+    rintro _ ⟨v, hv, rfl⟩
+    have hmem : (p : 𝓞 K) ∈ v.asIdeal := by
+      have he := Ideal.absNorm_mem (v.asIdeal.under ℤ)
+      rw [show (v.asIdeal.under ℤ).absNorm = p from hv] at he
+      change algebraMap ℤ (𝓞 K) (p : ℤ) ∈ v.asIdeal at he
+      simpa using he
+    have hdvd : v.asIdeal ∣ M := Ideal.dvd_iff_le.mpr ((Ideal.span_singleton_le_iff_mem _).mpr hmem)
+    exact Multiset.mem_toFinset.mpr
+      ((UniqueFactorizationMonoid.mem_normalizedFactors_iff hM).mpr ⟨v.prime, hdvd⟩)
+  · exact IsDedekindDomain.HeightOneSpectrum.asIdeal_injective.injOn
+
+
+/-- The finite set of prime ideals over a rational prime. -/
+def PrimeAbove (p : Nat.Primes) :=
+  {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) |
+    (v.asIdeal.under ℤ).absNorm = (p : ℕ)}
+
+noncomputable instance (p : Nat.Primes) : Fintype (PrimeAbove K p) :=
+  (finite_primes_over_norm K p p.property).fintype
+
+noncomputable def localIdeal (p : Nat.Primes) (e : PrimeAbove K p → ℕ) :
+    Ideal (𝓞 K) := ∏ v, v.val.asIdeal ^ e v
+
+theorem local_ideal_norm (p : Nat.Primes) (e : PrimeAbove K p → ℕ) :
+    (localIdeal K p e).absNorm =
+      (p : ℕ) ^ (∑ v, v.val.asIdeal.inertiaDeg ℤ * e v) := by
+  apply local_exponent_norm
+  intro v
+  let : v.val.asIdeal.IsPrime := v.val.isPrime
+  let : NeZero v.val.asIdeal := ⟨v.val.ne_bot⟩
+  exact (prime_ideal_norm_prime_power K v.val.asIdeal).2.1.trans
+    (congrArg (fun n ↦ n ^ v.val.asIdeal.inertiaDeg ℤ) v.property)
+
+theorem local_ideal_injective (p : Nat.Primes) :
+    Function.Injective (localIdeal K p) := by
+  classical
+  intro e f h
+  funext v
+  have hc (g : PrimeAbove K p → ℕ) :
+      FractionalIdeal.count K v.val
+        (localIdeal K p g : FractionalIdeal (𝓞 K)⁰ K) = (g v : ℤ) := by
+    unfold localIdeal
+    change FractionalIdeal.count K v.val ((FractionalIdeal.coeIdealHom (𝓞 K)⁰ K) (∏ w, w.val.asIdeal ^ g w)) = _
+    rw [map_prod]
+    simp_rw [show ∀ w : PrimeAbove K p,
+      (FractionalIdeal.coeIdealHom (𝓞 K)⁰ K) (w.val.asIdeal ^ g w) =
+        (w.val.asIdeal : FractionalIdeal (𝓞 K)⁰ K) ^ g w from
+        fun w ↦ FractionalIdeal.coeIdeal_pow _ _ _ _]
+    rw [FractionalIdeal.count_prod]
+    · simp_rw [FractionalIdeal.count_pow, FractionalIdeal.count_maximal]
+      simp [← Subtype.ext_iff, mul_ite]
+    · intro w _
+      exact pow_ne_zero _ (FractionalIdeal.coeIdeal_ne_zero.mpr w.val.ne_bot)
+  exact_mod_cast ((hc e).symm.trans ((congrArg
+    (fun I : Ideal (𝓞 K) ↦ FractionalIdeal.count K v.val
+      (I : FractionalIdeal (𝓞 K)⁰ K)) h).trans (hc f)))
+
+/-- The prime factorization of an ideal of prime-power norm can be restricted
+to primes above that rational prime. -/
+theorem local_ideal_surjective_on_norm (p : Nat.Primes) (k : ℕ)
+    (I : Ideal (𝓞 K)) (hI : I.absNorm = (p : ℕ) ^ k) :
+    ∃ e : PrimeAbove K p → ℕ, localIdeal K p e = I := by
+  classical
+  have hn : I ≠ 0 := by
+    intro h
+    rw [h, Ideal.zero_eq_bot, Ideal.absNorm_bot] at hI
+    exact (pow_ne_zero k p.property.ne_zero) hI.symm
+  let e : PrimeAbove K p → ℕ := fun v ↦
+    Multiset.count v.val.asIdeal (UniqueFactorizationMonoid.normalizedFactors I)
+  refine ⟨e, ?_⟩
+  unfold localIdeal
+  simp_rw [e, ← IsDedekindDomain.HeightOneSpectrum.maxPowDividing_eq_pow_multiset_count]
+  rw [← finprod_eq_prod_of_fintype]
+  let S := {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) |
+    (v.asIdeal.under ℤ).absNorm = (p : ℕ)}
+  have hs : Function.mulSupport (fun v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) ↦
+    v.maxPowDividing I) ⊆ S :=
+    fun v hv ↦ prime_power_factorization_support K p k p.property I hI v hv
+  calc
+    _ = ∏ᶠ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), v.maxPowDividing I := by
+      change (∏ᶠ v : S, v.val.maxPowDividing I) = _
+      refine (finprod_set_coe_eq_finprod_mem (f := fun v ↦ v.maxPowDividing I) S).trans ?_
+      refine (finprod_mem_inter_mulSupport_eq (fun v ↦ v.maxPowDividing I) S Set.univ
+        (by rw [Set.inter_eq_right.mpr hs, Set.univ_inter])).trans (finprod_mem_univ (fun v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) ↦ v.maxPowDividing I))
+    _ = I := Ideal.finprod_heightOneSpectrum_factorization hn
+
+/-- The prime-power coefficient is the number of nonnegative exponent tuples
+of weighted degree k, with residue degrees as weights. -/
+theorem ideal_count_prime_power (p : Nat.Primes) (k : ℕ) :
+    idealCount K ((p : ℕ) ^ k) =
+      Nat.card {e : PrimeAbove K p → ℕ //
+        ∑ v, v.val.asIdeal.inertiaDeg ℤ * e v = k} := by
+  let f : {e : PrimeAbove K p → ℕ // ∑ v, v.val.asIdeal.inertiaDeg ℤ * e v = k} →
+      {I : Ideal (𝓞 K) // I.absNorm = (p : ℕ) ^ k} :=
+    fun e ↦ ⟨localIdeal K p e.val, (local_ideal_norm K p e.val).trans
+      (congrArg (fun n : ℕ ↦ (p : ℕ) ^ n) e.property)⟩
+  have hf : Function.Bijective f := by
+    constructor
+    · intro e g h
+      exact Subtype.ext (local_ideal_injective K p (congrArg Subtype.val h))
+    · intro I
+      obtain ⟨e, he⟩ := local_ideal_surjective_on_norm K p k I.val I.property
+      have hpw : (p : ℕ) ^ (∑ v, v.val.asIdeal.inertiaDeg ℤ * e v) = (p : ℕ) ^ k :=
+        (local_ideal_norm K p e).symm.trans (he ▸ I.property)
+      have hwt := Nat.pow_right_injective p.property.two_le hpw
+      exact ⟨⟨e, hwt⟩, Subtype.ext he⟩
+  exact (Nat.card_congr (Equiv.ofBijective f hf)).symm
 
 end PPZ.Chapter01

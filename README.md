@@ -25,6 +25,6 @@ Numerical checks are not substitutes for proofs.
 ## Lean formalization
 
 The [Lean companion](lean/README.md) uses a pinned Lean 4 and Mathlib
-toolchain. The second Chapter 1 milestone comprises 69 kernel-checked
+toolchain. The third Chapter 1 milestone comprises 88 kernel-checked
 theorems (no admitted proofs); [coverage and remaining obligations](lean/CHAPTER01_STATUS.md)
 distinguish verified statements from open formalization work.
