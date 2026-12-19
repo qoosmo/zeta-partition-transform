@@ -24,5 +24,5 @@ is accepted. The source checks also reject proof placeholders.
 [Chapter01.lean](PPZ/Chapter01.lean) follows the chapter's notation through
 Mathlib's number-field API. [Audit.lean](PPZ/Audit.lean) checks the named
 theorems. [Chapter 1 coverage](CHAPTER01_STATUS.md) records the precise
-boundary of the first verified milestone. Reused Mathlib theorems are not
+boundary of the current verified milestone. Reused Mathlib theorems are not
 claimed as new mathematical results.

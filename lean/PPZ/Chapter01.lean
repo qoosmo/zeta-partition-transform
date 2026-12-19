@@ -3,6 +3,15 @@ module
 public import Mathlib.NumberTheory.NumberField.DedekindZeta
 public import Mathlib.NumberTheory.NumberField.ProductFormula
 public import Mathlib.RingTheory.RamificationInertia.Basic
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import Mathlib.NumberTheory.LSeries.Deriv
+public import Mathlib.NumberTheory.LSeries.SumCoeff
+public import Mathlib.Algebra.BigOperators.Ring.Nat
+public import Mathlib.Data.Int.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
+public import Mathlib.NumberTheory.LSeries.Positivity
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
 
 /-!
 # Chapter 1: Arithmetic of number fields
@@ -180,5 +189,227 @@ theorem class_number_formula_constant :
         NumberField.Units.regulator K * classNumber K) /
       (NumberField.Units.torsionOrder K * Real.sqrt |discr K|) :=
   dedekindZeta_residue_def K
+
+
+/-! ## Second milestone: outstanding arithmetic and analytic convergence -/
+
+theorem embeddings_card : Fintype.card (K →+* ℂ) = Module.finrank ℚ K :=
+  NumberField.Embeddings.card K ℂ
+
+omit [NumberField K] in
+/-- Finite integral lattices that are subrings consist of integral elements. -/
+theorem order_elements_integral (A : Subring K) [Module.Finite ℤ A] (a : A) :
+    IsIntegral ℤ (a : K) :=
+  map_isIntegral_int A.subtype (IsIntegral.of_finite (R := ℤ) a)
+
+theorem integers_not_field : ¬ IsField (𝓞 K) := RingOfIntegers.not_isField K
+
+theorem ideal_quotient_finite (I : Ideal (𝓞 K)) (hI : I ≠ ⊥) :
+    Finite ((𝓞 K) ⧸ I) :=
+  (Ideal.absNorm_ne_zero_iff I).mp (Ideal.absNorm_eq_zero_iff.not.mpr hI)
+
+theorem fractional_norm_mul (I J : FractionalIdeal (𝓞 K)⁰ K) :
+    FractionalIdeal.absNorm (I * J) = FractionalIdeal.absNorm I * FractionalIdeal.absNorm J :=
+  map_mul FractionalIdeal.absNorm I J
+
+theorem fractional_norm_principal (x : K) :
+    FractionalIdeal.absNorm (FractionalIdeal.spanSingleton (𝓞 K)⁰ x) =
+      |Algebra.norm ℚ x| :=
+  FractionalIdeal.absNorm_span_singleton (𝓞 K) x
+
+theorem fractional_factorization (I : FractionalIdeal (𝓞 K)⁰ K) (hI : I ≠ 0) :
+    ∏ᶠ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K),
+      (v.asIdeal : FractionalIdeal (𝓞 K)⁰ K) ^ (FractionalIdeal.count K v I) = I :=
+  FractionalIdeal.finprod_heightOneSpectrum_factorization' K hI
+
+theorem different_norm :
+    (differentIdeal ℤ (𝓞 K)).absNorm = (discr K).natAbs :=
+  NumberField.absNorm_differentIdeal K (𝓞 K)
+
+theorem discriminant_unramified (p : ℤ) (hp : Prime p) :
+    ¬ p ∣ discr K ↔ Algebra.IsUnramifiedIn (𝓞 K) (Ideal.span {p}) :=
+  NumberField.not_dvd_discr_iff_isUnramifiedIn K (𝓞 K) hp
+
+theorem rational_prime_residue_norm (p : ℕ) (P : Ideal (𝓞 K))
+    [P.IsPrime] [P.LiesOver (Ideal.span {(p : ℤ)})] :
+    P.absNorm = p ^ P.inertiaDeg ℤ :=
+  (Ideal.pow_inertiaDeg p P).symm
+
+theorem discriminant_trace_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : ι → K) :
+    Algebra.discr ℚ b = (Algebra.traceMatrix ℚ b).det :=
+  Algebra.discr_def ℚ b
+
+open scoped Classical in
+theorem basis_discriminant_square :
+    (discr K : ℂ) = (NumberField.basisMatrix K).det ^ 2 :=
+  NumberField.discr_eq_basisMatrix_det_sq K
+
+/-- For a full-rank integral lattice, the absolute change-of-basis
+determinant is exactly its index in the ring of integers. -/
+theorem lattice_index {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι ℤ (𝓞 K)) (N : Submodule ℤ (𝓞 K)) (bN : Basis ι ℤ N) :
+    (b.det ((↑) ∘ bN)).natAbs = Nat.card ((𝓞 K) ⧸ N) :=
+  Submodule.natAbs_det_basis_change b N bN
+
+/-- Basis-independent form of the discriminant-index identity. The lattice
+is given by a submodule and a basis indexed by the ambient basis. -/
+theorem discriminant_index {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι ℤ (𝓞 K)) (N : Submodule ℤ (𝓞 K)) (bN : Basis ι ℤ N) :
+    Algebra.discr ℤ (((↑) ∘ bN) : ι → 𝓞 K) =
+      (Nat.card ((𝓞 K) ⧸ N) : ℤ) ^ 2 * discr K := by
+  let v : ι → 𝓞 K := ((↑) ∘ bN)
+  let P := b.toMatrix v
+  have hv : Matrix.vecMul (⇑b) (P.map (algebraMap ℤ (𝓞 K))) = v := by
+    funext j
+    simp only [Matrix.vecMul, dotProduct, Matrix.map_apply, P, Basis.toMatrix_apply,
+      mul_comm (b _), ← Algebra.smul_def]
+    exact b.sum_repr (v j)
+  have hidx : P.det.natAbs = Nat.card ((𝓞 K) ⧸ N) := by
+    simpa [P, Basis.det_apply, v] using lattice_index K b N bN
+  have hsq : P.det ^ 2 = (Nat.card ((𝓞 K) ⧸ N) : ℤ) ^ 2 := by
+    apply Int.natAbs_eq_iff_sq_eq.mp
+    simpa using hidx
+  change Algebra.discr ℤ v = _
+  rw [← hv, Algebra.discr_of_matrix_vecMul, hsq, discriminant_basis K b]
+
+theorem minkowski_bound_formula :
+    minkowskiNormBound K =
+      (4 / Real.pi) ^ nrComplexPlaces K *
+        ((Nat.factorial (Module.finrank ℚ K) : ℝ) /
+        (Module.finrank ℚ K : ℝ) ^ Module.finrank ℚ K * Real.sqrt |discr K|) :=
+  rfl
+
+open scoped Classical in
+theorem regulator_determinant (w' : InfinitePlace K)
+    (e : {w // w ≠ w'} ≃ Fin (NumberField.Units.rank K)) :
+    NumberField.Units.regulator K =
+      |(Matrix.of fun i w : {w // w ≠ w'} ↦ (w.val.mult : ℝ) *
+        Real.log (w.val (NumberField.Units.fundSystem K (e i) : K))).det| :=
+  NumberField.Units.regulator_eq_det K w' e
+
+theorem rational_signature : nrRealPlaces ℚ = 1 ∧ nrComplexPlaces ℚ = 0 :=
+  ⟨nrRealPlaces_eq_one_of_finrank_eq_one (K := ℚ) (by simp),
+    nrComplexPlaces_eq_zero_of_finrank_eq_one (K := ℚ) (by simp)⟩
+
+theorem rational_discriminant : discr ℚ = 1 := Rat.numberField_discr
+
+theorem rational_class_number : classNumber ℚ = 1 := Rat.classNumber_eq
+
+theorem rational_roots_of_unity : NumberField.Units.torsionOrder ℚ = 2 :=
+  NumberField.Units.torsionOrder_eq_two_of_nrRealPlaces_pos (K := ℚ)
+    (by rw [rational_signature.1]; decide)
+
+/-- An independent analytic route: Mathlib's ideal-counting asymptotic. -/
+theorem ideal_count_asymptotic :
+    Tendsto (fun n : ℕ ↦
+      (∑ k ∈ Finset.Icc 1 n, (idealCount K k : ℝ)) / (n : ℝ)) atTop
+      (𝓝 (dedekindZeta_residue K)) := by
+  refine ((NumberField.Ideal.tendsto_norm_le_div_atTop₀ K).comp
+    tendsto_natCast_atTop_atTop).congr fun n ↦ ?_
+  simp only [Function.comp_apply, Nat.cast_le, ← Nat.cast_sum, idealCount]
+  congr
+  rw [← add_left_inj 1, ← Ideal.card_norm_le_eq_card_norm_le_add_one,
+    show Finset.Icc 1 n = Finset.Ioc 0 n from Finset.Icc_succ_left_eq_Ioc _ _,
+    show 1 = Nat.card {I : Ideal (𝓞 K) // absNorm I = 0} by simp,
+    Finset.sum_Ioc_add_eq_sum_Icc (n.zero_le),
+    ← Finset.card_preimage_eq_sum_card_image_eq
+      (fun k _ ↦ Ring.HasFiniteQuotients.finite_absNorm_eq k)]
+  simp [Set.coe_eq_subtype]
+
+open scoped Asymptotics in
+theorem dedekind_absolute_convergence (s : ℂ) (hs : 1 < s.re) :
+    LSeriesSummable (fun n ↦ (idealCount K n : ℂ)) s := by
+  have H : (fun n : ℕ ↦ ∑ k ∈ Finset.Icc 1 n, (idealCount K k : ℝ))
+      =O[atTop] (fun n : ℕ ↦ (n : ℝ)) := by
+    apply Asymptotics.isBigO_of_div_tendsto_nhds _ (dedekindZeta_residue K)
+    · exact ideal_count_asymptotic K
+    · filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn h
+      have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt (by omega : 0 < n))
+      exact (hn' h).elim
+  apply LSeriesSummable_of_sum_norm_bigO_and_nonneg (r := 1) ?_ (fun _ ↦ Nat.cast_nonneg _) zero_le_one hs
+  simpa [Real.rpow_one] using H
+
+theorem dedekind_holomorphic :
+    AnalyticOnNhd ℂ (dedekindZeta K) {s : ℂ | 1 < s.re} := by
+  have h := LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable
+      (x := 1) (fun s hs ↦ dedekind_absolute_convergence K s hs)
+  rw [show dedekindZeta K = LSeries (fun n ↦ (idealCount K n : ℂ)) by rfl]
+  exact (LSeries_analyticOnNhd _).mono (fun s hs ↦ h.trans_lt (by exact_mod_cast hs))
+
+
+theorem full_rank_lattice_finite_index (N : Submodule ℤ (𝓞 K))
+    (h : Module.finrank ℤ N = Module.finrank ℚ K) :
+    Finite ((𝓞 K) ⧸ N) := by
+  apply Submodule.finiteQuotientOfFreeOfRankEq
+  rw [RingOfIntegers.rank K]
+  exact h
+
+theorem codifferent_inverse :
+    (differentIdeal ℤ (𝓞 K) : FractionalIdeal (𝓞 K)⁰ K) =
+      (FractionalIdeal.dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K))⁻¹ :=
+  coeIdeal_differentIdeal ℤ ℚ K (𝓞 K)
+
+theorem codifferent_trace_condition (x : K) :
+    x ∈ Submodule.traceDual ℤ ℚ (1 : Submodule (𝓞 K) K) ↔
+      ∀ a ∈ (1 : Submodule (𝓞 K) K),
+        Algebra.trace ℚ K (x * a) ∈ (algebraMap ℤ ℚ).range := by
+  simpa only [Algebra.traceForm_apply] using
+    (Submodule.mem_traceDual (A := ℤ) (K := ℚ) (I := (1 : Submodule (𝓞 K) K)) (x := x))
+
+theorem discriminant_ramification_indices (p : ℤ) (hp : Prime p) :
+    ¬ p ∣ discr K ↔
+      ∀ (P : Ideal (𝓞 K)) [P.IsPrime], P.LiesOver (Ideal.span {p}) →
+        P.ramificationIdx ℤ = 1 :=
+  (discriminant_unramified K p hp).trans
+    Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one
+
+theorem class_number_one_of_small_minkowski_bound (h : minkowskiNormBound K < 2) :
+    classNumber K = 1 := by
+  apply (classNumber_eq_one_iff (K := K)).mpr
+  apply NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le
+  intro I hI
+  have hlt : (I.val.absNorm : ℝ) < 2 := hI.trans_lt h
+  have hpos : 0 < I.val.absNorm := Ideal.absNorm_pos_of_nonZeroDivisors I
+  have heq : I.val.absNorm = 1 := by
+    have hlt' : I.val.absNorm < 2 := by exact_mod_cast hlt
+    omega
+  rw [Ideal.absNorm_eq_one_iff.mp heq]
+  exact inferInstance
+
+open scoped Classical in
+theorem regulator_rank_zero (h : NumberField.Units.rank K = 0) :
+    NumberField.Units.regulator K = 1 := by
+  let w := NumberField.Units.dirichletUnitTheorem.w₀ (K := K)
+  let e := (NumberField.Units.equivFinRank K).symm
+  have he : IsEmpty (Fin (NumberField.Units.rank K)) := by rw [h]; infer_instance
+  let : IsEmpty {v : InfinitePlace K // v ≠ w} := ⟨fun x ↦ he.false (e x)⟩
+  rw [regulator_determinant K w e, Matrix.det_isEmpty, abs_one]
+
+theorem rational_regulator : NumberField.Units.regulator ℚ = 1 := by
+  apply regulator_rank_zero
+  rw [NumberField.Units.rank, InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces,
+    rational_signature.1, rational_signature.2]
+
+
+/-- Uniform convergence on every closed half-plane strictly inside Re(s) > 1. -/
+theorem dedekind_uniform_convergence (σ : ℝ) (hσ : 1 < σ) :
+    TendstoUniformlyOn
+      (fun N s ↦ ∑ n ∈ Finset.range N, LSeries.term (fun k ↦ (idealCount K k : ℂ)) s n)
+      (dedekindZeta K) atTop {s : ℂ | σ ≤ s.re} := by
+  have hS := dedekind_absolute_convergence K (σ : ℂ) (by simpa using hσ)
+  apply tendstoUniformlyOn_tsum_nat hS.norm
+  intro n s hs
+  exact LSeries.norm_term_le_of_re_le_re _ (by simpa using hs) n
+
+open scoped ComplexOrder in
+theorem dedekind_positive_real (σ : ℝ) (hσ : 1 < σ) :
+    0 < dedekindZeta K (σ : ℂ) := by
+  have h := LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable
+      (x := 1) (fun s hs ↦ dedekind_absolute_convergence K s hs)
+  change 0 < LSeries (fun n ↦ (idealCount K n : ℂ)) (σ : ℂ)
+  apply LSeries.positive (fun n ↦ by positivity)
+  · simp [ideal_count_one]
+  · exact h.trans_lt (by exact_mod_cast hσ)
 
 end PPZ.Chapter01
