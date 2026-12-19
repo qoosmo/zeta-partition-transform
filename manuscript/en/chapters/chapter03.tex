@@ -1,0 +1,767 @@
+\chapter{Adeles, ideles and Poisson summation}\label{ch:adeles}
+
+The previous chapter attached to each place $v$ of a number field $K$
+a local field $K_v$, additive character, and additive and multiplicative
+Haar measures. We now assemble these local data into global objects.
+The additive quotient by $K$ permits Fourier analysis and Poisson
+summation, while the multiplicative quotient by $K^\times$ provides
+the natural domain for the global zeta integral. The two quotient
+volumes will be computed in the normalizations of Chapter~\ref{ch:local}.
+We follow Tate \cite[Chapters III and IV]{tate} and the classical
+framework of \cite{weil,neukirch,rudin}.
+
+\section{Restricted direct products}
+
+\begin{definition}[Restricted direct product]
+Let $V$ be a countable index set and $V_0\subset V$ finite. Let
+$(G_v)_{v\in V}$ be locally compact abelian groups, and for $v\notin V_0$
+fix a compact open subgroup $H_v\subseteq G_v$. The restricted
+direct product is
+\[
+G=\prod_{v\in V}'G_v
+=\{(x_v)_v\in\prod_{v\in V}G_v:x_v\in H_v
+\text{ for all but finitely many }v\notin V_0\}.
+\]
+Its topology has basis the sets $\prod_v U_v$, with each $U_v$ open
+in $G_v$ and $U_v=H_v$ for all but finitely many $v$.
+\end{definition}
+
+For a finite set $S\supseteq V_0$, put
+$G_S=\prod_{v\in S}G_v\times\prod_{v\notin S}H_v$.
+This is an open subgroup of $G$ with the usual product topology;
+the union of these stages is $G$.
+
+\begin{proposition}\label{prop:restricted}
+The restricted direct product is a Hausdorff locally compact
+topological group. Every compact subset is contained in some $G_S$.
+\end{proposition}
+\begin{proof}
+The basis covers $G$ and is stable under intersections. Continuity
+of multiplication and inversion follows from the local group laws
+at finitely many coordinates and the subgroup property of each
+remaining $H_v$. Distinct points can be separated at a coordinate
+where they differ. Each $G_S$ is locally compact because it is the
+product of finitely many locally compact groups with a compact group
+(the product of the remaining compact factors, by Tychonoff's theorem).
+As these subgroups are open, $G$ is locally compact. The open cover
+$(G_S)_S$ of a compact subset has a finite subcover, and all its stages
+are contained in the stage indexed by the union of their finite sets.
+\end{proof}
+
+\begin{definition}[Restricted product Haar measure]
+Suppose that $\mu_v$ is Haar measure on $G_v$ and
+$\mu_v(H_v)=1$ outside finitely many indices. Enlarge $V_0$ by these
+exceptions. On $G_S$ take the product measure on the unrestricted
+factors and the product probability measure on the compact factors.
+These measures agree by restriction as $S$ increases. The resulting
+measure on $G$ is denoted $\prod_v\mu_v$.
+\end{definition}
+
+Explicitly, for an increasing finite exhaustion $S_n$ of $V$ and
+a Borel set $E$, define $\mu(E)=\lim_n\mu_{S_n}(E\cap G_{S_n})$.
+Consistency and monotone convergence give countable additivity.
+The limit is independent of the exhaustion. Invariance under
+translation by any $g\in G$ holds on all stages containing $g$;
+local regularity and the compactness assertion of
+Proposition~\ref{prop:restricted} give the Radon property. Indeed,
+each stage is both closed and open, and the countably many
+disjoint differences $G_{S_n}\setminus G_{S_{n-1}}$ are closed
+and open as well. Regular approximations on these pieces combine
+to give outer regularity and inner regularity on open sets;
+every compact set is contained in a single stage.
+This is a Haar measure. For a measurable box
+$\prod_v E_v$, where $E_v=H_v$ outside a finite set, its
+measure is the corresponding product of local volumes. In
+particular finite exceptional normalizations cannot be omitted.
+
+\section{The adele ring and the idele group}
+
+Let $V_K$ be the set of places of $K$, with $V_\infty$ the
+archimedean subset. At a finite place write $\mathcal O_v$ for the
+local valuation ring, $\mathfrak p_v$ for the corresponding global
+prime ideal and $q_v=N(\mathfrak p_v)$.
+
+\begin{definition}[Adeles]
+The adele ring of $K$ is
+\[
+\mathbb A_K=\prod_{v\in V_K}'K_v
+=\{(x_v)_v:x_v\in\mathcal O_v
+\text{ for almost all finite }v\},
+\]
+where almost all means all but finitely many. It has coordinatewise
+addition and multiplication and the restricted product topology
+relative to $\mathcal O_v$. Write
+\[
+K_\infty=\prod_{v\mid\infty}K_v,\quad
+\mathbb A_{K,f}=\prod_{v\nmid\infty}'K_v,\quad
+\widehat{\mathcal O}_K=\prod_{v\nmid\infty}\mathcal O_v .
+\]
+Thus $\mathbb A_K=K_\infty\times\mathbb A_{K,f}$.
+\end{definition}
+The adele ring is a locally compact topological ring: addition is
+continuous by Proposition~\ref{prop:restricted}; multiplication is
+continuous on the finitely many unrestricted coordinates, and the
+remaining integral coordinates are stable under it.
+
+\begin{definition}[Ideles]
+The idele group is the restricted multiplicative product
+\[
+J_K=\mathbb A_K^\times=\prod_{v\in V_K}'K_v^\times
+=\{(x_v)_v:x_v\ne0\ \forall v,\ 
+x_v\in\mathcal O_v^\times\text{ for almost all finite }v\}.
+\]
+The topology is the restricted product topology relative to
+the compact open subgroups $\mathcal O_v^\times$.
+\end{definition}
+An adele is a unit of the adele ring exactly when it is an idele:
+both $x$ and its inverse must have integral coordinates almost
+everywhere, which means that these coordinates of $x$ are units.
+The idele topology is not the subspace topology from the adele ring.
+It is the topology induced by the injection
+$x\mapsto(x,x^{-1})$ into $\mathbb A_K\times\mathbb A_K$.
+Indeed simultaneous integrality of both coordinates outside a
+finite set is equivalent to the unit condition there; at
+exceptional places the local field topology suffices.
+
+\begin{example}
+In $\mathbb A_{\mathbb Q}$, let $p_j$ be distinct rational
+primes, and let $x^{(j)}$ have coordinate $p_j$ at $p_j$ and
+coordinate one at every other place. These ideles converge to
+one in the adele topology, but not in the idele topology:
+the open neighborhood $\mathbb R^\times\times\prod_p\mathbb Z_p^\times$
+of one contains none of them.
+\end{example}
+
+\begin{definition}[Global module]
+For $x\in J_K$, set
+\begin{equation}\label{eq:globalmodule}
+|x|_{\mathbb A}=\prod_{v\in V_K}|x_v|_v.
+\end{equation}
+All but finitely many factors equal one, and the local modules
+are those of Proposition~\ref{prop:module}.
+\end{definition}
+This is a continuous surjective homomorphism
+$J_K\to\mathbb R_{>0}$: it is continuous on each restricted
+product stage, and its value may be prescribed at a single
+archimedean place.
+
+\section{The diagonal and the additive quotient}
+
+\begin{definition}[Diagonal embeddings]
+The maps $K\to\mathbb A_K$ and $K^\times\to J_K$ sending an
+element to its images in all completions are the diagonal embeddings.
+We identify their images with $K$ and $K^\times$.
+\end{definition}
+These maps are well-defined because an element of $K$ has only
+finitely many negative valuations, and a nonzero principal fractional
+ideal has finite valuation support. By the product formula of
+Chapter~\ref{ch:arithmetic}, $|\alpha|_{\mathbb A}=1$ for
+$\alpha\in K^\times$.
+
+\begin{lemma}[Finite adelic approximation]\label{lem:finiteapprox}
+For every $x_f\in\mathbb A_{K,f}$ there exists $\alpha\in K$
+such that $x_f-\alpha\in\widehat{\mathcal O}_K$. Moreover
+$K\cap\widehat{\mathcal O}_K=\mathcal O_K$ under the finite diagonal.
+\end{lemma}
+\begin{proof}
+Choose a positive rational integer $m$ clearing the finitely many
+negative valuations of $x_f$. The canonical map
+\[
+\mathcal O_K/m\mathcal O_K
+\simeq\prod_{v\mid m}\mathcal O_v/m\mathcal O_v
+\]
+is an isomorphism: the Chinese remainder theorem applied to
+$m\mathcal O_K$ gives the quotients by its prime powers, and
+localization and completion preserve those finite quotients.
+Choose $b\in\mathcal O_K$ whose residues agree with $mx_v$
+modulo $m\mathcal O_v$ for all $v\mid m$. Then $\alpha=b/m$
+has the required property there. At other finite places $m$ is
+a unit, and both $x_v$ and $b/m$ are integral. The intersection
+statement follows since the nonzero elements of $\mathcal O_K$
+are precisely the elements of $K^\times$ with all finite
+valuations nonnegative (and zero belongs to both sides).
+\end{proof}
+The same argument yields density of $K$ in $\mathbb A_{K,f}$:
+after clearing denominators, increase the prime-power modulus
+at the finite places where more precise congruences are imposed.
+One obtains arbitrary simultaneous finite-place approximations
+and integrality at the other places. No simultaneous approximation
+at infinity is claimed.
+
+\begin{definition}[Discrete subgroup, fundamental domain, lattice]
+A subgroup $L\subset G$ is discrete if its subspace topology is
+discrete. For a closed subgroup of an abelian group $G$, the quotient
+$G/L$ has the topology in which a subset is open if its inverse
+image in $G$ is open. A measurable fundamental domain is a measurable
+set meeting each coset exactly once (for measure calculations,
+one may allow exceptions on a null set). A discrete subgroup with
+compact quotient is here called a lattice.
+\end{definition}
+
+Take an integral basis $\omega_1,\ldots,\omega_d$ of $\mathcal O_K$
+and let $j:K\to K_\infty$ denote the archimedean embedding.
+Define the half-open fundamental parallelepiped
+\[
+P=\left\{\sum_{i=1}^d t_i j(\omega_i):0\leq t_i<1\right\}.
+\]
+
+\begin{theorem}[The additive adelic lattice]\label{thm:adelattice}
+The diagonal $K$ is discrete and closed in $\mathbb A_K$,
+its quotient $\mathbb A_K/K$ is compact, and
+\begin{equation}\label{eq:adddomain}
+\mathcal F=P\times\widehat{\mathcal O}_K
+\end{equation}
+is a measurable fundamental domain.
+\end{theorem}
+\begin{proof}
+The vectors $j(\omega_i)$ form a real basis by the embedding
+and discriminant calculation of Chapter~\ref{ch:arithmetic}.
+Thus $j(\mathcal O_K)$ is a discrete real lattice. Choose an open
+neighborhood $U$ of zero meeting this lattice only at zero.
+Lemma~\ref{lem:finiteapprox} gives
+$K\cap(U\times\widehat{\mathcal O}_K)=\{0\}$, proving discreteness.
+A discrete subgroup of a Hausdorff topological group is closed:
+an identity neighborhood whose difference set meets the subgroup
+only in zero has translates containing at most one subgroup
+element; the Hausdorff property then forces every point of the
+closure to belong to the subgroup.
+
+For $x\in\mathbb A_K$, subtract $\alpha\in K$ by
+Lemma~\ref{lem:finiteapprox} so that all finite coordinates
+become integral; subtracting an element of $\mathcal O_K$
+then brings the archimedean coordinate into $P$. If two points
+of $\mathcal F$ differ by a diagonal scalar, the finite
+coordinates force the scalar into $\mathcal O_K$, and the
+half-open fundamental-domain condition at infinity forces it
+to be zero. Finally the compact set
+$\overline P\times\widehat{\mathcal O}_K$ surjects on the quotient.
+Thus the quotient is compact.
+\end{proof}
+
+\section{The global additive character and its dual}
+
+\begin{definition}[Canonical adelic character]
+Using the canonical local characters $\psi_v$ of
+Chapter~\ref{ch:local}, define
+\begin{equation}\label{eq:globalcharacter}
+\psi_K(x)=\prod_{v\in V_K}\psi_v(x_v).
+\end{equation}
+\end{definition}
+At almost all finite places $x_v$ is integral and $\psi_v$ is
+trivial on $\mathcal O_v$, so the product is well-defined.
+It is a continuous additive character, as can be seen on each
+open restricted product stage.
+
+\begin{lemma}[Rational cancellation]\label{lem:rationalcancel}
+For $a\in\mathbb Q$, $\psi_{\mathbb Q}(a)=1$.
+\end{lemma}
+\begin{proof}
+Recall $\psi_\infty(a)=e^{2\pi ia}$ and
+$\psi_p(a)=e^{-2\pi i\{a\}_p}$. The rational number
+$r=a-\sum_p\{a\}_p$ is integral at every prime: for a fixed $p$,
+$a-\{a\}_p$ is $p$-adically integral, and every other fractional
+part has denominator a power of a different prime. Therefore
+$r\in\mathbb Z$ and $\psi_{\mathbb Q}(a)=e^{2\pi i r}=1$.
+\end{proof}
+
+The global trace map $\Tr_{\mathbb A_K/\mathbb A_{\mathbb Q}}$
+is the continuous additive map defined at each rational place $w$
+by
+\[
+(\Tr_{\mathbb A_K/\mathbb A_{\mathbb Q}}x)_w
+=\sum_{v\mid w}\Tr_{K_v/\mathbb Q_w}(x_v).
+\]
+There are finitely many places above $w$, and the trace of integral
+elements is integral, so it sends adeles to adeles.
+The definition of the canonical local characters gives
+\begin{equation}\label{eq:globaltrace}
+\psi_K(x)=\psi_{\mathbb Q}
+      (\Tr_{\mathbb A_K/\mathbb A_{\mathbb Q}}x).
+\end{equation}
+For diagonal $\alpha\in K$, the global trace is diagonal with
+value $\Tr_{K/\mathbb Q}(\alpha)$: the identity follows from
+$K\otimes_{\mathbb Q}\mathbb Q_w\simeq\prod_{v\mid w}K_v$
+and the trace of multiplication on this product. Hence
+$\psi_K$ is trivial on $K$.
+
+\begin{theorem}[Additive self-duality]\label{thm:globaldual}
+The map
+\[
+\mathbb A_K\longrightarrow(\mathbb A_K,+)^\wedge,\quad
+y\longmapsto(x\mapsto\psi_K(xy))
+\]
+is a topological group isomorphism.
+\end{theorem}
+\begin{proof}
+For a continuous character $\chi$ of $\mathbb A_K$, restriction
+to the coordinate group $K_v$ gives a unique local parameter
+$y_v\in K_v$, by Theorem~\ref{thm:selfdual}. Continuity gives a
+basic neighborhood of zero whose image under $\chi$ lies in a
+small arc containing no nontrivial subgroup of $\mathbb T$.
+For almost all finite $v$ that neighborhood contains the embedded
+subgroup $\mathcal O_v$, and consequently $\chi$ is trivial there.
+Thus $y_v\in\mathfrak D_v^{-1}=\mathcal O_v$ almost everywhere, by
+the local conductor formula and \eqref{eq:disclocal}. The family $y$
+is an adele. On the subgroup of elements with finite coordinate
+support the character agrees with $\psi_K(xy)$ by additivity.
+That subgroup is dense by the restricted product topology, so
+the equality holds everywhere. Uniqueness is local.
+
+For continuity into the compact-open topology, let $C$ be a
+compact set. It is contained in a finite stage by
+Proposition~\ref{prop:restricted}. Outside the exceptional places,
+choosing integral parameters makes the pairing trivial on $C$;
+at the finitely many other places local self-duality gives
+uniform closeness to one. Conversely, uniform closeness to one on
+a compact product of integral local rings, with zeros at finitely
+many exceptional places, forces the character to be trivial on
+that subgroup by the small-arc argument. Its local parameters must
+then lie in $\mathcal O_v^{\perp_{\psi_v}}$. Outside the finitely
+many different places these are $\mathcal O_v$. On the remaining
+coordinates, local topological self-duality imposes any prescribed
+parameter neighborhoods by uniform conditions on compact sets.
+This proves continuity of the inverse.
+\end{proof}
+
+\begin{definition}[Annihilator]
+For an additive subgroup $L\subseteq\mathbb A_K$ define
+$L^\perp=\{y:\psi_K(xy)=1\text{ for every }x\in L\}$.
+\end{definition}
+
+\begin{theorem}[Self-annihilation of the diagonal]\label{thm:annihilator}
+The canonical pairing satisfies $K^\perp=K$.
+\end{theorem}
+\begin{proof}
+The inclusion $K\subseteq K^\perp$ follows from the global trace
+identity and Lemma~\ref{lem:rationalcancel}.
+
+First suppose $K=\mathbb Q$. Let $y\in\mathbb Q^\perp$.
+Subtract a diagonal rational to make every finite coordinate integral,
+using Lemma~\ref{lem:finiteapprox}; this preserves membership in the
+annihilator. Testing against $1$ shows the real coordinate is an
+integer. Subtract this integer so the real coordinate is zero.
+For a fixed $p$ and any $n\geq1$, test against $p^{-n}$.
+Every local character except at $p$ contributes one, because
+all other finite coordinates remain integral and the real one is
+zero. Hence $p^{-n}y_p\in\mathbb Z_p$. This holds for every $n$,
+forcing $y_p=0$. Thus $\mathbb Q^\perp=\mathbb Q$.
+
+For a general number field, choose a rational basis $e_1,\ldots,e_d$
+and its trace-dual basis $e_1^*,\ldots,e_d^*$, characterized by
+$\Tr(e_i e_j^*)=1$ for $i=j$ and zero otherwise.
+The standard local decompositions identify
+$\mathbb A_K$ additively with $\mathbb A_{\mathbb Q}^{d}$ using
+either basis. To see the restricted-product compatibility one may
+first choose an integral basis: the identity
+$\mathcal O_K\otimes\mathbb Z_p\simeq\prod_{v\mid p}\mathcal O_v$
+identifies integral coordinate lattices, and a rational basis
+change and its inverse are integral outside finitely many primes.
+Write $y=\sum_j e_j^*y_j$ with $y_j\in\mathbb A_{\mathbb Q}$.
+For $a\in\mathbb Q$ test $y\in K^\perp$ against $ae_i\in K$.
+Equation \eqref{eq:globaltrace} gives
+$\psi_K(ae_i y)=\psi_{\mathbb Q}(ay_i)=1$.
+By the rational case each $y_i$ is diagonal in $\mathbb Q$.
+Hence $y$ is diagonal in $K$.
+\end{proof}
+
+\section{Adelic Fourier transform and self-dual measure}
+
+Let $dx_v$ be the self-dual local measure relative to $\psi_v$.
+At finite places its volume of $\mathcal O_v$ is
+$q_v^{-\delta_v/2}$ by \eqref{eq:volD}, with $\delta_v$ the
+different exponent. All but finitely many such volumes are one.
+Define the additive adelic Haar measure
+$dx=\prod_v dx_v$ by the restricted product construction.
+
+\begin{definition}[Adelic Schwartz--Bruhat functions]
+The complex vector space $\mathcal S(\mathbb A_K)$ is the span
+of functions of the form
+\[
+f(x)=f_\infty(x_\infty)\prod_{v\nmid\infty}f_v(x_v),
+\]
+where $f_\infty$ is Schwartz on the real vector space $K_\infty$,
+$f_v\in\mathcal S(K_v)$ and $f_v=\mathbf1_{\mathcal O_v}$
+almost everywhere. Such a function is called factorizable
+with an archimedean factor.
+\end{definition}
+The finite factor is locally constant, bounded and compactly
+supported. Each test function is integrable for $dx$ by
+local integrability and the product formula for the measure.
+
+\begin{definition}[Fourier transform]
+For $f\in\mathcal S(\mathbb A_K)$ define
+$\widehat f(y)=\int_{\mathbb A_K} f(x)\overline{\psi_K(xy)}\,dx$.
+\end{definition}
+
+\begin{proposition}[Factorization and inversion]\label{prop:globalfourier}
+The transform preserves $\mathcal S(\mathbb A_K)$ and for a
+factorizable function
+\[
+\widehat f(y)=\widehat f_\infty(y_\infty)
+                      \prod_{v\nmid\infty}\widehat f_v(y_v).
+\]
+Moreover $\widehat{\widehat f}(x)=f(-x)$, so $dx$ is self-dual.
+\end{proposition}
+\begin{proof}
+Fix $y$ and choose a finite exceptional set containing the
+nonstandard factors of $f$, the nonintegral coordinates of $y$
+and the different places. At every remaining place the integrand
+equals one on $\mathcal O_v$, vanishes outside it, and has integral
+one. Fubini's theorem reduces the integral to the finite product
+of local Fourier integrals and the archimedean integral. By
+\eqref{eq:volD}, the transform of $\mathbf1_{\mathcal O_v}$ is
+itself outside the different places. The transform is thus
+again a test function. Apply local inversion twice, including
+ordinary real Fourier inversion on $K_\infty$ with the trace
+pairing and its self-dual measure. Linearity proves the result.
+\end{proof}
+
+\subsection{Quotient measures and covolume}
+
+We recall the quotient integration theorem for locally compact
+abelian groups. Given a closed subgroup $H$ of $G$, Haar measures
+$dg$ and $dh$ determine a quotient Haar measure $d\bar g$ by
+\begin{equation}\label{eq:weilquotient}
+\int_G u(g)\,dg=\int_{G/H}\int_H u(gh)\,dh\,d\bar g.
+\end{equation}
+This is initially stated for continuous compactly supported
+functions and extends to nonnegative measurable and absolutely
+integrable functions. In an additive group use $g+h$ in place of
+$gh$. We invoke this standard Weil integration theorem
+\cite{weil,rudin}. For a discrete subgroup choose counting measure
+(each point has mass one). In that case a fundamental domain
+has measure equal to the volume of the quotient: apply the
+formula to its indicator, whose sum along each coset equals one.
+
+\begin{theorem}[Unit adelic covolume]\label{thm:covolume}
+For the canonical self-dual additive measure,
+\[
+\operatorname{vol}(\mathbb A_K/K)=1.
+\]
+\end{theorem}
+\begin{proof}
+Use the fundamental domain \eqref{eq:adddomain}. By
+Proposition~\ref{prop:disc} the ordinary Euclidean covolume of
+$j(\mathcal O_K)$ is $2^{-r_2}\sqrt{|D_K|}$. The self-dual
+measure on $K_\infty$ is ordinary Lebesgue measure at real
+places and twice ordinary two-dimensional Lebesgue measure at
+each complex place. Thus the archimedean factor has measure
+$\sqrt{|D_K|}$. At the finite places,
+\[
+\operatorname{vol}(\widehat{\mathcal O}_K)
+=\prod_{v\nmid\infty}q_v^{-\delta_v/2}=|D_K|^{-1/2}
+\]
+by \eqref{eq:disclocal}. Their product is one.
+\end{proof}
+The two appearances of the discriminant cancel: one measures
+the arithmetic lattice at infinity and the other the local
+trace-dual lattices.
+
+\section{Adelic Poisson summation}
+
+\begin{lemma}[Convergence of periodization]\label{lem:periodization}
+For $f\in\mathcal S(\mathbb A_K)$ the series
+\[
+P_f(x)=\sum_{\alpha\in K}f(x+\alpha)
+\]
+converges absolutely and locally uniformly, defining a continuous
+function on $\mathbb A_K/K$.
+\end{lemma}
+\begin{proof}
+It suffices to treat factorizable $f$. Let $C\subset\mathbb A_K$
+be compact. The finite projection of $C$ and the support of the
+finite factor of $f$ lie in some common finite stage. Their
+valuations at the finitely many unrestricted places are bounded
+below, so a common integer $m>0$ makes all these finite coordinates
+integral. If $x\in C$ and $f(x+\alpha)\ne0$, this implies
+$m\alpha\in\mathcal O_K$, by Lemma~\ref{lem:finiteapprox}.
+The image $j(m^{-1}\mathcal O_K)$ is a full lattice in the real
+$d$-dimensional space $K_\infty$. For $N>d$ the sum over this lattice
+of $(1+\|j(\alpha)\|)^{-N}$ converges: in coordinates of a lattice
+basis the Euclidean norm is comparable to the maximum coordinate
+norm, so a ball of radius $R$ contains $O((1+R)^d)$ lattice
+points, and grouping in dyadic shells gives convergence. Since
+$x_\infty$ ranges over a bounded set, Schwartz decay gives a
+constant $C_N$ with
+\[
+|f_\infty(x_\infty+j(\alpha))|
+\le C_N(1+\|j(\alpha)\|)^{-N}
+\]
+uniformly on $C$. The finite factor is bounded. The Weierstrass
+criterion proves absolute uniform convergence on $C$. Local
+compactness then gives continuity, and translating the argument
+by a diagonal element only reindexes the sum.
+\end{proof}
+
+\begin{lemma}[Fourier coefficients of the periodization]\label{lem:periodcoeff}
+Use the probability quotient Haar measure of
+Theorem~\ref{thm:covolume}. For $\beta\in K$,
+\[
+\int_{\mathbb A_K/K}P_f(x)\overline{\psi_K(\beta x)}\,d\bar x
+=\widehat f(\beta).
+\]
+\end{lemma}
+\begin{proof}
+The character descends to the quotient by
+Theorem~\ref{thm:annihilator}. The integral of the sum of absolute
+values of the summands is $\int_{\mathbb A_K}|f(x)|\,dx$ by
+\eqref{eq:weilquotient}, and is finite. This justifies exchanging
+sum and integral. As the character is unchanged by translating
+by elements of $K$, unfolding by the same quotient integration
+formula gives exactly the Fourier integral at $\beta$.
+\end{proof}
+
+\begin{theorem}[Adelic Poisson summation]\label{thm:poisson}
+For every $f\in\mathcal S(\mathbb A_K)$ and $x\in\mathbb A_K$,
+\begin{equation}\label{eq:poisson}
+\sum_{\alpha\in K} f(x+\alpha)
+=\sum_{\beta\in K}\widehat f(\beta)\psi_K(\beta x).
+\end{equation}
+Both sums converge absolutely, and the right-hand series
+converges uniformly on the adele ring. In particular
+$\sum_{\alpha\in K}f(\alpha)=\sum_{\beta\in K}\widehat f(\beta)$.
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{thm:globaldual} and \ref{thm:annihilator}, the
+characters of the compact quotient $\mathbb A_K/K$ are exactly
+$\psi_K(\beta\,\cdot)$ for $\beta\in K$.
+By Proposition~\ref{prop:globalfourier}, $\widehat f$ is a test
+function. Lemma~\ref{lem:periodization} at zero therefore gives
+$\sum_{\beta\in K}|\widehat f(\beta)|<\infty$.
+The right-hand series is consequently absolutely and uniformly
+convergent and defines a continuous function on the quotient.
+Orthogonality of distinct characters follows from translation
+invariance of Haar measure, so its Fourier coefficients are
+$\widehat f(\beta)$. By Lemma~\ref{lem:periodcoeff} these are also
+the Fourier coefficients of the left side.
+The linear span of the characters is a conjugation-stable algebra
+containing constants and separating points by Pontryagin duality.
+The Stone--Weierstrass theorem gives its uniform density among
+continuous functions on the compact quotient. If the difference
+of the two sides has all Fourier coefficients zero, approximation
+of its conjugate by linear combinations of characters shows that
+the integral of its squared absolute value is zero. Continuity
+and positivity of Haar measure on nonempty open sets imply the
+difference vanishes everywhere. The special case follows at $x=0$.
+\end{proof}
+
+\subsection{Scaled Poisson identity}
+
+For $a\in J_K$, set $f_a(x)=f(ax)$. It is a test function:
+outside a finite set $a_v$ is a unit and preserves the standard
+local indicator; on other factors scaling preserves the local test
+space. The change of variable for Haar measure is
+$d(ax)=|a|_{\mathbb A}\,dx$, by the local module property on
+measurable rectangles and Haar uniqueness. Thus
+$\widehat{f_a}(y)=|a|_{\mathbb A}^{-1}\widehat f(a^{-1}y)$.
+Apply Poisson summation to $f_a$:
+\begin{equation}\label{eq:scaledpoisson}
+\sum_{\alpha\in K}f(a\alpha)
+=|a|_{\mathbb A}^{-1}\sum_{\beta\in K}\widehat f(a^{-1}\beta).
+\end{equation}
+Define the theta sum over nonzero elements by
+$\Theta_f(a)=\sum_{\alpha\in K^\times}f(a\alpha)$.
+Removing the two zero terms from \eqref{eq:scaledpoisson} gives
+\begin{equation}\label{eq:theta}
+\boxed{\Theta_f(a)=|a|_{\mathbb A}^{-1}\Theta_{\widehat f}(a^{-1})
+             +|a|_{\mathbb A}^{-1}\widehat f(0)-f(0).}
+\end{equation}
+The correction terms will account for the poles in Tate's
+global theorem; the continuation itself is not a consequence of
+formal termwise multiplication of local functional equations.
+
+\section{The idele-class group}
+
+\begin{definition}[Idele classes and norm one]
+Put $J_K^1=\ker(|\cdot|_{\mathbb A})$ and define
+\[
+C_K=J_K/K^\times,\qquad C_K^1=J_K^1/K^\times.
+\]
+These quotients are the idele-class group and its norm-one
+subgroup. The product formula ensures that $K^\times\subseteq J_K^1$.
+\end{definition}
+The diagonal $K^\times$ is discrete in $J_K$ because the continuous
+map $J_K\to\mathbb A_K$ pulls back neighborhoods isolating elements
+of the diagonal $K$. It is closed, by the discrete-subgroup
+argument of Theorem~\ref{thm:adelattice}. The quotients are
+locally compact Hausdorff abelian groups (a quotient by a closed
+subgroup has an open quotient map sending compact neighborhoods
+onto compact neighborhoods).
+The module on $J_K$ descends to $C_K$.
+
+Fix an archimedean place $v_0$. For $t>0$ let $\iota(t)\in J_K$
+have all coordinates one except at $v_0$, where its coordinate
+is $t$ for a real place or $\sqrt t$ for a complex place.
+This is a continuous homomorphic splitting of the module. Hence
+\begin{equation}\label{eq:splitclass}
+J_K\simeq J_K^1\times\mathbb R_{>0},\qquad
+C_K\simeq C_K^1\times\mathbb R_{>0},
+\end{equation}
+with inverse induced by
+$x\mapsto(x\,\iota(|x|_{\mathbb A})^{-1},|x|_{\mathbb A})$.
+The splitting depends on a choice; the module does not.
+
+\subsection{Ideles and ideal classes}
+
+The ideal-valued homomorphism
+$\mathfrak a:J_K\to I_K$ is defined by
+\[
+\mathfrak a(x)=\prod_{v\nmid\infty}\mathfrak p_v^{v(x_v)}.
+\]
+The factorization has finite support. The map is surjective
+by making finitely many local coordinates powers of uniformizers.
+Its kernel is
+$K_\infty^\times\times\widehat{\mathcal O}_K^\times$,
+where $\widehat{\mathcal O}_K^\times=\prod_{v\nmid\infty}\mathcal O_v^\times$.
+This subgroup is open, so the map is continuous for the discrete
+topology on $I_K$. For $\alpha\in K^\times$,
+$\mathfrak a(\alpha)=(\alpha)$; furthermore the finite module
+of $x$ is $N(\mathfrak a(x))^{-1}$. Passing to the quotient
+gives a surjective continuous homomorphism $C_K\to\mathrm{Cl}(K)$.
+Its restriction to $C_K^1$ is still surjective since the
+splitting $\iota$ has associated ideal $\mathcal O_K$.
+
+Let $K_\infty^1=\{z\in K_\infty^\times:\prod_{v\mid\infty}|z_v|_v=1\}$.
+The kernel of the restricted ideal-class map identifies with
+\begin{equation}\label{eq:kernelidele}
+(K_\infty^1\times\widehat{\mathcal O}_K^\times)/\mathcal O_K^\times.
+\end{equation}
+Indeed, for an idele with principal ideal $(\alpha)$, multiplication
+by $\alpha^{-1}$ makes every finite coordinate a unit, and its
+archimedean module is then one. Two such representatives differ
+by a diagonal element with principal ideal $\mathcal O_K$, hence
+by a unit. The identification is topological because the subgroup
+with finite unit coordinates is open in $J_K^1$ and the quotient
+maps are open.
+
+\begin{theorem}[Compactness of the norm-one quotient]\label{thm:compactc}
+The group $C_K^1$ is compact.
+\end{theorem}
+\begin{proof}
+Write $t_0=r_1+r_2$ and
+$H=\{(u_i)\in\mathbb R^{t_0}:\sum_i u_i=0\}$. The logarithmic
+map $\ell_\infty:K_\infty^1\to H$ sending $z$ to
+$(\log|z_v|_v)_{v\mid\infty}$ is surjective, with compact
+kernel $T_\infty=\{1,-1\}^{r_1}\times\mathbb T^{r_2}$.
+Choosing positive $e^{u_v}$ at real places and $e^{u_v/2}$
+at complex ones gives a continuous splitting, so
+$K_\infty^1\simeq H\times T_\infty$.
+Dirichlet's unit theorem (Theorem~\ref{thm:units}) makes
+$\ell_\infty(\mathcal O_K^\times)$ a full lattice in $H$.
+Each element of \eqref{eq:kernelidele} therefore has a
+representative with logarithmic coordinate in the closure of a
+bounded lattice parallelepiped, phase in $T_\infty$, and finite
+coordinates in the compact group $\widehat{\mathcal O}_K^\times$.
+Their product is compact and surjects on the kernel.
+The ideal class group is finite; consequently $C_K^1$ is a
+finite union of translates of a compact subgroup.
+\end{proof}
+
+\section{Multiplicative Haar measure and the class-number volume}
+
+Take the multiplicative local measures of Chapter~\ref{ch:local}:
+unit volume one at each finite place, $dx/|x|$ at a real place,
+and $(2\pi)^{-1}dx/|z|_{\mathbb C}$ at a complex place
+with self-dual additive measure $dx=2\,du\,dv$.
+Their restricted product $d^\times x$ is Haar measure on $J_K$.
+The quotient integration theorem with counting measure on $K^\times$
+induces $d^\times\bar x$ on $C_K$.
+Under \eqref{eq:splitclass}, we normalize the measures $d^1x$
+on $J_K^1$ and $d^1\bar x$ on $C_K^1$ by requiring
+\[
+d^\times x=d^1x\,\frac{dt}{t},\qquad
+d^\times\bar x=d^1\bar x\,\frac{dt}{t},
+\qquad t=|x|_{\mathbb A}.
+\]
+Existence and uniqueness follow from product Haar measures and
+Haar uniqueness; the quotient measures are compatible by
+applying \eqref{eq:weilquotient} to factorizable functions in
+\eqref{eq:splitclass}. Changing the splitting multiplies the
+norm-one coordinate at each $t$ by a norm-one element, which
+does not affect its Haar measure.
+
+\begin{theorem}[Volume of the norm-one idele classes]\label{thm:idelecovol}
+In the prescribed normalization,
+\begin{equation}\label{eq:idelecovol}
+\operatorname{vol}(C_K^1)=\frac{2^{r_1}h_K R_K}{w_K}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+At a real place write $z=\varepsilon e^u$, with
+$\varepsilon\in\{1,-1\}$ and $u=\log|z|$. The measure is
+counting measure on the signs times $du$. At a complex place
+write $z=e^{u/2}e^{i\theta}$ with $u=\log|z|_{\mathbb C}$;
+the measure is $(2\pi)^{-1}du\,d\theta$. Thus the compact
+archimedean phases have total measure $2^{r_1}$. The finite
+unit group has volume one.
+
+Put $t_0=r_1+r_2$. The linear coordinate change
+$(u_1,\ldots,u_{t_0})\mapsto
+(u_1,\ldots,u_{t_0-1},\sum_v u_v)$ has determinant of
+absolute value one. When finite coordinates are units, $\sum_v u_v$
+is the logarithm of the global module. Disintegration by $dt/t$
+therefore leaves Lebesgue measure on the first $t_0-1$ logarithmic
+coordinates, the projected regulator convention in
+Chapter~\ref{ch:arithmetic}. When $t_0=1$ this is measure one
+on the zero-dimensional vector space.
+
+The $h_K$ fibers of the ideal-class map are translates of
+\eqref{eq:kernelidele}, so have equal volume. For its kernel,
+choose fundamental units generating a free subgroup complementary
+to the torsion group of roots of unity, of order $w_K$.
+The free units translate logarithms by the unit lattice, whose
+half-open fundamental parallelepiped has measure $R_K$.
+Over that domain retain the full compact phase and finite unit
+groups: each class modulo the free units has exactly one
+representative there, because no nontrivial element of the
+free unit subgroup has logarithm zero. Its measure is
+$2^{r_1}R_K$.
+The torsion units act freely on the resulting quotient by
+multiplication (the torsion subgroup intersects the free subgroup
+trivially); quotienting by this finite group with counting
+measure divides the volume by $w_K$. Multiplying by the number
+of ideal classes yields \eqref{eq:idelecovol}.
+\end{proof}
+
+\begin{remark}
+This volume depends on the normalization of the multiplicative
+measure. Choosing a different constant at complex places would
+change it. The convention here is consistent with
+$\Gamma_{\mathbb C}(s)=(2\pi)^{-s}\Gamma(s)$ and will give the
+correct analytic class number formula.
+\end{remark}
+
+\begin{example}
+For $K=\mathbb Q$, $h_K=R_K=1$, $r_1=1$, $w_K=2$:
+the volume of $C_K^1$ equals one. For $\mathbb Q(i)$, $r_1=0$,
+$h_K=R_K=1$, $w_K=4$: the volume equals $1/4$.
+For $\mathbb Q(\sqrt5)$ it is $2\log((1+\sqrt5)/2)$.
+These are exact checks against the arithmetic invariants of
+Chapter~\ref{ch:arithmetic}.
+\end{example}
+
+\section{Preparation for Tate's global theorem}
+
+The compact additive quotient, its self-annihilating diagonal and
+the unit covolume yield the scaled Poisson summation identity
+\eqref{eq:theta}. The norm-one idele-class quotient is compact,
+and its volume is given by \eqref{eq:idelecovol}. The splitting
+\eqref{eq:splitclass} separates this compact factor from the
+positive real module.
+
+The sum $\Theta_f(a)$ is invariant under $K^\times$, by reindexing
+its absolutely convergent series, so defines a function on $C_K$.
+In the next chapter we will study the integral
+\[
+Z_K(f,s)=\int_{J_K} f(x)|x|_{\mathbb A}^{s}\,d^\times x.
+\]
+The quotient integration formula converts it, when absolutely
+convergent, into the integral of $\Theta_f(x)|x|_{\mathbb A}^{s}$
+on $C_K$. Absolute convergence and the necessary decay estimates
+will be established before exchanging integration and summation.
+The scaled Poisson identity then relates the portions of this
+integral with module larger and smaller than one and isolates the
+polar terms. The class-number volume determines the residue, while
+the local different determines the discriminant normalization.
+This is the analytic bridge to the expansion of $\zeta_K$ at
+the origin, which Part II will use for the PPZ construction.

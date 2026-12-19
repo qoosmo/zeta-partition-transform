@@ -1,0 +1,872 @@
+\chapter{Local fields, Haar measures and harmonic analysis}\label{ch:local}
+
+The Euler factors of Chapter~\ref{ch:arithmetic} were obtained by
+counting ideals. We now construct the local analytic objects whose
+integrals produce exactly these factors. This chapter follows the
+mathematical order of Tate's local theory \cite[Chapter II]{tate}, with
+standard background from Serre \cite{serre}, Weil \cite{weil} and
+Rudin \cite{rudin}. Throughout, $K$ denotes a number field and $F$
+one of its completions. The archimedean and nonarchimedean
+normalizations are fixed together: a measure used for Fourier duality
+is not necessarily the measure used in an Euler-factor integral.
+
+\section{Absolute values, valuations and completions}
+
+\begin{definition}[Absolute value]
+An absolute value on a field $E$ is a function
+$\alpha:E\to\mathbb R_{\geq0}$ satisfying, for all $x,y\in E$,
+\[
+\alpha(x)=0\iff x=0,\qquad
+\alpha(xy)=\alpha(x)\alpha(y),\qquad
+\alpha(x+y)\leq\alpha(x)+\alpha(y).
+\]
+It is nontrivial if it is not identically $1$ on $E^\times=E\setminus\{0\}$.
+It is nonarchimedean if $\alpha(x+y)\leq\max(\alpha(x),\alpha(y))$,
+and archimedean otherwise. Its metric is $d(x,y)=\alpha(x-y)$.
+Two absolute values are equivalent if they induce the same topology.
+A place is an equivalence class of nontrivial absolute values.
+\end{definition}
+
+The stronger nonarchimedean triangle inequality implies that, if
+$\alpha(x)\ne\alpha(y)$, then $\alpha(x+y)=\max(\alpha(x),\alpha(y))$:
+apply the inequality also to $x=(x+y)-y$. Consequently the balls in
+a nonarchimedean field have particularly simple intersection properties.
+
+\begin{definition}[Discrete valuation]
+A discrete valuation on $E$ is a surjective map $v:E^\times\to\mathbb Z$
+such that $v(xy)=v(x)+v(y)$ and
+$v(x+y)\geq\min(v(x),v(y))$, with $v(0)=+\infty$. For any real $c>1$,
+the function $\alpha_c(x)=c^{-v(x)}$ for $x\ne0$, extended by $0$ at
+$0$, is a nonarchimedean absolute value. Different choices of $c$
+give the same topology.
+\end{definition}
+
+Its valuation ring, maximal ideal, residue field and group of units
+are, respectively,
+\[
+\mathcal O_v=\{x:v(x)\geq0\},\quad
+\mathfrak m_v=\{x:v(x)>0\},\quad
+k_v=\mathcal O_v/\mathfrak m_v,\quad
+\mathcal O_v^\times=\{x:v(x)=0\}.
+\]
+A uniformizer is an element $\varpi$ with $v(\varpi)=1$.
+
+\begin{lemma}\label{lem:valuationring}
+The valuation ring is a discrete valuation ring, its maximal ideal is
+$\varpi\mathcal O_v$, and each nonzero $x\in E$ has a unique expression
+$x=\varpi^n u$ with $n=v(x)\in\mathbb Z$ and $u\in\mathcal O_v^\times$
+once $\varpi$ is fixed.
+\end{lemma}
+\begin{proof}
+The valuation inequalities show that $\mathcal O_v$ is a ring and
+$\mathfrak m_v$ an ideal. Elements of valuation zero have inverses
+in the ring; elements of strictly positive valuation do not. Thus the
+complement of $\mathfrak m_v$ is the unit group, proving locality.
+Every nonzero ideal has an element of smallest valuation, say $a$.
+Any other element in the ideal is divisible by $a$ in the ring, so
+the ideal equals $(a)$. The remaining assertions follow by taking
+$u=x\varpi^{-v(x)}$.
+\end{proof}
+
+\begin{definition}[Completion]
+A metric space is complete if every Cauchy sequence has a limit in
+that space. For a field endowed with an absolute value, its completion
+is the set of Cauchy sequences modulo the equivalence
+$(x_n)\sim(y_n)$ if $\alpha(x_n-y_n)\to0$. Addition and multiplication
+are defined termwise, and the extended absolute value is
+$\widehat\alpha([(x_n)])=\lim_n\alpha(x_n)$.
+\end{definition}
+
+These formulas are well-defined since Cauchy sequences are bounded
+and the reverse triangle inequality holds. If a sequence represents a
+nonzero class, its absolute values are bounded away from zero for
+all sufficiently large indices. Taking the inverses of these terms
+defines an inverse class: indeed,
+$\alpha(x_n^{-1}-x_m^{-1})=\alpha(x_n-x_m)/(\alpha(x_n)\alpha(x_m))$.
+This constructs a field. The standard metric completion theorem
+gives completeness and density of the original field (via constant
+sequences). A nonarchimedean inequality passes to limits. In the
+discrete case the valuation of a Cauchy sequence with nonzero limit
+is eventually constant, by the strict-inequality observation above.
+
+For a rational prime $p$ and $x=a/b\in\mathbb Q^\times$, let
+$v_p(x)=v_p(a)-v_p(b)$, where $v_p(a)$ is the exponent of $p$ in
+the factorization of the nonzero integer $a$. The completion of
+$\mathbb Q$ for $|x|_p=p^{-v_p(x)}$ is $\mathbb Q_p$.
+Its valuation ring is $\mathbb Z_p$.
+
+\begin{definition}[Local field]
+In this manuscript, a local field is a nondiscrete locally compact
+topological field of characteristic zero. A topological field is a
+field with a Hausdorff topology for which addition, multiplication
+and inversion on the nonzero elements are continuous. Locally compact
+means that each point has a neighborhood with compact closure.
+\end{definition}
+
+We use the standard classification: an archimedean completion of
+a number field is $\mathbb R$ or $\mathbb C$; a nonarchimedean
+completion is a finite extension of $\mathbb Q_p$ for a unique
+rational prime $p$ \cite{serre,neukirch}. Conversely these fields
+are local fields. Only these characteristic-zero cases are needed.
+For a prime ideal $\mathfrak p$ of $\mathcal O_K$, the valuation on
+$K$ is obtained from the exponent of $\mathfrak p$ in $(x)$; we write
+$K_{\mathfrak p}$ for the completion and $\mathcal O_{\mathfrak p}$
+for its valuation ring. The residue field has cardinality
+$q_{\mathfrak p}=N(\mathfrak p)$, since completion preserves the
+residue field of a discrete valuation. To see this last assertion,
+approximate an integral element of the completion by an element of
+$K$ with error of strictly positive valuation; reduction is unchanged.
+
+\section{Topology of nonarchimedean local fields}
+
+Let $F$ be a finite extension of $\mathbb Q_p$. Denote its normalized
+integer valuation by $v$, valuation ring by $\mathcal O$, maximal
+ideal by $\varpi\mathcal O$, residue cardinality by $q$ and unit group
+by $\mathcal O^\times$. The metric absolute value used here is
+$|x|=q^{-v(x)}$. We write $\mathbb F_q$ for a finite field of
+cardinality $q$.
+
+\begin{proposition}[Ball structure and compactness]\label{prop:balls}
+For every integer $n$, the sets $a+\varpi^n\mathcal O$ are both open
+and closed. They form a basis of the topology. For $n\geq1$,
+$|\mathcal O/\varpi^n\mathcal O|=q^n$. The ring $\mathcal O$ is
+compact, and $F$ is locally compact.
+\end{proposition}
+\begin{proof}
+The balls are translates of additive subgroups, and their complements
+are unions of other cosets; hence they are open and closed. The
+successive quotients
+$\varpi^j\mathcal O/\varpi^{j+1}\mathcal O$ are isomorphic as additive
+groups to $\mathcal O/\varpi\mathcal O$ by multiplication by
+$\varpi^j$. Induction gives the cardinality formula.
+
+To prove compactness, consider any sequence in $\mathcal O$. Pass to
+an infinite subsequence lying in a single residue class modulo
+$\varpi\mathcal O$, then modulo $\varpi^2\mathcal O$, and continue.
+The diagonal subsequence is Cauchy, so converges in $F$ by completeness.
+Because $\mathcal O$ is closed, the limit belongs to $\mathcal O$.
+Sequential compactness is equivalent to compactness in a metric
+space. Every point of $F$ has a compact ball as a neighborhood.
+\end{proof}
+
+\begin{corollary}
+The multiplicative group decomposes as
+\[
+F^\times=\coprod_{n\in\mathbb Z}\varpi^n\mathcal O^\times
+\simeq\mathbb Z\times\mathcal O^\times
+\]
+as a topological group, with $\mathbb Z$ discrete. The unit group
+$\mathcal O^\times=\mathcal O\setminus\varpi\mathcal O$ is compact
+and open in $F^\times$.
+\end{corollary}
+\begin{proof}
+The decomposition is Lemma~\ref{lem:valuationring}. The valuation
+is locally constant on $F^\times$, making the inverse
+$x\mapsto(v(x),\varpi^{-v(x)}x)$ continuous. The unit group is a
+closed subset of the compact ring and is open.
+\end{proof}
+
+\section{Locally compact groups and Haar measure}
+
+\begin{definition}
+A topological group is a group endowed with a Hausdorff topology for
+which multiplication and inversion are continuous. A locally compact
+abelian group is a locally compact topological group whose law is
+commutative. We denote by $G^\wedge$ its character group in
+Section~\ref{sec:duality}. The additive group $(F,+)$ and
+multiplicative group $(F^\times,\cdot)$ of a local field are examples.
+\end{definition}
+
+\begin{definition}[Measure and Haar measure]
+The Borel $\sigma$-algebra of a topological space is the
+$\sigma$-algebra generated by its open sets. A (positive) measure is
+a countably additive map on this $\sigma$-algebra with values in
+$[0,+\infty]$ and value zero on the empty set. Here a Radon measure
+is a Borel measure finite on compact sets, inner regular on open
+sets and outer regular on Borel sets. A positive Haar measure on a
+locally compact group is a nonzero Radon measure $\mu$ satisfying
+$\mu(gA)=\mu(A)$ for all Borel sets $A$ and all $g\in G$.
+\end{definition}
+For additive groups we use translations $a+A$ instead of $gA$.
+Inner regularity means approximation of measure from below by
+compact subsets; outer regularity means approximation from above
+by open supersets. Integration is Lebesgue integration with respect
+to the measure under consideration.
+
+\begin{theorem}[Haar]
+Every locally compact group has a positive left Haar measure,
+unique up to multiplication by a positive real constant.
+It is positive on every nonempty open set. For an abelian group
+left and right invariance coincide.
+\end{theorem}
+This is a fundamental existence theorem of abstract harmonic
+analysis; we invoke it, rather than reproduce the general
+construction. A reference is \cite{rudin,weil}. In particular, a
+nonarchimedean local field has a unique additive Haar measure
+$\mu_0$ normalized by $\mu_0(\mathcal O)=1$.
+
+\begin{lemma}[Volumes of balls]\label{lem:ballvol}
+For any additive Haar measure $\mu$ on $F$ and any $n\in\mathbb Z$,
+\[
+\mu(\varpi^n\mathcal O)=q^{-n}\mu(\mathcal O).
+\]
+\end{lemma}
+\begin{proof}
+The quotient of $\varpi^n\mathcal O$ by $\varpi^{n+1}\mathcal O$
+has $q$ elements. Its $q$ cosets have equal measure by translation
+invariance, proving the relation between consecutive volumes.
+Induction in both directions gives the formula.
+\end{proof}
+
+\begin{definition}[Multiplicative module]
+For $a\in F^\times$, the map $x\mapsto ax$ is an automorphism of the
+additive topological group. The measure $A\mapsto\mu(aA)$ is again
+Haar, so uniqueness provides a number $|a|_F>0$ such that
+$\mu(aA)=|a|_F\mu(A)$. This number is independent of the scaling
+of $\mu$ and is called the module of multiplication by $a$.
+Set $|0|_F=0$.
+\end{definition}
+
+\begin{proposition}[Normalization of the module]\label{prop:module}
+The module is multiplicative and is given by
+\[
+|a|_F=
+\begin{cases}
+|a|,&F=\mathbb R,\\
+|a|^2,&F=\mathbb C,\\
+q^{-v(a)},&F\text{ nonarchimedean},
+\end{cases}
+\]
+where the first two right-hand sides use the ordinary real or complex
+modulus.
+\end{proposition}
+\begin{proof}
+The scaling of two successive multiplications proves multiplicativity.
+For $F=\mathbb R$ this follows by change of variables in Lebesgue
+measure. For $\mathbb C$ the real linear map $z\mapsto az$ has
+determinant $|a|^2$. In the last case write $a=\varpi^n u$ with
+$u\in\mathcal O^\times$. Then $a\mathcal O=\varpi^n\mathcal O$ and
+Lemma~\ref{lem:ballvol} gives the result.
+\end{proof}
+
+In particular the squared complex modulus is deliberately called a
+module, not an absolute value satisfying the ordinary triangle
+inequality. The normalizations coincide with those used in the
+product formula of Chapter~\ref{ch:arithmetic}.
+
+\begin{proposition}[Multiplicative Haar measure]\label{prop:mult}
+If $dx$ is an additive Haar measure, then
+\[
+d^\times x=c_F\frac{dx}{|x|_F},\qquad x\in F^\times,
+\]
+is a multiplicative Haar measure for any $c_F>0$.
+\end{proposition}
+\begin{proof}
+The density is continuous and positive on $F^\times$ and is bounded
+on every compact subset there, so defines a Radon measure. For
+$a\in F^\times$, make the substitution $x=ay$:
+\[
+\int_{aA}\frac{dx}{|x|_F}
+=\int_A\frac{|a|_F\,dy}{|a|_F|y|_F}
+=\int_A\frac{dy}{|y|_F}.
+\]
+It is nonzero and multiplicatively invariant.
+\end{proof}
+For nonarchimedean $F$, we shall normalize this measure by
+$\int_{\mathcal O^\times}d^\times x=1$. If the additive measure
+has $\mu(\mathcal O)=m$, then
+\[
+d^\times x=\frac{1}{m(1-q^{-1})}\frac{dx}{|x|_F}.
+\]
+Every multiplicative shell $\varpi^n\mathcal O^\times$ therefore
+has multiplicative volume one; its additive volume is
+$m(1-q^{-1})q^{-n}$. The distinction between these two measures
+is essential.
+
+\section{Characters and Pontryagin duality}\label{sec:duality}
+
+\begin{definition}[Character and annihilator]
+A character of a locally compact abelian group $G$ is a continuous
+homomorphism $\chi:G\to\mathbb T$, where
+$\mathbb T=\{z\in\mathbb C:|z|=1\}$ has multiplication as group
+law. The group $G^\wedge$ of all such characters, endowed with
+pointwise multiplication and the topology of uniform convergence
+on compact subsets, is its Pontryagin dual.
+For a subgroup $H\subseteq G$, its annihilator is
+$H^\perp=\{\chi\in G^\wedge:\chi(h)=1\ \forall h\in H\}$.
+\end{definition}
+
+\begin{theorem}[Pontryagin duality]
+For a locally compact abelian group $G$, the dual is locally
+compact and the evaluation map
+$G\to(G^\wedge)^\wedge$, $g\mapsto(\chi\mapsto\chi(g))$,
+is a topological isomorphism.
+\end{theorem}
+We use the theorem as a standard result, with reference
+\cite{rudin,weil}. For local fields, the particular identification
+with the additive dual can be made explicit; this is what fixes the
+measure for Fourier inversion.
+
+\subsection{Canonical characters of the rational completions}
+
+On $\mathbb R$ define $\psi_\infty(x)=\exp(2\pi i x)$. Every
+continuous character of $\mathbb R$ has the form
+$x\mapsto\exp(2\pi i ax)$ for a unique $a\in\mathbb R$
+(the standard classification of the characters of a real vector
+space).
+
+On $\mathbb Q_p$, every $x$ has a unique convergent expansion
+$x=\sum_{n\geq N}a_np^n$, where $N\in\mathbb Z$ and
+$a_n\in\{0,\ldots,p-1\}$. This expansion is constructed by successive
+reduction modulo $p$ after multiplying by a suitable power of $p$.
+Define the $p$-adic fractional part by
+$\{x\}_p=\sum_{N\leq n<0}a_np^n$ (zero for an empty sum).
+It is the unique element of $\mathbb Z[1/p]\cap[0,1)$ congruent
+to $x$ modulo $\mathbb Z_p$. Set
+\[
+\psi_p(x)=\exp(-2\pi i\{x\}_p).
+\]
+The difference
+$\{x+y\}_p-\{x\}_p-\{y\}_p$ belongs to
+$\mathbb Z[1/p]\cap\mathbb Z_p=\mathbb Z$. Hence $\psi_p$ is
+an additive homomorphism. Its kernel is $\mathbb Z_p$, which is
+open, so it is continuous.
+
+\begin{lemma}[Dual of $\mathbb Q_p$]\label{lem:qpdual}
+Every continuous character of $(\mathbb Q_p,+)$ is uniquely of
+the form $x\mapsto\psi_p(ax)$ for some $a\in\mathbb Q_p$.
+\end{lemma}
+\begin{proof}
+Let $\chi$ be a character. By continuity, some $p^m\mathbb Z_p$
+has its image in a proper open arc around $1$ containing no
+nontrivial subgroup of $\mathbb T$ (for example the arc with
+positive real part). Thus $\chi$ is trivial there. Replacing
+$\chi(x)$ by $\chi(p^m x)$ reduces to $m=0$. In this case, on
+$p^{-n}\mathbb Z_p/\mathbb Z_p\simeq\mathbb Z/p^n\mathbb Z$
+the character is determined by
+$\chi(p^{-n})=\exp(-2\pi i b_n/p^n)$ for a unique residue
+$b_n\bmod p^n$. The equality
+$\chi(p^{-n})=\chi(p^{-n-1})^p$ implies
+$b_{n+1}\equiv b_n\pmod {p^n}$. These compatible residues determine
+$b\in\mathbb Z_p$ by completeness. The characters
+$\chi(x)$ and $\psi_p(bx)$ agree on each of those cyclic groups,
+hence on their union $\mathbb Q_p/\mathbb Z_p$. Undoing the
+initial rescaling gives $a=p^{-m}b$.
+If $\psi_p((a-a')x)=1$ for every $x$ and $a-a'\ne0$, multiplication
+by $a-a'$ is surjective, contradicting nontriviality of $\psi_p$.
+\end{proof}
+
+\subsection{Canonical characters of finite extensions}
+
+For $F/\mathbb Q_p$ finite, let
+\[
+\psi_F(x)=\psi_p(\Tr_{F/\mathbb Q_p}(x)).
+\]
+The trace of a finite field extension is defined by the trace of
+multiplication, just as in Chapter~\ref{ch:arithmetic}.
+For $\mathbb C/\mathbb R$ use
+$\psi_{\mathbb C}(z)=\psi_\infty(\Tr_{\mathbb C/\mathbb R}z)
+=\exp(4\pi i\Re z)$; for $\mathbb R$ use $\psi_\infty$.
+The trace is surjective since these extensions are separable in
+characteristic zero, so each character is nontrivial.
+
+\begin{theorem}[Additive self-duality of local fields]\label{thm:selfdual}
+For a nontrivial additive character $\psi$ of $F$, the map
+\[
+F\longrightarrow (F,+)^\wedge,\qquad
+a\longmapsto(x\mapsto\psi(ax))
+\]
+is an isomorphism of topological groups.
+\end{theorem}
+\begin{proof}
+First take $\psi=\psi_F$. Identify a finite extension
+$F/\mathbb Q_p$ with $\mathbb Q_p^d$ as a topological vector
+space using a basis $e_1,\ldots,e_d$ (the equivalence of norms
+on a finite-dimensional local vector space is standard;
+see \cite{serre}). A continuous character $\chi$ on $F$ restricts
+to characters $x\mapsto\chi(xe_i)$ on $\mathbb Q_p$.
+By Lemma~\ref{lem:qpdual} each is represented by some $b_i$.
+The trace pairing is nondegenerate, so there is a unique $a$
+with $\Tr(ae_i)=b_i$ for all $i$. This gives
+$\chi(x)=\psi_F(ax)$ by additivity. The archimedean cases follow
+from the corresponding classification on $\mathbb R^d$ and
+nondegeneracy of the real trace pairing.
+
+Continuity of the map follows from continuity of multiplication
+and uniformity on compact sets. In the nonarchimedean case
+its inverse is continuous because the characters trivial on
+each compact open ball form a neighborhood basis at the
+identity in the dual: containment in a sufficiently small arc
+forces triviality on that ball. Under the trace identification
+these annihilators are fractional-ideal balls (proved explicitly
+below). In the real case a nonzero parameter bounded away from
+zero cannot give uniform convergence of the character to $1$ on
+compact intervals; the same argument applies coordinatewise to
+$\mathbb C$. This proves the topological assertion.
+Any other nontrivial $\psi$ equals $\psi_F(b\,\cdot)$ for a
+unique $b\ne0$, and multiplication by $b$ is a homeomorphism.
+\end{proof}
+
+\section{The conductor and the local different}
+
+For an additive character $\psi$ on $F$ and an additive subgroup $H$,
+write
+\[
+H^{\perp_\psi}=\{y\in F:\psi(xy)=1\text{ for every }x\in H\}.
+\]
+In the nonarchimedean case define the conductor ideal of $\psi$
+in the additive sense to be $\mathcal O^{\perp_\psi}$.
+It is the largest fractional ideal on which $\psi$ is trivial.
+
+\begin{lemma}\label{lem:conduct}
+For a nontrivial continuous additive character $\psi$ there is an
+integer $c$ such that
+$\mathcal O^{\perp_\psi}=\varpi^c\mathcal O$.
+For every integer $n$,
+\[
+(\varpi^n\mathcal O)^{\perp_\psi}
+=\varpi^{c-n}\mathcal O.
+\]
+\end{lemma}
+\begin{proof}
+Continuity implies triviality on a sufficiently small ball
+$\varpi^m\mathcal O$, by the small-arc argument of
+Lemma~\ref{lem:qpdual}. The annihilator of $\mathcal O$ is
+an $\mathcal O$-submodule of $F$ containing that ball. It
+is proper since otherwise $\psi(y)=1$ for all $y$, taking
+$x=1$. Its nonzero valuations are bounded below, for if they
+were unbounded below it would contain every element of $F$.
+Let $c$ be the least valuation; an element of that valuation
+generates $\varpi^c\mathcal O$, proving equality. The second
+formula follows by factoring out $\varpi^n$ in the pairing.
+\end{proof}
+This convention uses the conductor ideal itself; alternative
+conductor-exponent conventions differ by a sign.
+
+\begin{definition}[Local different]
+For $F/\mathbb Q_p$ finite put
+\[
+\mathfrak D_F^{-1}
+=\{y\in F:\Tr_{F/\mathbb Q_p}(y\mathcal O)\subseteq\mathbb Z_p\}.
+\]
+This is the local codifferent, and its inverse
+$\mathfrak D_F=\varpi^\delta\mathcal O$ is the local different.
+\end{definition}
+For the canonical trace character, since $\ker\psi_p=\mathbb Z_p$,
+the definitions immediately give
+$\mathcal O^{\perp_{\psi_F}}=\mathfrak D_F^{-1}
+=\varpi^{-\delta}\mathcal O$. Moreover $\delta\geq0$: the trace
+of every integral element belongs to $\mathbb Z_p$, so
+$\mathcal O\subseteq\mathfrak D_F^{-1}$.
+
+For a number field $K$ these ideals are the completions of the
+global codifferent and different. In particular
+\begin{equation}\label{eq:disclocal}
+|D_K|=\prod_{\mathfrak p}q_{\mathfrak p}^{\delta_{\mathfrak p}}.
+\end{equation}
+This localization property of the trace pairing follows from
+$K\otimes_{\mathbb Q}\mathbb Q_p\simeq\prod_{\mathfrak p\mid p}
+K_{\mathfrak p}$ and from the analogous identity for the integer
+rings; the trace on a product is the sum of its factor traces
+\cite{serre,neukirch}. It also follows that all but finitely many
+$\delta_{\mathfrak p}$ vanish.
+
+\section{Schwartz--Bruhat functions and Fourier transformation}
+
+\begin{definition}[Test functions]
+For $F=\mathbb R^d$ with $d=1$ or $2$, the Schwartz space
+$\mathcal S(F)$ consists of smooth functions $f:F\to\mathbb C$
+such that $\sup_x|x^\alpha\partial^\beta f(x)|<\infty$ for every
+pair of multi-indices $\alpha,\beta\in\mathbb Z_{\geq0}^d$.
+Here $x^\alpha=\prod_i x_i^{\alpha_i}$ and
+$\partial^\beta=\prod_i(\partial/\partial x_i)^{\beta_i}$.
+For nonarchimedean $F$, $\mathcal S(F)$ consists of locally constant
+complex functions with compact support.
+The support is the closure of the set on which $f$ is nonzero.
+In either case these are called Schwartz--Bruhat functions.
+\end{definition}
+
+\begin{lemma}
+In the nonarchimedean case every element of $\mathcal S(F)$ is a
+finite linear combination of characteristic functions of balls
+$a+\varpi^n\mathcal O$.
+\end{lemma}
+\begin{proof}
+Local constancy gives a ball around each point of the compact
+support on which the function is constant. Finitely many such
+balls cover the support, and one can refine them to balls with
+a common radius by choosing the largest exponent among their
+radii. The quotients of nested balls are finite by
+Proposition~\ref{prop:balls}; hence the refinement is finite.
+Outside the covered support the function vanishes. The function
+is therefore a finite linear combination of the indicated
+characteristic functions.
+\end{proof}
+
+\begin{definition}[Fourier transform]
+Fix a nontrivial additive character $\psi$ and an additive Haar
+measure $dx$. For $f\in\mathcal S(F)$ define
+\[
+\widehat f(y)=\int_F f(x)\overline{\psi(xy)}\,dx.
+\]
+The integral converges absolutely. We use the conjugated character
+in the forward transform; thus the inverse transform uses $\psi$
+rather than its conjugate.
+\end{definition}
+
+\begin{lemma}[Orthogonality on compact additive subgroups]
+For a compact open additive subgroup $H$ of a nonarchimedean field,
+\[
+\int_H\overline{\psi(xy)}\,dx
+=\begin{cases}\mu(H),&y\in H^{\perp_\psi},\\0,&\text{otherwise}.
+\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+If the character is trivial on $H$, the integrand is one. Otherwise
+choose $h\in H$ with $\psi(hy)\ne1$. Translating $x$ by $h$
+multiplies the integral by $\overline{\psi(hy)}$ but leaves its
+value unchanged by Haar invariance. The integral is consequently zero.
+\end{proof}
+
+Writing $\mathbf1_A$ for the characteristic function of a set $A$,
+we get for $H=\varpi^n\mathcal O$,
+\begin{equation}\label{eq:ballfourier}
+\widehat{\mathbf1_{a+H}}(y)
+=\mu(H)\overline{\psi(ay)}\mathbf1_{H^{\perp_\psi}}(y).
+\end{equation}
+In particular, Fourier transformation sends $\mathcal S(F)$ to itself:
+the formula proves this for the nonarchimedean case by the preceding
+spanning lemma, and the corresponding result for real Schwartz
+functions is classical Fourier analysis.
+
+\begin{theorem}[Self-dual Haar measure and inversion]\label{thm:inversion}
+For each nontrivial additive character $\psi$ there is a unique
+positive additive Haar measure for which
+\[
+\widehat{\widehat f}(x)=f(-x)
+\quad\text{for every }f\in\mathcal S(F).
+\]
+It is called self-dual with respect to $\psi$. In the nonarchimedean
+case, if $\mathcal O^{\perp_\psi}=\varpi^c\mathcal O$, its
+normalization is $\mu(\mathcal O)=q^{c/2}$.
+\end{theorem}
+\begin{proof}
+For the nonarchimedean case, use \eqref{eq:ballfourier} twice.
+The double transform of $\mathbf1_{a+H}$ equals
+\[
+\mu(H)\mu(H^{\perp_\psi})\,\mathbf1_{-a+H}(x).
+\]
+By Lemma~\ref{lem:conduct}, $(H^{\perp_\psi})^{\perp_\psi}=H$.
+If $m=\mu(\mathcal O)$ and $H=\varpi^n\mathcal O$, the volume
+product equals $(mq^{-n})(mq^{-(c-n)})=m^2q^{-c}$. Choosing
+$m=q^{c/2}$ proves inversion on all ball indicators and hence all
+test functions. Uniqueness follows from the positive scalar in
+Haar uniqueness (two successive transforms scale by its square).
+
+For $F=\mathbb R$ and $\psi_\infty$, ordinary Lebesgue measure is
+self-dual by the classical Fourier inversion theorem on the Schwartz
+space. For $\mathbb C$ and $\psi_{\mathbb C}$, write $z=u+iv$,
+$w=a+ib$; the real bilinear pairing is
+$\Tr(zw)=2(ua-vb)$. Relative to standard real Fourier inversion,
+the change of frequency coordinates $(a,b)\mapsto(2a,-2b)$ has
+absolute determinant $4$. Thus the self-dual measure is
+$2\,du\,dv$: applying the transform twice contributes $2^2/4=1$.
+For an arbitrary character $\psi(ax)$ the self-dual measure is
+$|a|_F^{1/2}dx$, as is seen by changing variables in the double
+transform. This also proves uniqueness in the archimedean cases.
+\end{proof}
+
+The canonical self-dual measure at a finite place satisfies
+\begin{equation}\label{eq:volD}
+\mu(\mathcal O)=q^{-\delta/2},\qquad
+\widehat{\mathbf1_{\mathcal O}}=
+q^{-\delta/2}\mathbf1_{\mathfrak D_F^{-1}}.
+\end{equation}
+The negative exponent is important: the annihilator of the integer
+ring has additive volume $q^{\delta/2}$, so the two volumes multiply
+to one.
+
+\begin{corollary}[Parseval identity on test functions]
+For the self-dual measure and $f,g\in\mathcal S(F)$,
+$\int_F\widehat f(y)\overline{\widehat g(y)}\,dy
+=\int_F f(x)\overline{g(x)}\,dx$.
+\end{corollary}
+\begin{proof}
+Use Fourier inversion and Fubini's theorem; all functions and their
+transforms are integrable, so the iterated integrals are absolutely
+convergent. Explicitly,
+$\overline{\widehat g(y)}=\int_F\overline{g(x)}\psi(xy)\,dx$,
+and the inner integral of $\widehat f(y)\psi(xy)$ equals $f(x)$.
+\end{proof}
+
+\section{Local zeta integrals}
+
+\begin{definition}[Multiplicative character and local zeta integral]
+A unitary multiplicative character is a continuous homomorphism
+$\chi:F^\times\to\mathbb T$. For $f\in\mathcal S(F)$ and
+$s\in\mathbb C$, define, when absolutely convergent,
+\[
+Z_F(f,\chi,s)=\int_{F^\times} f(x)\chi(x)|x|_F^s\,d^\times x,
+\quad |x|_F^s=\exp(s\log|x|_F).
+\]
+The homomorphism $x\mapsto\chi(x)|x|_F^s$ is a quasi-character
+(a continuous homomorphism to $\mathbb C^\times$).
+\end{definition}
+
+\begin{proposition}[Initial domain of holomorphy]
+For any unitary $\chi$ and Schwartz--Bruhat function $f$,
+$Z_F(f,\chi,s)$ converges absolutely and locally uniformly for
+$\Re s>0$, and is holomorphic there.
+\end{proposition}
+\begin{proof}
+In the nonarchimedean case, compact support bounds the valuations
+of nonzero elements in the support from below. On a shell of
+valuation $n$, the absolute integrand is bounded by
+$\|f\|_\infty q^{-n\Re s}$ and the multiplicative measure of the
+shell is one. The tail is a geometric series, uniformly convergent
+on compact subsets of the stated half-plane.
+For $\mathbb R$ or $\mathbb C$ use polar coordinates in a real
+space of dimension $d=1$ or $2$. Up to a constant the radial
+measure is $dr/r$, where $r$ is the ordinary Euclidean modulus,
+and $|x|_F=r^d$. Near zero the integrand is bounded by
+a constant times $r^{d\Re s-1}\,dr$; at infinity the Schwartz
+decay dominates any fixed power. These estimates remain integrable
+after multiplication by any fixed power of $|\log |x|_F|$ on
+compact subsets of $\Re s>0$. Differentiation under the integral
+therefore proves holomorphy (equivalently, use dominated convergence
+and Morera's theorem).
+\end{proof}
+
+\subsection{Nonarchimedean local factors}
+
+A multiplicative character is called unramified if it is trivial
+on $\mathcal O^\times$, and ramified otherwise. For unramified
+$\chi$, the decomposition of $F^\times$ shows
+$\chi(\varpi^n u)=\chi(\varpi)^n$. In this case define
+\[
+L_F(\chi,s)=\frac{1}{1-\chi(\varpi)q^{-s}}.
+\]
+For ramified $\chi$ set $L_F(\chi,s)=1$; this is the local
+degree-one $L$-factor convention.
+
+\begin{proposition}[Recovery of the Euler factor]\label{prop:eulerlocal}
+With $\int_{\mathcal O^\times}d^\times x=1$, for unramified
+$\chi$ one has
+\[
+Z_F(\mathbf1_{\mathcal O},\chi,s)
+=\sum_{n\geq0}\chi(\varpi)^n q^{-ns}
+=L_F(\chi,s),\qquad \Re s>0.
+\]
+In particular the trivial character gives $(1-q^{-s})^{-1}$.
+\end{proposition}
+\begin{proof}
+Decompose $\mathcal O\setminus\{0\}$ into multiplicative shells.
+Each shell has multiplicative measure one, the character is
+constant on it, and the module equals $q^{-n}$. Summing a
+geometric series proves the formula.
+\end{proof}
+
+\begin{proposition}[Local meromorphic continuation]
+For all unitary $\chi$ and $f\in\mathcal S(F)$ in the
+nonarchimedean case, $Z_F(f,\chi,s)/L_F(\chi,s)$ is a Laurent
+polynomial in $q^{-s}$ (a finite sum of integer powers with
+complex coefficients).
+\end{proposition}
+\begin{proof}
+Let
+\[
+I_n=\int_{\mathcal O^\times}f(\varpi^n u)\chi(u)\,d^\times u.
+\]
+Then $Z_F=\sum_n I_n\chi(\varpi)^nq^{-ns}$. For sufficiently
+negative $n$, $I_n=0$ by compact support. For sufficiently
+large $n$, local constancy at zero gives
+$I_n=f(0)\int_{\mathcal O^\times}\chi(u)\,d^\times u$.
+This unit-character integral is $1$ if $\chi$ is unramified
+and $0$ otherwise, by the same invariance argument as additive
+orthogonality. Hence the tail is either zero or a geometric
+series with denominator $1-\chi(\varpi)q^{-s}$. Multiplication
+by that denominator in the unramified case leaves a Laurent
+polynomial.
+\end{proof}
+
+For the canonical character and self-dual additive measure,
+\eqref{eq:volD} gives the transformed standard integral
+\begin{equation}\label{eq:localstandard}
+Z_F(\widehat{\mathbf1_{\mathcal O}},1,1-s)
+=q^{\delta(1/2-s)} L_F(1,1-s).
+\end{equation}
+Indeed the transformed indicator is supported on valuations
+$n\geq-\delta$, each shell has multiplicative volume one,
+and the geometric sum starts at $-\delta$. This equality first
+holds for $\Re(1-s)>0$ and extends meromorphically wherever
+both sides are defined.
+
+\begin{theorem}[Local functional equation for the trivial character]
+For nonarchimedean $F$ and the canonical trace character,
+\[
+\frac{Z_F(\widehat f,1,1-s)}{L_F(1,1-s)}
+=q^{\delta(1/2-s)}
+\frac{Z_F(f,1,s)}{L_F(1,s)}
+\]
+as an identity of entire functions of $s$, for all
+$f\in\mathcal S(F)$.
+\end{theorem}
+\begin{proof}
+Average $f$ over the compact group $\mathcal O^\times$ using
+its Haar measure of total mass one:
+$f^\circ(x)=\int_{\mathcal O^\times}f(ux)d^\times u$.
+The integral against the module is unchanged by averaging.
+Moreover $\widehat{f(u\,\cdot)}(y)=\widehat f(u^{-1}y)$ since
+$|u|_F=1$; Fubini and invariance under inversion show that
+$\widehat{f^\circ}=(\widehat f)^\circ$.
+The averaged function is again in the test space, since the original
+function is constant on cosets of a fixed sufficiently small ball and
+supported on a bounded ball. The averaged function is radial, that
+is, constant on each
+valuation shell. It vanishes for sufficiently negative
+valuations and is constant for all sufficiently large valuations,
+so it is a finite linear combination of $\mathbf1_{\varpi^n\mathcal O}$.
+For $f_n=\mathbf1_{\varpi^n\mathcal O}$, shell integration gives
+$Z_F(f_n,1,s)=q^{-ns}L_F(1,s)$.
+Formula \eqref{eq:ballfourier} and \eqref{eq:volD} give
+$\widehat f_n=q^{-n-\delta/2}\mathbf1_{\varpi^{-n-\delta}\mathcal O}$.
+Hence
+\[
+Z_F(\widehat f_n,1,1-s)
+=q^{-ns+\delta(1/2-s)}L_F(1,1-s).
+\]
+Linearity proves the result for $f^\circ$, and invariance under
+averaging proves it for $f$. The quotients are entire by the
+local meromorphic continuation proposition.
+\end{proof}
+
+This is the part of Tate's local functional equation needed for
+the unramified Dedekind case. We do not prove here the general
+ramified-character functional equation or introduce its epsilon
+factors, since the global Dedekind zeta function comes from the
+trivial character.
+
+\subsection{Archimedean local factors}
+
+At the real place, with the canonical character, take $dx$ to be
+ordinary Lebesgue measure and $d^\times x=dx/|x|$. The Gaussian
+$f_{\mathbb R}(x)=e^{-\pi x^2}$ is self-dual for the Fourier
+transform with character $\psi_\infty$.
+For the complex place, let $z=u+iv$ and take the self-dual additive
+measure $dx=2\,du\,dv$. We normalize
+$d^\times z=(2\pi)^{-1}dx/|z|_{\mathbb C}$ and use the
+Gaussian $f_{\mathbb C}(z)=e^{-2\pi |z|^2}$.
+It is self-dual: the real Fourier transform of
+$e^{-2\pi(u^2+v^2)}$ is
+$\tfrac12e^{-\pi(\xi^2+\eta^2)/2}$; the pairing
+$(\xi,\eta)=(2a,-2b)$ and factor $2$ give
+$e^{-2\pi(a^2+b^2)}$.
+
+\begin{proposition}[Gamma factors]\label{prop:gamma}
+For $\Re s>0$, the above choices give
+\[
+Z_{\mathbb R}(f_{\mathbb R},1,s)=\pi^{-s/2}\Gamma(s/2)
+=\Gamma_{\mathbb R}(s),\qquad
+Z_{\mathbb C}(f_{\mathbb C},1,s)=(2\pi)^{-s}\Gamma(s)
+=\Gamma_{\mathbb C}(s).
+\]
+\end{proposition}
+\begin{proof}
+By symmetry of the real integrand and the substitution
+$t=\pi x^2$,
+\[
+\int_{\mathbb R^\times}e^{-\pi x^2}|x|^s\frac{dx}{|x|}
+=2\int_0^\infty e^{-\pi x^2}x^{s-1}dx
+=\pi^{-s/2}\Gamma(s/2).
+\]
+For the complex place use $z=re^{i\theta}$.
+The measure is $(2\pi)^{-1}2r\,dr\,d\theta/r^2
+=\pi^{-1}dr\,d\theta/r$.
+Integrating over the angle and substituting $t=2\pi r^2$
+gives
+\[
+2\int_0^\infty e^{-2\pi r^2}r^{2s-1}dr
+=(2\pi)^{-s}\Gamma(s).
+\]
+Both formulas extend meromorphically via the gamma function.
+\end{proof}
+
+\section{Checks of the normalizations}
+
+The results can be summarized in a single convention table.
+At finite places put $m=q^{-\delta/2}$ and
+$L(s)=(1-q^{-s})^{-1}$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Place & Self-dual additive measure & Standard local integral\\
+\midrule
+$\mathbb R$ & $dx$ & $\Gamma_{\mathbb R}(s)$\\
+$\mathbb C$ & $2\,du\,dv$ & $\Gamma_{\mathbb C}(s)$\\
+Finite & $\mu(\mathcal O)=m$ & $L(s)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}[The rational field]
+For $F=\mathbb Q_p$, $\delta=0$ and the conductor ideal is
+$\mathbb Z_p$. Formula \eqref{eq:volD} gives
+$\widehat{\mathbf1_{\mathbb Z_p}}=\mathbf1_{\mathbb Z_p}$.
+The multiplicative measure is
+$(1-p^{-1})^{-1}dx/|x|_p$. The local integral is
+$(1-p^{-s})^{-1}$. Taking the product over all finite rational
+places recovers $\zeta(s)$ for $\Re s>1$; the real factor is
+$\pi^{-s/2}\Gamma(s/2)$.
+\end{example}
+
+\begin{example}[A ramified quadratic place]
+For $F=\mathbb Q_2(i)$, choose $\varpi=1+i$. The residue cardinality
+is $q=2$, and $(2)=(\varpi)^2$ as ideals. The ring of integers
+is $\mathbb Z_2[i]$; the different is generated by $2i$, the
+derivative of the minimal polynomial $X^2+1$ at $i$, since the
+integer ring has this power basis \cite{serre}. Thus $\delta=2$.
+The canonical additive volume of $\mathcal O$ is $1/2$ and that
+of its annihilator $\varpi^{-2}\mathcal O$ is $2$.
+The Euler factor is nevertheless $(1-2^{-s})^{-1}$, since the
+multiplicative unit group has volume one. The transformed
+normalized integral contributes $2^{1-2s}$. This illustrates
+the difference between ramification effects in the Euler factor
+and in the Fourier duality normalization.
+\end{example}
+
+\section{Passage towards the global theory}
+
+We have established four ingredients needed for the adelic approach:
+\begin{enumerate}
+\item a locally compact completion $K_v$ at every place and its
+normalized module;
+\item a canonical additive character and a self-dual additive Haar
+measure, including the different at finite places;
+\item a multiplicative Haar measure with finite-place unit volume one;
+\item local zeta integrals realizing the finite Euler factors and
+the archimedean gamma factors.
+\end{enumerate}
+
+For the product of the standard local test functions, the formal
+product of the corresponding zeta integrals, absolutely convergent
+for $\Re s>1$, is
+\[
+\Gamma_{\mathbb R}(s)^{r_1}
+\Gamma_{\mathbb C}(s)^{r_2}\zeta_K(s).
+\]
+By \eqref{eq:localstandard} and \eqref{eq:disclocal}, the
+additional finite-place factors for the transformed test functions
+multiply to
+$|D_K|^{1/2-s}$. Thus the exponent of the discriminant in the
+global functional equation is already forced by the local different.
+
+These local calculations do not by themselves prove the
+global meromorphic continuation. In particular, one cannot
+apply the local functional equations term by term to an Euler
+product outside its convergence half-plane. The next chapter
+will define restricted products, adeles and ideles, construct
+the global additive character and Haar measure, and establish
+the adelic Poisson summation formula. The global argument will
+then relate the value at $s$ to the value at $1-s$ and give
+access to the expansion at $0$ required by the PPZ construction.

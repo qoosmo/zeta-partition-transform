@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\OK}{\mathcal O_K}
+\DeclareMathOperator{\Tr}{Tr}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{\textbf{Dedekind Zeta Functions and Their Infinite Product Extensions}\\[0.5em]\large An Adelic and Arithmetic Approach}
+\author{Ali Mkhida}
+\date{December 2026 --- English research edition}
+\begin{document}
+\hypersetup{pageanchor=false}
+\maketitle
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+In 2014, during my Master 2 in pure mathematics at Lille, under the
+supervision of Mladen Dimitrov, I studied the zeta functions of number
+fields from the standpoint of Tate's thesis. The central question of
+that work was how the arithmetic of a number field is reflected in
+the analytic properties of its zeta function. I return to this subject
+in the present English research edition, with a second objective:
+to investigate infinite products formed by substituting successive
+powers of the complex variable into normalized zeta functions.
+
+Let $K$ be a number field, with ring of integers $\mathcal O_K$.
+The Dedekind zeta function is initially defined by
+\[
+ \zeta_K(s)=\sum_{0\ne\mathfrak a\subseteq\mathcal O_K}
+ N(\mathfrak a)^{-s},\qquad \Re s>1.
+\]
+Its Euler product expresses the unique factorization of nonzero
+integral ideals into prime ideals. Tate's approach places this
+arithmetic identity within harmonic analysis on the locally compact
+groups of adeles and ideles. The choice of Haar measures, the
+local Fourier transforms and the adelic Poisson summation formula
+lead to the analytic continuation and functional equation of
+$\zeta_K$. These are the foundations which I develop in Part I.
+The four chapters follow the passage from the arithmetic of number
+fields to local harmonic analysis, then to the global adelic theory
+and finally to the analytic properties of the zeta function.
+They constitute a revised exposition of the subject of my Master's
+work, rather than a claim of original results in classical theory.
+
+Part II is a research extension developed in 2026. Its point of
+departure is the normalization of $\zeta_K$ at zero by the analytic
+class number formula. If $r=r_1+r_2-1$ is the unit rank and
+$c_K=-h_KR_K/w_K$ is the leading coefficient at zero, set
+\[
+ g_K(z)=\frac{\zeta_K(z)}{c_K z^r},\qquad g_K(0)=1.
+\]
+The construction investigated in this part is
+\[
+ F_K(z)=\prod_{k=1}^{\infty}g_K(z^k),\qquad |z|<1.
+\]
+I use the name PPZ for this power-substitution product. Unlike the
+Euler product, its index acts on the argument of the function.
+The basic objects of the investigation are the Taylor coefficients
+of $F_K$ and the logarithmic coefficients of $g_K$ and $F_K$.
+Their relations combine analytic properties of zeta functions with
+divisor sums, formal power series and multiplicative arithmetic.
+
+Chapters 5 and 6 develop the construction, the universal coefficient
+polynomials expressed through the Stieltjes constants, and the
+successive generations of PPZ together with their Dirichlet series.
+Chapter 7 studies the information about primality and factorization
+contained in the logarithmic coefficients. Chapter 8 relates the
+product to weighted additive partitions and classical identities of
+Ramanujan; Chapter 9 develops the Ramanujan expansions and shifted
+correlations of the first-generation coefficients. Chapter 10
+returns to the arithmetic of number fields by replacing the
+integer-indexed product with a product indexed by ideal norms.
+It also examines the analytic obstruction presented by zeros of
+the kernel and formulates questions for further research. Chapter 11 reports
+reproducible computational checks using Rust and PARI/GP.
+
+The two parts have different historical contexts. The first draws
+on the classical theory available in 2014. The second takes account
+of the formal proofs on zeta zeros released in 2026; these are
+external results, cited in Chapter 5, not consequences of PPZ.
+Throughout the manuscript, definitions precede their use, classical
+theorems are referenced, and the identities developed for PPZ are
+accompanied by proofs. Their priority in the wider literature
+is a separate question from their mathematical validity.
+
+\section*{Acknowledgments and preparation of this edition}
+I thank Mladen Dimitrov for supervising my Master's dissertation
+in 2014. The subsequent research extension is independent of that
+supervision. In preparing this edition I have used a language
+model as a mathematical and editorial assistant: to reconstruct
+and organize the classical exposition, to explore the PPZ research
+questions in Part II, to develop and draft arguments, and to revise
+the manuscript. The resulting text is presented for mathematical
+review; the use of a model does not replace verification of the
+proofs or assessment of the originality of the results.
+
+\begingroup\small\tableofcontents\endgroup
+\clearpage\pagenumbering{arabic}
+\part{Classical foundations}
+\input{chapters/chapter01}
+\input{chapters/chapter02}
+\input{chapters/chapter03}
+\input{chapters/chapter04}
+\part{Power-substitution products and their coefficients}
+\input{chapters/chapter05}
+\input{chapters/chapter06}
+\addtocontents{toc}{\protect\newpage}
+\input{chapters/chapter07}
+\input{chapters/chapter08}
+\input{chapters/chapter09}
+\input{chapters/chapter10}
+\input{chapters/chapter11}
+\begin{thebibliography}{99}
+\bibitem{marcus} D. A. Marcus, \emph{Number Fields}, Springer-Verlag, 1977.
+\bibitem{neukirch} J. Neukirch, \emph{Algebraic Number Theory}, Grundlehren der mathematischen Wissenschaften 322, Springer, 1999.
+\bibitem{lang} S. Lang, \emph{Algebraic Number Theory}, 2nd ed., Springer, 1994.
+\bibitem{hecke} E. Hecke, \emph{Lectures on the Theory of Algebraic Numbers}, Springer, 1981 (translation of the 1923 German edition).
+\bibitem{cohen} H. Cohen, \emph{Number Theory, Volume II: Analytic and Modern Tools}, Springer, 2007.
+\bibitem{cassels} J. W. S. Cassels and A. Fr\"ohlich (eds.), \emph{Algebraic Number Theory}, Academic Press, 1967.
+\bibitem{serre} J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, 1979.
+\bibitem{weil} A. Weil, \emph{Basic Number Theory}, 3rd ed., Springer, 1974.
+\bibitem{rudin} W. Rudin, \emph{Fourier Analysis on Groups}, Interscience, 1962.
+\bibitem{tate} J. T. Tate, Fourier analysis in number fields and Hecke's zeta-functions, PhD thesis, Princeton University, 1950; reprinted in \cite{cassels}, pp. 305--347. \href{https://sites.math.rutgers.edu/~alexk/2023S572/Tate1950.pdf}{Original thesis scan}.
+\bibitem{ww} E. T. Whittaker and G. N. Watson, \emph{A Course of Modern Analysis}, 4th ed., Cambridge University Press, 1927.
+\bibitem{clay2026} Clay Mathematics Institute, \emph{Millennium Prize Problems Update}, 4 December 2026. \href{https://www.claymath.org/news/millennium-prize-problems-update/}{Institutional statement} (accessed 18 December 2026; modern research context).
+\bibitem{rubinstein2026} M. Rubinstein, \emph{Alp\"oge/Claude proof of the Generalized Riemann Hypothesis}, evolving study guides and verification notes, December 2026. \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}{Research page} (accessed 18 December 2026; modern research context).
+\bibitem{dedekind2026} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, preprint dated 11 December 2026 and accompanying Lean scope documentation, OpenAI math repository. \href{https://github.com/openai/math/blob/main/lean/docs/384.md}{Scope and preprint link} (accessed 18 December 2026; modern research context).
+\bibitem{apostol} T. M. Apostol, \emph{Introduction to Analytic Number Theory}, Springer, 1976.
+\bibitem{ivic} A. Ivi\'c, \emph{The Riemann Zeta-Function: Theory and Applications}, Wiley, 1985.
+\bibitem{macdonald} I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford University Press, 1995, Chapter I.
+\bibitem{dlmf} F. W. J. Olver et al. (eds.), \emph{NIST Digital Library of Mathematical Functions}, Sections \href{https://dlmf.nist.gov/5.5}{5.5}, \href{https://dlmf.nist.gov/25.2}{25.2}, \href{https://dlmf.nist.gov/25.4}{25.4}, and \href{https://dlmf.nist.gov/27.7}{27.7}. Accessed 18 December 2026.
+\bibitem{rubinsteinERH} M. Rubinstein, \emph{OpenAI's proof of the Extended Riemann Hypothesis}, verification report and guide, December 2026. \href{https://www.math.uwaterloo.ca/~mrubinst/openai_erh/}{University of Waterloo research page} (accessed 18 December 2026).
+\bibitem{sutherlandERH} A. V. Sutherland, \emph{The extended Riemann hypothesis: verification status}, 14 December 2026, source revision 0a7d702ba75d. \href{https://math.mit.edu/~drew/erh/index.html}{MIT verification report} (accessed 18 December 2026).
+\bibitem{korolev} M. A. Korolev, Gram's law and Selberg's conjecture on the distribution of zeros of the Riemann zeta function, \emph{Izvestiya: Mathematics} 74 (2010), no. 4, 743--780. \href{https://www.mathnet.ru/links/f4c1bb39cb4406e7cbec67c91978d53b/im2766_eng.pdf}{English translation}.
+\bibitem{lagariasodlyzko} J. C. Lagarias and A. M. Odlyzko, Effective versions of the Chebotarev density theorem, in \emph{Algebraic Number Fields: L-functions and Galois Properties}, A. Fr\"ohlich (ed.), Academic Press, 1977, pp. 409--464.
+\bibitem{klazarluca} M. Klazar and F. Luca, On the maximal order of numbers in the factorisatio numerorum problem, \emph{Journal of Number Theory} 124 (2007), 470--490. \href{https://doi.org/10.1016/j.jnt.2006.10.003}{DOI}.
+\bibitem{aks} M. Agrawal, N. Kayal and N. Saxena, PRIMES is in P, \emph{Annals of Mathematics} 160 (2004), 781--793. \href{https://doi.org/10.4007/annals.2004.160.781}{DOI}.
+\bibitem{andrews} G. E. Andrews, \emph{The Theory of Partitions}, Encyclopedia of Mathematics and its Applications 2, Addison-Wesley, 1976.
+\bibitem{apostolmod} T. M. Apostol, \emph{Modular Functions and Dirichlet Series in Number Theory}, 2nd ed., Springer, 1990.
+\bibitem{dlmfpart} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/27.14}{Section 27.14: Unrestricted Partitions}, accessed 19 December 2026.
+\bibitem{ramanujansums} S. Ramanujan, On certain trigonometrical sums and their applications in the theory of numbers, \emph{Transactions of the Cambridge Philosophical Society} 22 (1918), 259--276.
+\bibitem{delange} H. Delange, On Ramanujan expansions of certain arithmetical functions, \emph{Acta Arithmetica} 31 (1976), 259--270. \href{https://doi.org/10.4064/aa-31-3-259-270}{DOI}.
+\bibitem{gadiyarpadma} H. G. Gadiyar and R. Padma, Ramanujan--Fourier series, the Wiener--Khintchine formula and the distribution of prime pairs, \emph{Physica A} 269 (1999), 503--510. \href{https://doi.org/10.1016/S0378-4371(99)00171-5}{DOI}.
+\bibitem{pari} The PARI Group, \emph{PARI/GP, version 2.17.2}, Bordeaux, 2025. \href{https://pari.math.u-bordeaux.fr/}{Software and user documentation}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,19 @@
+kernel N=64 log_error=1.616762e-15 min_nC=0.634920800584 max_nC=1.837877066409
+generation j=1 coefficients=64 log_error=1.220244e-15 taylor_error=1.251108e-15
+generation j=2 coefficients=64 log_error=5.331682e-16 taylor_error=9.682965e-16
+generation j=3 coefficients=64 log_error=3.866400e-16 taylor_error=8.044260e-16
+prime primes=18 composites=45 max_prime_defect=4.440892e-16 min_composite_delta=0.143982533329 min_composite_eta=1.837877066409
+field=1 exact_residue_degree_checks=105
+field=1 degree=2 exact_counts=512 weighted_coefficients=64 log_error=2.060416e-16 taylor_error=8.478944e-16
+field=2 exact_residue_degree_checks=105
+field=2 degree=2 exact_counts=512 weighted_coefficients=64 log_error=1.196930e-16 taylor_error=7.845777e-16
+field=3 exact_residue_degree_checks=109
+field=3 degree=3 exact_counts=512 weighted_coefficients=64 log_error=1.194035e-16 taylor_error=8.287138e-16
+field=4 exact_residue_degree_checks=111
+field=4 degree=4 exact_counts=512 weighted_coefficients=64 log_error=1.903787e-16 taylor_error=1.223750e-15
+correlation h=0 density=5.933864834323 spectrum=5.933864834323 empirical=5.933764102052 discrepancy=1.007323e-4
+correlation h=1 density=5.574276769992 spectrum=5.574276769992 empirical=5.574237620436 discrepancy=3.914956e-5
+correlation h=2 density=5.741510058562 spectrum=5.741510058562 empirical=5.741482057588 discrepancy=2.800097e-5
+correlation h=6 density=5.857862854628 spectrum=5.857862854628 empirical=5.857811084843 discrepancy=5.176978e-5
+correlation h=30 density=5.879654306239 spectrum=5.879654306239 empirical=5.879607285624 discrepancy=4.702062e-5
+PASS

@@ -1,0 +1,249 @@
+\chapter{Computational verification and reproducibility}
+\label{ch:computations}
+
+The preceding results are mathematical statements proved in
+the text. This chapter tests selected consequences by independent
+computations. In particular, agreement of two implementations
+at finite precision is evidence of consistency, not a proof of
+an infinite identity, of the positivity of every coefficient,
+or of a theorem on zeros.
+
+\section{Experimental protocol}
+
+The implementation is divided into a dependency-free Rust program
+and a PARI/GP reference program. PARI/GP is used for its arbitrary
+precision series arithmetic and exact arithmetic of number fields
+\cite{pari}. Rust performs the logarithmic and exponential
+coefficient recurrences, divisor convolutions, exact integer
+recovery of ideal counts and the arithmetic correlation calculations.
+The reference program evaluates the normalized rational kernel
+$g=-2\zeta$, and forms products of truncated series directly,
+rather than using the divisor convolution recurrence.
+
+For a real or complex numerical reference $y$ and a computed
+value $x$, define the comparison error
+\[
+ \mathcal E(x,y)=\frac{|x-y|}{\max(1,|y|)}.
+\]
+This is an absolute error for reference values of modulus at
+most one and a relative error otherwise. The tolerance in
+these experiments is $2\cdot10^{-12}$. PARI/GP uses a working
+precision of 80 decimal digits, and the complete experiment is
+repeated at 120 digits; Rust uses IEEE 754 binary64 for real
+coefficients and exact integer arithmetic for bounded ideal counts.
+Neither precision setting is a certified interval enclosure.
+All polynomial truncations retain coefficients through degree 64.
+Only factors with substitution index at most 64 can contribute
+to those coefficients, so this truncation is exact as a formal
+power series, independently of numerical rounding.
+
+\section{The rational kernel and successive generations}
+
+For $f(z)=1+\sum_{n\ge1}a_nz^n$, write
+$\log f(z)=\sum_{n\ge1}c_nz^n$. Differentiation of
+$f'=f(\log f)'$ gives
+\[
+ c_n=a_n-\frac1n\sum_{k=1}^{n-1}kc_ka_{n-k}.
+\]
+These are the inputs to the Rust logarithmic recurrence.
+For the reference, PARI/GP instead computes the formal series
+$\log(-2\zeta(z))$ directly. The maximal comparison error among
+the 64 logarithmic coefficients is $1.62\cdot10^{-15}$.
+The observed range is
+\[
+ 0.634920800584\le n C_n\le 1.837877066409
+ \qquad (1\le n\le64),
+\]
+where the endpoints are rounded numerical observations.
+The values satisfy the bounds of Theorem~\ref{thm:Cpositive}
+on the tested range.
+
+The Rust implementation then applies the divisor convolution
+$\boldsymbol 1*b_{j-1}$ and the recurrence
+\eqref{eq:gena} to construct the first three generations.
+In GP the reference is $G_0=g$ and
+$G_j=\prod_{k=1}^{64}G_{j-1}(z^k)\bmod z^{65}$.
+Table~\ref{tab:generationscheck} reports the maximum of
+$\mathcal E$ over indices $1,\ldots,64$.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison with direct PARI/GP formal products.}
+\label{tab:generationscheck}
+\begin{tabular}{crr}
+\toprule
+Generation & Logarithmic coefficients & Taylor coefficients\\
+\midrule
+1 & $1.22\cdot10^{-15}$ & $1.25\cdot10^{-15}$\\
+2 & $5.33\cdot10^{-16}$ & $9.68\cdot10^{-16}$\\
+3 & $3.87\cdot10^{-16}$ & $8.04\cdot10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prime-detection identities}
+
+For each integer $2\le n\le64$, the two defects are
+\[
+ \delta_n=b_{1,n}-C_n-C_1,
+ \qquad \eta_n=b_{2,n}-2b_{1,n}+C_n.
+\]
+The comparison classification is obtained by ordinary trial
+division, independently of the coefficient tests. There are
+18 primes and 45 composites in this range. The largest
+absolute defect among the primes, combining both tests,
+is $4.45\cdot10^{-16}$. Among the composites the observed
+minima are
+\[
+ \min\delta_n\simeq0.143982533329,\qquad
+ \min\eta_n\simeq1.837877066409.
+\]
+The predicted composite inequalities of
+Theorems~\ref{thm:firstprime} and~\ref{thm:secondprime}
+are satisfied within the numerical tolerance. These experiments
+do not assess the cost of producing coefficients at large indices;
+in particular they do not establish a polynomial-time primality
+algorithm.
+
+\section{Ideal-indexed products over four number fields}
+
+We now consider the fields defined by the irreducible polynomials
+$x^2+1$, $x^2-x-1$, $x^3-x-1$ and $x^4-x+1$.
+PARI/GP's \texttt{nfinit} constructs the number field data,
+\texttt{idealprimedec} provides the residue and ramification
+degrees of prime ideals above rational primes, and
+\texttt{dirzetak} supplies the coefficients $a_K(n)$.
+For $n\le512$, Rust reconstructs the ideal counts by multiplying
+the geometric factors associated with every prime ideal whose
+norm is at most 512. The comparison uses integers, not
+floating point values.
+
+A second exact check uses the seed $f=(1-z)^{-1}$.
+The logarithmic coefficients of the ideal-indexed first
+generation satisfy, by \eqref{eq:idealconv},
+\[
+ w_n:=nv_{K,1,n}=\sum_{d\mid n}d\,a_K(d).
+\]
+M\"obius inversion gives
+\[
+ a_K(n)=\frac1n\sum_{d\mid n}\mu(n/d)w_d.
+\]
+Rust computes the integer sequence $w_n$ and performs the inverse
+operation with exact divisibility checks. This is a specialization
+of the general seed-recovery identity, with all arithmetic exact.
+
+For each rational prime with $p\le512$, the program also
+computes the coefficients $L_{K,p}(k)$ of Chapter 10 for all
+$k\le[K:\mathbb Q]$ such that $p^k\le512$.
+It applies Theorem~\ref{thm:residueppz} and checks the resulting
+integers against the residue degrees returned by
+\texttt{idealprimedec}. The number of tests in each field is
+shown in Table~\ref{tab:idealcheck}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact arithmetic comparisons (all passed).}
+\label{tab:idealcheck}
+\begin{tabular}{lrrr}
+\toprule
+Defining polynomial & Degree & Ideal counts & Residue entries\\
+\midrule
+$x^2+1$ & 2 & 512 & 105\\
+$x^2-x-1$ & 2 & 512 & 105\\
+$x^3-x-1$ & 3 & 512 & 109\\
+$x^4-x+1$ & 4 & 512 & 111\\
+\midrule
+Total & & 2048 & 430\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, with the actual rational seed $g=-2\zeta$,
+we compare Rust's coefficients of $\mathcal T_K(g)$ with
+the truncation of the product
+$\prod_{k=1}^{64}g(z^k)^{a_K(k)}$ in GP. The maximal
+logarithmic and Taylor coefficient comparison errors across
+the four fields are respectively $2.07\cdot10^{-16}$ and
+$1.23\cdot10^{-15}$. Recovery of $a_K(n)$ from the GP
+logarithmic coefficients by the recurrence in Chapter 10
+also agrees to the prescribed floating point tolerance
+for $1\le n\le64$.
+
+\section{A finite-support test of the Ramanujan correlations}
+
+To isolate the arithmetic correlation calculation from
+unknown numerical tails, set $C_d^{(64)}=C_d$ for
+$d\le64$ and zero otherwise. Define
+\[
+ B_n^{(64)}=\sum_{d\mid n}C_d^{(64)},\qquad
+ \alpha_q^{(64)}=\sum_{q\mid d}\frac{C_d^{(64)}}d.
+\]
+These coefficients have finite support in the divisor and
+Ramanujan expansions. Theorem~\ref{thm:ppzcorr} gives
+the density and Fourier formulas
+\[
+ \sum_{(d,e)\mid h}\frac{C_d^{(64)}C_e^{(64)}}{[d,e]}
+ =\sum_{q\le64}(\alpha_q^{(64)})^2 c_q(h).
+\]
+Both sums are finite. We compare their numerical values
+and the empirical average
+$X_M(h)=M^{-1}\sum_{n=1}^M B_n^{(64)}B_{n+h}^{(64)}$
+for $M=100000$. The two finite formulas agree within
+the comparison tolerance for every tested shift.
+The numerical discrepancy between the finite formula and
+the sample average is shown in Table~\ref{tab:corrcheck}.
+
+\begin{table}[ht]
+\centering
+\caption{Correlation of the truncated divisor sum, not of the full infinite kernel.}
+\label{tab:corrcheck}
+\begin{tabular}{rrrr}
+\toprule
+$h$ & Density formula & $X_{100000}(h)$ & Absolute discrepancy\\
+\midrule
+0 & 5.933864834323 & 5.933764102052 & $1.01\cdot10^{-4}$\\
+1 & 5.574276769992 & 5.574237620436 & $3.91\cdot10^{-5}$\\
+2 & 5.741510058562 & 5.741482057588 & $2.80\cdot10^{-5}$\\
+6 & 5.857862854628 & 5.857811084843 & $5.18\cdot10^{-5}$\\
+30 & 5.879654306239 & 5.879607285624 & $4.70\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The observed finite-window deviations are compatible with the
+fact that counts of solutions of simultaneous congruences differ
+from their natural-density approximations by bounded errors.
+This is a test of the finite-support specialization of the
+correlation identity. The contribution of the omitted
+$C_d$ for $d>64$ is not measured by this table.
+
+\section{Reproduction and limitations}
+
+The code is in the \texttt{computation/} directory of the
+accompanying repository. The recorded run uses Rust 1.100.1
+and PARI/GP 2.17.2 on a 64-bit Linux system. From that directory
+the commands are:
+\begin{verbatim}
+cargo test --offline
+cargo run --offline --release
+PPZ_PREC=120 cargo run --offline --release
+\end{verbatim}
+The executable invokes \texttt{gp -q -f oracle.gp} as a
+separate process (the variable \texttt{GP} may specify
+its path). It checks process status, the absence of GP errors,
+the completion marker, and the coefficient comparisons.
+The four unit tests include a deliberately incorrect
+numerical reference. In addition, an integration check
+replaces the first oracle coefficient by 99; the program
+rejects this corrupted input. The two recorded precision runs
+produce identical displayed numerical results. Raw reference
+data and run logs are supplied with the sources.
+
+There are three distinct levels of evidence here: exact
+bounded integer calculations, numerical comparisons of
+truncated analytic series, and proofs of the general
+identities. The first two are reproducible checks on the
+third, not replacements for it. In particular, these
+experiments do not verify RH or its number-field extension,
+nor do they settle the open questions concerning complexity,
+infinite-generation normalization or originality.

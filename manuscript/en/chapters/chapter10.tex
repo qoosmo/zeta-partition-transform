@@ -1,0 +1,481 @@
+\chapter{Ideal-indexed PPZ products and further directions}
+\label{ch:idealppz}
+
+The preceding construction is attached to a number field through
+its seed $g_K$ but not through its substitution index. This explains
+the occurrence of the rational zeta function in the Dirichlet series
+of successive generations, even when the seed is Dedekind.
+We now modify the index set itself. Unique factorization of ideals
+provides a natural alternative to factorization in $\mathbb N^*$.
+The resulting transform has an exact Dedekind zeta multiplier.
+We distinguish this construction from the integer-indexed PPZ of
+Chapters 5--9.
+
+\section{A product indexed by integral ideals}
+
+Let $a_K(n)$ denote the ideal-counting arithmetic function of
+Chapter~\ref{ch:arithmetic}. In particular $a_K(1)=1$. To avoid
+confusion with Taylor coefficients, we retain the subscript $K$
+on this function. Put $d=[K:\mathbb Q]$.
+
+\begin{lemma}\label{lem:idealbound}
+For every $n\ge1$ one has $0\le a_K(n)\le d_d(n)$, where
+$d_d=\boldsymbol 1^{*d}$ is the ordered-factorization function of
+Chapter~\ref{ch:generations}. Consequently $a_K(n)\le n^{d-1}$.
+\end{lemma}
+\begin{proof}
+For $p$ rational prime, the local coefficient $a_K(p^k)$
+counts tuples of nonnegative integers with
+$\sum_{i=1}^g f_i n_i=k$, by \eqref{eq:counts}.
+Send such a tuple to $(f_1n_1,\ldots,f_gn_g,0,\ldots,0)$ of
+length $d$. Since $g\le d$, this is an injection into
+the $d$-tuples of nonnegative integers with sum $k$.
+There are $\binom{k+d-1}{d-1}=d_d(p^k)$ such tuples.
+Multiplicativity of both functions extends the inequality to
+every $n$. Apply Proposition~\ref{prop:dj} for the last bound.
+\end{proof}
+
+\begin{definition}[Ideal-indexed transform]
+For $f\in\mathcal H_1(\mathbb D)$ define
+\[
+ \mathcal T_K(f)(z)=
+ \prod_{0\ne\mathfrak a\subseteq\mathcal O_K} f(z^{N\mathfrak a})
+ =\prod_{n\ge1} f(z^n)^{a_K(n)},
+\]
+where the partial products are over ideals of norm at most $N$
+and $N\to\infty$. The second expression groups factors of the
+same norm. Write $G_{K,0}=f$ and
+$G_{K,j}=\mathcal T_K(G_{K,j-1})$ for $j\ge1$.
+\end{definition}
+
+\begin{theorem}[Convergence, iteration and zeros]
+\label{thm:idealiter}
+Put $u_{K,0}=\varepsilon$, $u_{K,j}=a_K^{*j}$ for $j\ge1$.
+The ideal-indexed transform is a map of
+$\mathcal H_1(\mathbb D)$ into itself, and
+\[
+ G_{K,j}(z)=\prod_{n\ge1} f(z^n)^{u_{K,j}(n)}
+ \qquad(j\ge1).
+\]
+These products converge locally uniformly. For $0<|z_0|<1$,
+\[
+ \operatorname{ord}_{z_0}G_{K,j}
+ =\sum_{n\ge1}u_{K,j}(n)\operatorname{ord}_{z_0^n} f.
+\]
+If $c_n=[z^n]\log f$ and
+$v_{K,j,n}=[z^n]\log G_{K,j}$, then
+\begin{equation}\label{eq:idealconv}
+ v_{K,j,n}=(a_K^{*j}*c)(n).
+\end{equation}
+In particular $G_{K,j}$ is zero-free on the disk if and only
+if $f$ is.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:idealbound} and nonnegativity,
+$a_K^{*j}(n)\le d_{dj}(n)\le n^{dj-1}$ for $j\ge1$.
+For $0<q<1$ there is $M_q$ such that
+$|f(z^n)-1|\le M_q q^n$ on $|z|\le q$.
+For sufficiently large $n$, the logarithm of $f(z^n)$
+defined near one is bounded in modulus by $2M_q q^n$.
+The series $\sum n^{dj-1}q^n$ converges; hence the tail of
+each proposed product converges locally uniformly to a
+nonvanishing exponential. The finite initial product accounts
+for all zeros, and composition by $z\mapsto z^n$ preserves
+multiplicity away from zero. The constant coefficient is one.
+
+Formally, a coefficient through degree $N$ depends only on
+factors with substitution index at most $N$. Substituting
+successive powers and regrouping therefore gives the exponent
+$\sum_{m\mid n}a_K(m)u_{K,j-1}(n/m)=u_{K,j}(n)$.
+The identity holds analytically by equality of Taylor
+series. Taking logarithmic germs at zero gives
+\eqref{eq:idealconv}; finiteness at every degree justifies
+the coefficient comparison. Finally $u_{K,j}(1)=1$,
+so every zero of $f$ is itself a zero of $G_{K,j}$.
+Conversely, if $f$ has no zeros the displayed sum is zero.
+\end{proof}
+
+\begin{remark}
+For $K=\mathbb Q$, the only integral ideal of norm $n$
+is $(n)$, and $a_{\mathbb Q}=\boldsymbol 1$. The construction
+then agrees exactly with Theorem~\ref{thm:iteration}. For
+$K\ne\mathbb Q$ the two transforms need not agree, even
+when they have the same seed.
+\end{remark}
+
+\section{The Dedekind multiplier and coefficient inversion}
+
+\begin{theorem}[Dirichlet multiplier]\label{thm:idealmult}
+Suppose there exists $\sigma_0\in\mathbb R$ such that the
+series $D_f(s)=\sum_{n\ge1}c_n n^{-s}$ is absolutely
+convergent for $\Re s>\sigma_0$. For every $j\ge1$,
+the series $V_{K,j}(s)=\sum_{n\ge1}v_{K,j,n}n^{-s}$
+is absolutely convergent for $\Re s>\max(1,\sigma_0)$
+and satisfies
+\begin{equation}\label{eq:idealseries}
+ V_{K,j}(s)=\zeta_K(s)^j D_f(s).
+\end{equation}
+If $D_f$ admits a meromorphic continuation to $\mathbb C$,
+the right-hand side supplies a meromorphic continuation
+of every $V_{K,j}$.
+\end{theorem}
+\begin{proof}
+For $\sigma>\max(1,\sigma_0)$,
+\[
+ \sum_{m,n\ge1}u_{K,j}(m)|c_n|(mn)^{-\sigma}
+ =\zeta_K(\sigma)^j\sum_{n\ge1}|c_n|n^{-\sigma}<\infty.
+\]
+Here the Dirichlet series of $u_{K,j}$ is the $j$-fold
+product of the series for $a_K$, by absolute convergence.
+We may regroup the double sum by $mn$ and apply
+\eqref{eq:idealconv}. The final assertion follows
+from Theorem~\ref{thm:dedekindglobal}.
+\end{proof}
+
+\begin{definition}
+For a nonzero integral ideal $\mathfrak a$, define
+$\mu_K(\mathfrak a)=0$ if a square of a prime ideal divides
+$\mathfrak a$, and $\mu_K(\mathfrak a)=(-1)^t$ when it is a
+product of $t$ distinct prime ideals, including $t=0$
+for the unit ideal. Define the arithmetic function
+$\nu_K(n)=\sum_{N\mathfrak a=n}\mu_K(\mathfrak a)$.
+\end{definition}
+
+\begin{proposition}[Ideal M\"obius inversion]
+\label{prop:idealinverse}
+One has $a_K*\nu_K=\varepsilon$. For $0\le i\le j$,
+$v_{K,i}=\nu_K^{*(j-i)}*v_{K,j}$.
+\end{proposition}
+\begin{proof}
+The value $(a_K*\nu_K)(n)$ is the sum of
+$\mu_K(\mathfrak b)$ over pairs of ideals
+$(\mathfrak a,\mathfrak b)$ with
+$N(\mathfrak a\mathfrak b)=n$. For each product ideal
+$\mathfrak c$, the inner sum is over ideal divisors
+$\mathfrak b\mid\mathfrak c$. This is one for the unit ideal
+and zero otherwise, by expanding $(1-1)^t$ over its
+distinct prime divisors. Only the unit ideal has norm one.
+The inversion identity follows by convolution with
+\eqref{eq:idealconv}.
+\end{proof}
+
+\section{Recovering ideals of prime-power norm}
+
+Knowing the seed and the first-generation logarithmic coefficients
+determines the ideal counts. We first state the applicable
+algebraic fact, including the case where the first coefficient
+of the seed vanishes.
+
+\begin{lemma}[Cancellation]\label{lem:dircancel}
+If $c$ is a nonzero arithmetic function, let $m$ be its least
+index of nonzero value. For every arithmetic function $a$ the
+values of $a*c$ determine $a$ uniquely, by the recurrence
+\[
+ a(n)=\frac{1}{c(m)}
+ \left((a*c)(mn)-
+ \sum_{\substack{d\mid mn\\d<n}}a(d)c(mn/d)\right).
+\]
+\end{lemma}
+\begin{proof}
+In the divisor sum at $mn$, the terms with $d>n$
+have $mn/d<m$ and vanish by the choice of $m$.
+The term $d=n$ is $a(n)c(m)$. All remaining terms have
+smaller indices. Induction determines the values of $a$.
+\end{proof}
+
+\begin{corollary}
+For every nonconstant normalized holomorphic seed $f$,
+the first ideal-indexed generation and the seed determine
+all $a_K(n)$. If $c_1\ne0$, the recurrence simplifies to
+\[
+ a_K(n)=\frac{v_{K,1,n}-
+       \sum_{d\mid n,\,d<n}a_K(d)c_{n/d}}{c_1}.
+\]
+\end{corollary}
+\begin{proof}
+A nonconstant seed cannot have identically zero logarithmic
+germ. Apply Lemma~\ref{lem:dircancel} with $a=a_K$ and
+\eqref{eq:idealconv}.
+\end{proof}
+
+\begin{definition}
+For a rational prime $p$, let
+$\lambda_{K,p}(r)$ be the number of prime ideals above $p$
+whose residue degree is $r$ (equivalently of norm $p^r$).
+For $r>d$ set $\lambda_{K,p}(r)=0$. Define
+\[
+ U_{K,p}(X)=\sum_{k\ge0}a_K(p^k)X^k,qquad
+ L_{K,p}(k)=k[X^k]\log U_{K,p}(X).
+\]
+\end{definition}
+
+\begin{theorem}[Recovery of the residue degrees]\label{thm:residueppz}
+For every rational prime $p$ and $r\ge1$,
+\[
+ \lambda_{K,p}(r)=\frac1r\sum_{k\mid r}\mu(r/k)L_{K,p}(k).
+\]
+Consequently the ideal-indexed first generation, together with
+a nonconstant seed, determines the local Euler factor at
+every rational prime, including the number and residue degrees
+of the prime ideals above it. At an unramified prime this
+determines the splitting type.
+\end{theorem}
+\begin{proof}
+By unique factorization of ideals,
+\[
+ U_{K,p}(X)=\prod_{r=1}^d(1-X^r)^{-\lambda_{K,p}(r)}.
+\]
+Expanding the formal logarithm gives
+$L_{K,p}(k)=\sum_{r\mid k}r\lambda_{K,p}(r)$.
+Integer M\"obius inversion proves the formula.
+By the preceding corollary the required coefficients of
+$U_{K,p}$ are determined by the first generation.
+If $p$ is unramified, all ramification indices are one
+and the residue degrees give the splitting type.
+\end{proof}
+
+\begin{example}[Quadratic fields]
+Take the rational seed $f=g=-2\zeta$ for every $K$.
+We have $c_1=\log(2\pi)$, and
+$v_{K,1,p}=C_p+a_K(p)C_1$. At a rational prime $p$
+in a quadratic field, the three possibilities are
+\[
+\begin{array}{c|c|c|c}
+ &a_K(p)&a_K(p^2)&v_{K,1,p}-C_p\\\hline
+ \text{split}&2&3&2C_1\\
+ \text{inert}&0&1&0\\
+ \text{ramified}&1&1&C_1
+\end{array}
+\]
+by the Euler factors of Chapter~\ref{ch:arithmetic}.
+Thus for this seed the first-generation prime-index
+coefficient distinguishes all three cases. For higher
+degree the full local factor is recovered from the
+prime-power coefficients by Theorem~\ref{thm:residueppz}.
+\end{example}
+
+\begin{remark}
+The Euler factor records residue degrees, but at a ramified
+prime it does not explicitly record the individual ramification
+indices. Nor does this recovery prove that the global Dedekind
+zeta function determines a number field up to isomorphism.
+The calculation is an exact reconstruction from specified
+coefficients, not a polynomial-time algorithm for computing
+them. It uses the prime $p$ as input, rather than testing
+whether an arbitrary integer is prime.
+\end{remark}
+
+\section{Analytic continuation and the choice of seed}
+
+The ideal-indexed construction permits two different choices.
+One can use the same rational seed for every field, thereby
+placing the arithmetic of $K$ entirely in the index set. Or
+one can choose $f=g_K$, so that both the seed and the index
+set depend on $K$. Their analytic properties differ.
+
+\begin{theorem}[A rational seed for every number field]
+\label{thm:idealseedQ}
+Let $f=g=-2\zeta$, so $D_f=D_0$ of Chapter~\ref{ch:generations}.
+For every number field $K$ and $j\ge1$, the continued function
+$V_{K,j}$ is holomorphic away from zero and one and has
+the following local behavior:
+\begin{itemize}
+\item a pole at $1$ of order $j$, with leading Laurent
+coefficient $\kappa_K^jD_0(1)$, where $\kappa_K$ denotes
+the positive residue of $\zeta_K$ at one;
+\item a simple pole at $0$ if $r=0$;
+if $r>0$, it is holomorphic at zero with order $jr-1$.
+\end{itemize}
+More precisely, with $c_K=-h_KR_K/w_K$,
+$V_{K,j}(s)=c_K^j s^{jr-1}(1+O(s))$ at zero.
+For a nontrivial zero $\rho$ of $\zeta_K$,
+\[
+ \operatorname{ord}_\rho V_{K,j}
+ =j\operatorname{ord}_\rho\zeta_K+
+              \operatorname{ord}_\rho D_0.
+\]
+Moreover $V_{K,j+1}/V_{K,j}=\zeta_K$ meromorphically.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:d0positive} gives $D_0(1)>0$ and
+$D_0(s)=s^{-1}+O(1)$ near zero, and no other poles.
+The class number formulas of Chapter 4 give
+$\zeta_K(s)=\kappa_K/(s-1)+O(1)$ at one and
+$\zeta_K(s)=c_K s^r(1+O(s))$ at zero.
+Apply Theorem~\ref{thm:idealmult}. Away from zero and
+one every factor is holomorphic. At a nontrivial zero
+orders add, and the quotient identity holds wherever
+the denominator is nonzero, hence as a meromorphic
+identity. Nonvanishing of $D_0(1)$ ensures that these
+functions are not identically zero.
+\end{proof}
+
+\begin{remark}
+In this theorem no information about zeros of $g_K$ inside
+the unit disk is required: the seed is rational and its
+logarithmic coefficients decay like $1/n$. The zeros
+of $\zeta_K$ appear via the ideal-index Dirichlet multiplier.
+This is different from the zeros of the product
+$G_{K,j}$ as a function of the power-substitution variable $z$.
+\end{remark}
+
+\begin{proposition}[Dedekind seed and a regularization]
+\label{prop:regularizedK}
+If $f=g_K$ has an interior zero, the ordinary series
+$V_{K,j}(s)$ diverges at every $s$, for every $j\ge0$.
+Nevertheless, let $Z_K$ be the finite set of zeros of $g_K$
+in $\mathbb D$, with multiplicity $m_\rho$, and put
+\[
+ J_K(z)=\prod_{\rho\in Z_K}(1-z/\rho)^{m_\rho},\qquad
+ \widetilde g_K(z)=g_K(z)/J_K(z)
+\]
+with removable values filled in. Then
+$\widetilde g_K\in\mathcal H_1(\mathbb D)$ is zero-free,
+and its logarithmic coefficients satisfy
+\[
+ \widetilde C_{K,n}=C_{K,n}+
+ \frac1n\sum_{\rho\in Z_K}m_\rho\rho^{-n}.
+\]
+The series $\widetilde D_K(s)=\sum_{n\ge1}\widetilde C_{K,n}n^{-s}$
+converges absolutely for $\Re s>0$ and continues
+meromorphically to $\mathbb C$ with only a simple pole
+at zero of residue one. Its ideal-indexed generations
+therefore have continued Dirichlet series
+$\zeta_K(s)^j\widetilde D_K(s)$.
+\end{proposition}
+\begin{proof}
+If $r_0<1$ is the least modulus of a zero of $g_K$,
+Theorem~\ref{thm:idealiter} implies that every generation
+has least zero modulus $r_0$, since $u_{K,j}(1)=1$
+and taking an $n$-th root cannot decrease the modulus
+of an interior point. The logarithmic germ of each
+generation has radius $r_0$, by the argument in
+Proposition~\ref{prop:interior}. Cauchy--Hadamard then
+gives $\limsup_n|v_{K,j,n}|^{1/n}=1/r_0>1$.
+Multiplication by $n^{-s}$ does not change this limsup.
+
+The function $(1-z)g_K(z)$ is entire and nonzero at
+zero and one; hence its zeros in the closed disk are
+finite and $Z_K$ does not contain zero. The prescribed
+division removes the interior zeros, and expansion of
+$\log(1-z/\rho)$ at zero yields the formula.
+The function $(1-z)\widetilde g_K(z)$ remains entire,
+normalized at zero, and nonzero at one. The proof of
+Theorem~\ref{thm:fielddirichlet} applies verbatim:
+remove the finitely many unit-circle zeros, expand the
+remaining logarithm on a larger disk, and continue the
+resulting Dirichlet series using the functions
+$L_\omega(s+1)$ constructed there. This gives absolute
+convergence and exactly the pole at zero.
+Theorem~\ref{thm:idealmult} supplies the final assertion.
+\end{proof}
+
+This regularization is a theoretical construction, since specifying
+$J_K$ requires prior knowledge of the interior zeros. It is not
+an algorithm to locate them. The rational-seed construction
+of Theorem~\ref{thm:idealseedQ}, by contrast, needs no such
+zero data.
+
+\section{Zero information and the critical line}
+
+The PPZ product and its associated Dirichlet series encode zeros
+in two different ways. First, the substitution product records
+roots of zeros of the seed inside its disk of definition.
+Second, in a meromorphic Dirichlet multiplier identity the
+successive generations record the zeros of the zeta factor
+through differences of orders. Neither mechanism should be
+confused with a proof of a critical-line theorem.
+
+\begin{corollary}[Isolation of the Dedekind orders]
+\label{cor:orderdiff}
+For the rational seed of Theorem~\ref{thm:idealseedQ},
+every $s_0\notin\{0,1\}$ satisfies
+\[
+ \operatorname{ord}_{s_0}V_{K,j+1}-
+ \operatorname{ord}_{s_0}V_{K,j}
+ =\operatorname{ord}_{s_0}\zeta_K .
+\]
+In the strip $0<\Re s_0<1$, the difference is strictly
+positive exactly at the nontrivial zeros of $\zeta_K$.
+By Theorem~\ref{thm:erhmodern}, at these points
+$\Re s_0=1/2$.
+\end{corollary}
+\begin{proof}
+The functions are holomorphic at $s_0$, and the
+multiplicative identity \eqref{eq:idealseries} gives the
+difference of orders, even if $D_0$ has a zero there.
+The last assertion invokes the external result of Chapter 5.
+\end{proof}
+
+The extended Riemann hypothesis constrains the real part
+of a nontrivial zero. It does not, merely from its stated
+conclusion, preclude zeros of modulus less than one:
+on the line $\Re z=1/2$, the open unit disk corresponds
+to $|\Im z|<\sqrt3/2$. Thus the assumptions of
+Theorem~\ref{thm:fielddirichlet} concerning the zero-free
+disk remain genuinely different from the critical-line
+statement. Likewise, a zero of an auxiliary Dirichlet
+series need not be a zero of $\zeta_K$; the use of two
+successive generations removes that ambiguity.
+
+\section{Directions for further research}
+
+The preceding results suggest the following questions. They
+are not assertions of unsolved problems in the entire
+literature, but questions left open by the present study.
+\begin{enumerate}
+\item \emph{Field-dependent zero-free disks.}
+Determine the interior and unit-circle zero contributions
+to the logarithmic coefficients for explicit families of
+fields. Relate the radius of the logarithmic germ and
+the parity effect from complex places to the signature
+and discriminant. Investigate how much of the rational
+positivity argument survives after regularization.
+\item \emph{Growth and correlations in higher generations.}
+The divergent mean in Chapter 9 rules out direct reuse of
+its mean-square normalization. Seek an appropriate
+normalization or subtraction of main terms, both for
+integer-indexed and ideal-indexed generations, and determine
+the resulting correlations with arithmetic progressions.
+\item \emph{Effective arithmetic reconstruction.}
+The coefficient criteria of Chapter 7 and
+Theorem~\ref{thm:residueppz} give exact identities.
+The computational question is whether their input
+coefficients admit certified approximations at a cost
+polynomial in the bit length of the index, without
+assuming the factorization data one seeks to recover.
+\item \emph{Feedback and analytic structure.}
+Determine conditions under which further normalized
+Dirichlet feedback kernels admit holomorphic products
+and continuable coefficient Dirichlet series.
+Investigate the zeros of the auxiliary factors separately
+from those inherited from a zeta function.
+\item \emph{Comparison with established transforms.}
+The divisor-sum and Euler-coordinate identities of
+Chapters 5--9 lie close to classical Lambert series,
+formal products and Ramanujan expansions. Compare their
+specializations and the ideal-indexed construction with
+existing results before assigning priority to any formula.
+\end{enumerate}
+
+\section{Conclusion}
+
+The passage from the Euler product to Tate's adelic integral
+explains how the local arithmetic of $K$ determines the global
+analytic structure of its zeta function. The PPZ construction
+takes a different direction: substitution by positive powers
+turns a normalized zeta germ into a hierarchy of products whose
+logarithmic coefficients obey Dirichlet convolution.
+
+The distinction between the underlying seed and the substitution
+index is fundamental. The integer-indexed hierarchy has the
+rational zeta function as its Dirichlet multiplier, while the
+ideal-indexed hierarchy has the Dedekind zeta function itself.
+The latter also recovers the prime-ideal residue degrees from
+its coefficients. In both settings, the analytic domain of the
+ordinary Dirichlet series depends on the zero structure of the
+seed. These results connect the original arithmetic and adelic
+topic of Part I with the coefficient and product questions
+of Part II. They provide a starting point for further work
+on arithmetic reconstruction, asymptotics and the analytic
+properties of successive PPZ generations.

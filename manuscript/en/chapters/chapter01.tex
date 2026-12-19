@@ -1,0 +1,346 @@
+\chapter{Arithmetic foundations of number fields}\label{ch:arithmetic}
+
+The purpose of this chapter is to determine the arithmetic information encoded in the Dedekind zeta function before introducing Tate's analytic machinery. The passage from rational primes to prime ideals is distinct from the passage from the Euler product to an adelic integral. We establish the former here and develop the latter in subsequent chapters. Standard references for the algebraic theory are \cite{marcus,neukirch,lang}, for the classical analytic theory \cite{hecke,cohen}, and for the local-global approach \cite{tate,cassels}.
+
+\section{Number fields, embeddings and integers}
+
+\begin{definition}
+A number field $K$ is a finite extension of $\mathbb Q$ of degree $d=[K:\mathbb Q]$. Its ring of integers $\OK$ consists of the elements satisfying a monic polynomial in $\mathbb Z[X]$.
+\end{definition}
+
+Since characteristic zero implies separability, there are exactly $d$ embeddings of $K$ in $\mathbb C$. Write $r_1$ for the number of real embeddings and $r_2$ for the number of conjugate pairs of nonreal embeddings. Then
+\begin{equation}\label{eq:signature}
+d=r_1+2r_2.
+\end{equation}
+Choosing one embedding from each complex pair gives the Minkowski map
+\[
+j:K\to\mathbb R^{r_1}\times\mathbb C^{r_2},\qquad
+x\mapsto(\sigma_1(x),\ldots,\sigma_{r_1+r_2}(x)).
+\]
+The tensor product $K\otimes_{\mathbb Q}\mathbb R$ identifies with this real algebra. The individual factors will later be the archimedean completions.
+
+For $x\in K$, multiplication by $x$ defines a rational linear endomorphism $m_x$. Define $\Tr_{K/\mathbb Q}(x)=\operatorname{tr}(m_x)$ and $N_{K/\mathbb Q}(x)=\det(m_x)$. Equivalently these are the sum and product over all $d$ embeddings, counting both embeddings of each complex pair. They are rational numbers and are integers for integral $x$. The field norm is multiplicative.
+
+\begin{definition}[Lattice]
+A lattice in a finite-dimensional $\mathbb Q$-vector space $V$ is a free
+$\mathbb Z$-submodule of rank $\dim_{\mathbb Q} V$ spanning $V$ over
+$\mathbb Q$. In a real vector space a full lattice is the integer span
+of a real basis. Its covolume is the Lebesgue measure of a fundamental
+parallelepiped.
+\end{definition}
+
+\begin{theorem}[Integral basis]\label{thm:basis}
+The additive group of $\OK$ is free of rank $d$.
+\end{theorem}
+\begin{proof}
+Choose a rational basis $\alpha_1,\ldots,\alpha_d$ of integral elements by clearing denominators, and let $M$ be their integral span. The trace pairing is nondegenerate by separability, so the trace-dual lattice
+\[
+M^\vee=\{x\in K:\Tr_{K/\mathbb Q}(xM)\subseteq\mathbb Z\}
+\]
+is a free abelian group of rank $d$. Since products of algebraic integers have integral trace, $M\subseteq\OK\subseteq M^\vee$. The subgroup theorem for finitely generated free abelian groups proves the assertion.
+\end{proof}
+A basis $\omega_1,\ldots,\omega_d$ is called an integral basis.
+
+\begin{definition}[Order]
+An order in $K$ is a subring $A\subseteq K$ containing $1$
+which is a lattice in the rational vector space $K$.
+\end{definition}
+Every order lies in $\OK$: multiplication by any $a\in A$ acts on an
+integral basis of $A$ by an integer matrix, so the Cayley--Hamilton
+theorem gives a monic integral equation for $a$. In particular $\OK$
+is the unique maximal order. The index $[\OK:A]$ is the finite cardinality
+of the additive quotient $\OK/A$.
+
+Even when $K=\mathbb Q(\theta)$ for integral $\theta$, the order $\mathbb Z[\theta]$ may be strictly smaller than $\OK$. This distinction matters for computing discriminants and factoring primes.
+
+\section{Discriminants and the trace dual}
+
+For a rational basis $b=(b_1,\ldots,b_d)$ set
+\[
+\operatorname{disc}(b)=\det(\Tr_{K/\mathbb Q}(b_i b_j))_{1\leq i,j\leq d}.
+\]
+If $S=(\sigma_i(b_j))_{i,j}$ uses all embeddings, then the trace matrix is $S^{\mathsf T}S$. Thus $\operatorname{disc}(b)=(\det S)^2\ne0$. Changing basis by a matrix $U$ multiplies the discriminant by $(\det U)^2$. The discriminant $D_K$ of an integral basis is consequently independent of that basis, since changes of integral basis are unimodular.
+
+\begin{proposition}\label{prop:disc}
+For an order $A$ of full rank in $\OK$,
+\[
+\operatorname{disc}(A)=[\OK:A]^2D_K.
+\]
+With ordinary real Lebesgue measure on $\mathbb R^{r_1}\times\mathbb C^{r_2}$, the covolume of $j(\OK)$ is $2^{-r_2}\sqrt{|D_K|}$.
+\end{proposition}
+\begin{proof}
+Express an integral basis of $A$ in one of $\OK$; the absolute determinant of the change-of-basis matrix is the index. For the covolume calculation, replacing each complex embedding pair $(z,\bar z)$ by $(\Re z,\Im z)$ contributes a determinant factor of absolute value $1/2$. The determinant of the resulting real embedding matrix has absolute value $2^{-r_2}|\det S|$.
+\end{proof}
+
+\section{Ideals, norms and unique factorization}
+
+\begin{definition}
+An integral ideal is an additive subgroup $\mathfrak a$ of $\OK$ closed under multiplication by elements of $\OK$. A nonzero fractional ideal is a nonzero finitely generated $\OK$-submodule $\mathfrak a\subseteq K$ such that $c\mathfrak a\subseteq\OK$ for some nonzero $c\in\OK$. The norm of a nonzero integral ideal is $N(\mathfrak a)=\#(\OK/\mathfrak a)$.
+\end{definition}
+
+This quotient is finite, since $\mathfrak a$ contains $(a)$ for some nonzero $a$ and multiplication by $a$ has a nonzero determinant on an integral basis. In particular,
+\begin{equation}\label{eq:principalnorm}
+N((a))=|N_{K/\mathbb Q}(a)|.
+\end{equation}
+
+\begin{definition}[Dedekind domain and localization]
+An integral domain $A$ is Noetherian if every ideal is finitely generated,
+and integrally closed if every element of its fraction field integral
+over $A$ belongs to $A$. A Dedekind domain is a Noetherian,
+integrally closed domain, not a field, in which every nonzero prime
+ideal is maximal. For a prime ideal $\mathfrak p$, its localization is
+$A_{\mathfrak p}=\{a/b:a,b\in A,\ b\notin\mathfrak p\}$.
+A discrete valuation ring is a local principal ideal domain that is
+not a field; here local means that it has a unique maximal ideal.
+\end{definition}
+\begin{theorem}[Dedekind factorization]\label{thm:dedekind}
+The ring $\OK$ is a Dedekind domain. Every nonzero integral ideal admits a unique factorization
+\[
+\mathfrak a=\prod_{\mathfrak p}\mathfrak p^{v_{\mathfrak p}(\mathfrak a)}
+\]
+over nonzero prime ideals with nonnegative exponents of finite support. Nonzero fractional ideals admit the same description with integer exponents and form a group under multiplication.
+\end{theorem}
+\begin{proof}[Proof outline]
+The integral basis theorem implies Noetherianity; $\OK$ is integrally closed by transitivity of integrality. A nonzero prime ideal is maximal because the quotient is a finite integral domain. The Dedekind domain characterization and its ideal factorization theorem now apply \cite{marcus,neukirch}. We use the general commutative-algebra theorem here rather than reprove it.
+\end{proof}
+
+\begin{proposition}
+The ideal norm is multiplicative. If $\mathfrak p$ lies over a rational prime $p$, then $N(\mathfrak p)=p^{f_{\mathfrak p}}$, with $f_{\mathfrak p}=[\OK/\mathfrak p:\mathbb F_p]$.
+\end{proposition}
+\begin{proof}
+For relatively prime ideals, multiplicativity follows from the Chinese remainder theorem. Since localization at $\mathfrak p$ is a discrete valuation ring, each successive quotient $\mathfrak p^j/\mathfrak p^{j+1}$ is one-dimensional over $\OK/\mathfrak p$. Hence $N(\mathfrak p^k)=N(\mathfrak p)^k$. The general result follows by prime factorization; the residue field is a finite extension of $\mathbb F_p$.
+\end{proof}
+
+The norm extends multiplicatively to fractional ideals. Unlike the ideal monoid, the multiplicative monoid of nonzero elements modulo units need not be freely generated by prime elements.
+
+\subsection{The different and codifferent}
+The codifferent is the trace-dual module
+\[
+\mathfrak D_K^{-1}
+=\{x\in K:\Tr_{K/\mathbb Q}(x\OK)\subseteq\mathbb Z\}.
+\]
+Its inverse fractional ideal $\mathfrak D_K$ is called the different;
+for an invertible fractional ideal $I$ the inverse is
+$I^{-1}=\{x\in K:xI\subseteq\OK\}$. Its norm is $|D_K|$. This identity follows from the index of the trace-dual lattice (see \cite{neukirch,lang}). The codifferent will determine the annihilator of local integer rings for the canonical additive characters. This explains why the discriminant enters the Fourier-analytic theory: it measures the discrepancy between an integral lattice and its trace dual.
+
+\section{Decomposition of rational primes}
+
+Given a rational prime $p$, write
+\begin{equation}\label{eq:split}
+p\OK=\mathfrak p_1^{e_1}\cdots\mathfrak p_g^{e_g},
+\quad N(\mathfrak p_i)=p^{f_i}.
+\end{equation}
+Here $e_i$ is the ramification index and $f_i$ the residue degree.
+Taking norms gives
+\begin{equation}\label{eq:ef}
+\sum_{i=1}^g e_i f_i=d.
+\end{equation}
+A rational prime ramifies precisely when some $e_i>1$; the discriminant criterion says that this happens exactly for $p\mid D_K$ \cite{neukirch}. For a Galois extension, conjugation acts transitively on primes over $p$ and $efg=d$.
+
+\begin{example}[Quadratic fields]\label{ex:quad}
+For squarefree $m\ne0,1$, the field $K=\mathbb Q(\sqrt m)$ satisfies
+\[
+\OK=\begin{cases}
+\mathbb Z[(1+\sqrt m)/2],&m\equiv1\pmod4,\\
+\mathbb Z[\sqrt m],&m\equiv2,3\pmod4,
+\end{cases}
+\quad D_K=\begin{cases}
+m,&m\equiv1\pmod4,\\
+4m,&m\equiv2,3\pmod4.
+\end{cases}
+\]
+The quadratic character $\chi_{D_K}(n)=(D_K/n)$ is the Kronecker
+symbol: for an odd prime $p$ its value is $0$ if $p\mid D_K$, $1$ if
+$D_K$ is a nonzero square modulo $p$, and $-1$ otherwise. At $2$ its
+value is $0$ for even $D_K$, $1$ for $D_K\equiv\pm1\pmod8$, and
+$-1$ for $D_K\equiv\pm3\pmod8$. Extend multiplicatively to positive
+integers, with value $1$ at $1$. A prime splits, is inert, or ramifies according as the character equals $1,-1,0$:
+\[
+\begin{array}{c|c|c|c}
+\text{case}&g&(e_i,f_i)&\text{norms}\\ \hline
+\text{split}&2&(1,1),(1,1)&p,p\\
+\text{inert}&1&(1,2)&p^2\\
+\text{ramified}&1&(2,1)&p
+\end{array}
+\]
+\end{example}
+The discriminant detects ramification; residue degrees and the number of primes above $p$ determine the local Euler factors.
+
+\section{Ideal classes and units}
+
+Let $I_K$ be the group of nonzero fractional ideals and $P_K=\{(x):x\in K^\times\}$ its principal subgroup. Define $\mathrm{Cl}(K)=I_K/P_K$ and $h_K=|\mathrm{Cl}(K)|$. Class group finiteness follows from Minkowski's bound: each ideal class contains an integral ideal of norm at most
+\[
+M_K=\left(\frac4\pi\right)^{r_2}\frac{d!}{d^d}\sqrt{|D_K|}.
+\]
+There are only finitely many ideals of bounded norm: their prime factors lie above finitely many rational primes and their exponents are bounded. See \cite{marcus,neukirch} for the geometric bound. For $\mathbb Q(i)$ the bound equals $4/\pi<2$, so every ideal class is principal.
+
+\begin{theorem}[Dirichlet's unit theorem]\label{thm:units}
+There is an isomorphism $\OK^\times\simeq\mu(K)\times\mathbb Z^{r_1+r_2-1}$, where $\mu(K)$ is the finite group of roots of unity in $K$.
+\end{theorem}
+
+We recall the geometric description rather than reprove this theorem. Put $t=r_1+r_2$ and $r=t-1$. Use the logarithmic map
+\[
+\ell(u)=(\log|\sigma_i(u)|)_{i\leq r_1}
+\oplus (2\log|\sigma_j(u)|)_{j>r_1}.
+\]
+The coordinates sum to zero because the norm of a unit is $\pm1$. The kernel is $\mu(K)$ and the image is a full real lattice in the hyperplane $\sum_i x_i=0$. For fundamental units $\varepsilon_1,\ldots,\varepsilon_r$, form the $t\times r$ matrix with columns $\ell(\varepsilon_i)$ and delete any one row. The absolute determinant of this square matrix is the regulator $R_K$. Independence of the deleted row follows from the zero row sum; independence of the basis follows from unimodularity. For $r=0$ set $R_K=1$. Write $w_K=|\mu(K)|$.
+
+\begin{remark}
+The regulator is the covolume in projected logarithmic coordinates, not the Euclidean covolume in the full hyperplane (the latter is $\sqrt t R_K$). Normalization is essential to avoid extraneous constants in the class number formula.
+\end{remark}
+
+\section{Dedekind zeta functions and Euler factors}
+
+Define the Dedekind zeta function initially on $\Re s>1$:
+\begin{equation}\label{eq:zeta}
+\zeta_K(s)=\sum_{0\ne\mathfrak a\subseteq\OK}N(\mathfrak a)^{-s}.
+\end{equation}
+Writing $a_K(n)$ for the number of integral ideals of norm $n$ gives
+$\zeta_K(s)=\sum_{n\ge1}a_K(n)n^{-s}$. We reserve $a_K(n)$ here for ideal counts, rather than the Taylor coefficients of the forthcoming infinite product. For $K=\mathbb Q$, $a_K(n)=1$ for all $n$ and $\zeta_K=\zeta$.
+
+\begin{theorem}[Absolute convergence and Euler product]\label{thm:euler}
+In $\Re s>1$ the series converges absolutely and locally uniformly, is holomorphic and nonzero, and
+\begin{equation}\label{eq:euler}
+\zeta_K(s)=\prod_{\mathfrak p}(1-N(\mathfrak p)^{-s})^{-1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $\sigma=\Re s>1$. By \eqref{eq:ef}, at most $d$ primes of $K$ lie above a rational prime $p$, and their norms are at least $p$. Expanding the product over a finite set of rational primes enumerates exactly the ideals supported there. The resulting positive partial sums at $\sigma$ are bounded by
+\[
+\prod_p (1-p^{-\sigma})^{-d}=\zeta(\sigma)^d<\infty.
+\]
+Monotone convergence establishes convergence of the ideal sum. Replacing $\sigma$ by a lower bound $\sigma_0>1$ on a compact set gives normal convergence and justifies the Euler identity for complex $s$. Finally,
+$\sum_{\mathfrak p}\sum_{j\ge1}N(\mathfrak p)^{-js}/j$
+converges absolutely and locally uniformly on that half-plane; its exponential equals the Euler product, so it is nonzero.
+\end{proof}
+
+Rearranging over rational primes gives
+\[
+\zeta_K(s)=\prod_p E_{K,p}(p^{-s}),\qquad
+E_{K,p}(X)=\prod_{i=1}^g(1-X^{f_i})^{-1}.
+\]
+The notation $[X^k]P(X)$ means the coefficient of $X^k$ in the formal power series $P(X)$. The coefficient of the local factor has an elementary interpretation:
+\begin{equation}\label{eq:counts}
+a_K(p^k)=[X^k]E_{K,p}(X)
+=\#\{(n_i)\in\mathbb Z_{\ge0}^g:\textstyle\sum_i f_in_i=k\}.
+\end{equation}
+Unique factorization also implies multiplicativity of $a_K$ on relatively prime arguments.
+
+\begin{example}
+For a quadratic field, the split, inert and ramified factors are respectively $(1-X)^{-2}$, $(1-X^2)^{-1}$ and $(1-X)^{-1}$. Their prime-power coefficients are $k+1$, the indicator of even $k$, and $1$. Checking each Euler factor therefore gives
+\begin{equation}\label{eq:quadfactor}
+\zeta_K(s)=\zeta(s)L(s,\chi_{D_K})\quad(\Re s>1).
+\end{equation}
+Here the Dirichlet $L$-function is defined by the absolutely convergent
+series
+\[
+L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s},\qquad \Re s>1.
+\]
+The same equality holds by meromorphic continuation once that continuation has been established.
+\end{example}
+
+Termwise differentiation of the logarithm, justified on compact subsets, gives
+\[
+-\frac{\zeta_K'(s)}{\zeta_K(s)}
+=\sum_{\mathfrak p}\sum_{j\ge1}
+\frac{\log N(\mathfrak p)}{N(\mathfrak p)^{js}},
+\qquad \Re s>1.
+\]
+This expresses the logarithmic derivative in terms of prime ideal powers. Positivity of its Dirichlet coefficients should not be confused with positivity of Taylor coefficients at the origin.
+
+\section{Worked arithmetic examples}
+
+Consider three fields with the following invariants:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$K$ & $(r_1,r_2)$ & $D_K$ & $h_K$ & $w_K$\\
+\midrule
+$\mathbb Q$ & $(1,0)$ & $1$ & $1$ & $2$\\
+$\mathbb Q(i)$ & $(0,1)$ & $-4$ & $1$ & $4$\\
+$\mathbb Q(\sqrt5)$ & $(2,0)$ & $5$ & $1$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The real quadratic class number is one by Minkowski's bound, $\sqrt5/2<2$. A fundamental unit is $\varphi=(1+\sqrt5)/2$ and the regulator equals $\log\varphi$ (the standard quadratic unit calculation). Both other fields have regulator one.
+
+Applying \eqref{eq:counts} gives the following exact test vectors:
+\begin{center}
+\begin{tabular}{r|rrrrrrrr}
+\toprule
+$n$&1&2&3&4&5&6&7&8\\
+\midrule
+$a_{\mathbb Q}(n)$&1&1&1&1&1&1&1&1\\
+$a_{\mathbb Q(i)}(n)$&1&1&0&1&2&0&0&1\\
+$a_{\mathbb Q(\sqrt5)}(n)$&1&0&0&1&1&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\mathbb Q(i)$, $2$ ramifies, $3,7$ are inert and $5$ splits; for $\mathbb Q(\sqrt5)$, $2,3,7$ are inert and $5$ ramifies. In particular, a rational integer need not occur as an ideal norm, and distinct prime ideals may share a rational norm.
+
+\section{Places and the product formula}
+
+A place is an equivalence class of nontrivial absolute values on $K$,
+where two absolute values are equivalent when they induce the same
+topology (see Chapter~\ref{ch:local} for the precise definitions).
+The classification of places of a number field identifies its finite
+(nonarchimedean) places with nonzero prime ideals and its infinite
+(archimedean) places with real embeddings and conjugate pairs of complex
+embeddings. For $x\in K^\times$, set
+\[
+|x|_{\mathfrak p}=N(\mathfrak p)^{-v_{\mathfrak p}((x))}.
+\]
+At real places use $|x|_v=|\sigma_v(x)|$; at complex places use $|x|_v=|\sigma_v(x)|^2$. The squared complex modulus is the multiplicative module normalization, although it is not itself a metric absolute value under the triangle-inequality convention.
+
+\begin{proposition}[Product formula]
+For all $x\in K^\times$ only finitely many finite factors differ from one, and $\prod_v|x|_v=1$.
+\end{proposition}
+\begin{proof}
+The product over finite places is $|N_{K/\mathbb Q}(x)|^{-1}$ by the principal fractional ideal norm. The product over archimedean places is $|N_{K/\mathbb Q}(x)|$ by the embedding formula for the norm. Their product is one.
+\end{proof}
+This product formula provides the bridge to the idele-class group: the global module $\prod_v|x_v|_v$ is trivial on the diagonal copy of $K^\times$. The topology of the completions and Haar measures needed to interpret it analytically will be studied in the next chapter.
+
+\section{The analytic problem and research transition}
+
+The preceding convergence theorem applies only in $\Re s>1$. We recall, without proof at this stage, the classical result that $\zeta_K$ extends meromorphically to $\mathbb C$, with a simple pole at $1$, and
+\[
+\Lambda_K(s)=|D_K|^{s/2}
+\Gamma_{\mathbb R}(s)^{r_1}\Gamma_{\mathbb C}(s)^{r_2}\zeta_K(s),
+\]
+where the Euler gamma function is initially
+$\Gamma(s)=\int_0^\infty e^{-t}t^{s-1}\,dt$ for $\Re s>0$ and is
+continued meromorphically by $\Gamma(s+1)=s\Gamma(s)$, and where
+$\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$ and
+$\Gamma_{\mathbb C}(s)=(2\pi)^{-s}\Gamma(s)$, satisfies
+$\Lambda_K(s)=\Lambda_K(1-s)$. The alternative convention with a constant $2$ at each complex place has the same symmetry. Tate's thesis \cite{tate} supplies the framework in which both finite and archimedean factors emerge from zeta integrals.
+
+For a meromorphic function, the residue at $s_0$ is the coefficient
+of $(s-s_0)^{-1}$ in its Laurent expansion; its order of vanishing
+is the smallest exponent with nonzero coefficient. The analytic
+class number formula at $1$ is
+\[
+\operatorname{Res}_{s=1}\zeta_K(s)
+=\frac{2^{r_1}(2\pi)^{r_2}h_KR_K}{w_K\sqrt{|D_K|}}.
+\]
+The functional equation yields the corresponding formula at $0$:
+\begin{equation}\label{eq:zero}
+\operatorname{ord}_0\zeta_K=r_1+r_2-1=r,\qquad
+\lim_{s\to0}\frac{\zeta_K(s)}{s^r}=-\frac{h_KR_K}{w_K}.
+\end{equation}
+Indeed, in our convention $\Lambda_K$ has residue $2^{r_1}h_KR_K/w_K$ at $1$ and its negative at $0$. The leading gamma product at $0$ is $2^{r_1}s^{-r_1-r_2}$. Dividing gives \eqref{eq:zero}. These classical analytic theorems will be developed through Tate's method in later chapters.
+
+\paragraph{Research transition (new manuscript, not the historical dissertation).}
+The zero order in \eqref{eq:zero} equals the rank of the unit group. This suggests the normalized function
+\[
+g_K(z)=-\frac{w_K}{h_KR_K}\frac{\zeta_K(z)}{z^r},
+\qquad g_K(0)=1,
+\]
+and the proposed power-substitution infinite product
+\[
+F_K(z)=\prod_{k\ge1}g_K(z^k),\qquad |z|<1.
+\]
+For $K=\mathbb Q$ this becomes $\prod_{k\ge1}[-2\zeta(z^k)]$. Unlike the Euler product \eqref{eq:euler}, the index $k$ runs over positive integers and acts on the complex variable. These two products have different domains and meanings.
+
+A preliminary convergence argument follows from analyticity near zero: for $|z|\le a<1$ and sufficiently large $k$, $g_K(z^k)=1+O(a^k)$ uniformly. Since every factor is holomorphic in the open unit disk, the product converges locally uniformly there and equals one at the origin. It need not be zero-free throughout that disk.
+
+Part II investigates the Taylor coefficients of the normalized function and its product, their dependence on arithmetic invariants, and their relation to nontrivial zeros. We first develop the requisite local and global analytic theory.

@@ -1,0 +1,588 @@
+\chapter{Ramanujan sums and arithmetic correlations}
+\label{ch:ramanujansums}
+
+The divisor-sum identity $B_n=\sum_{d\mid n}C_d$
+provides a natural bridge between PPZ and the classical
+Ramanujan expansions of arithmetic functions.
+In this chapter we determine the corresponding coefficients,
+establish their orthogonality and prove a shifted-correlation
+formula. In contrast to the ordinary power-series coefficients
+$A_n$, the sequence $B_n$ admits a useful mean-square analysis
+on the positive integers. The results rely on the established
+rational coefficient bound $C_n=O(1/n)$; a precise conditional
+extension to number fields is given at the end.
+
+\section{Ramanujan sums and finite Fourier analysis}
+
+\begin{definition}
+For $q\ge1$ and $n\in\mathbb Z$, the Ramanujan sum is
+\[
+ c_q(n)=\sum_{\substack{1\le a\le q\\(a,q)=1}}
+                    e^{2\pi i an/q}.
+\]
+Here $(a,q)$ denotes the greatest common divisor.
+We use $c_q(n)$ only for Ramanujan sums and $C_n$ for
+the PPZ logarithmic coefficients. In particular $c_1(n)=1$.
+\end{definition}
+
+\begin{proposition}[Divisor formula]\label{prop:ramdiv}
+For all $q\ge1$ and $n\in\mathbb Z$,
+\[
+ c_q(n)=\sum_{d\mid(q,n)}d\,\mu(q/d).
+\]
+For $n=0$, the notation $d\mid(q,0)$ means $d\mid q$.
+In particular the sums are real integers, $c_q(-n)=c_q(n)$,
+$c_q(0)=\varphi(q)$, and
+\[
+ |c_q(n)|\le\varphi(q)\le q,\qquad
+ |c_q(n)|\le\sigma_1(|n|)\quad(n\ne0).
+\]
+\end{proposition}
+\begin{proof}
+Use the identity
+$\mathbf 1_{(a,q)=1}=\sum_{m\mid(a,q)}\mu(m)$,
+where $\mathbf 1_E$ denotes the indicator of a condition
+$E$. Substituting $a=mb$ in the defining sum gives
+\[
+ c_q(n)=\sum_{m\mid q}\mu(m)
+                 \sum_{b=1}^{q/m} e^{2\pi i bn/(q/m)}.
+\]
+The inner geometric sum is $q/m$ if $q/m\mid n$
+and zero otherwise. Changing variables $d=q/m$
+proves the formula and integrality. Evenness follows
+from the conjugation symmetry or the divisor formula.
+The first bound follows from the number of unit-modulus
+summands and the second from the divisor formula.
+\end{proof}
+
+\begin{example}
+If $p$ is prime and $k\ge1$, Proposition~\ref{prop:ramdiv}
+gives
+\[
+ c_{p^k}(n)=
+ \begin{cases}
+ p^{k-1}(p-1),&p^k\mid n,\\
+ -p^{k-1},&p^{k-1}\mid n,\ p^k\nmid n,\\
+ 0,&p^{k-1}\nmid n.
+ \end{cases}
+\]
+Also $c_{qr}(n)=c_q(n)c_r(n)$ when $(q,r)=1$.
+Indeed the divisor formula factors into two independent
+sums over divisors of $(q,n)$ and $(r,n)$ by unique
+factorization and multiplicativity of $\mu$.
+\end{example}
+
+\begin{lemma}[Expansion of divisibility indicators]
+\label{lem:divindicator}
+For every $d\ge1$ and integer $n$,
+\[
+ \mathbf1_{d\mid n}=\frac1d\sum_{q\mid d}c_q(n).
+\]
+\end{lemma}
+\begin{proof}
+Every fraction $a/d$ with $1\le a\le d$ has a unique
+reduced denominator $q$ dividing $d$; reduced numerator
+and denominator determine the term uniquely. Hence the
+sum on the right before division by $d$ is the sum
+$\sum_{a=1}^d e^{2\pi i an/d}$. Evaluating the geometric
+sum proves the identity.
+\end{proof}
+
+\begin{definition}[Mean and mean-square seminorm]
+For a complex sequence $u(n)$, define its arithmetic mean
+when the limit exists by
+\[
+ M(u)=\lim_{N\to\infty}\frac1N\sum_{n=1}^N u(n).
+\]
+Put
+$\|u\|_{B^2}=(\limsup_{N\to\infty}
+N^{-1}\sum_{n\le N}|u(n)|^2)^{1/2}$.
+This is a seminorm (it can vanish on nonzero sequences),
+by the finite-dimensional triangle inequality and the
+limsup inequality. These are Ces\`aro averages, not sums
+over primes.
+\end{definition}
+
+\begin{theorem}[Shifted orthogonality]
+\label{thm:ramorth}
+For any $q,r\ge1$ and $h\in\mathbb Z$,
+\[
+ M(c_q(n)c_r(n+h))=
+ \begin{cases}
+ c_q(h),& q=r,\\
+ 0,&q\ne r.
+ \end{cases}
+\]
+Thus $M(c_q)=\mathbf1_{q=1}$ and
+$M(c_qc_r)=\varphi(q)\mathbf1_{q=r}$.
+\end{theorem}
+\begin{proof}
+For a real rational $\theta$, a finite geometric sum
+shows that $M(e^{2\pi i\theta n})$ is one if
+$\theta\in\mathbb Z$ and zero otherwise.
+By reality of the Ramanujan sums, write the second
+factor using negative exponential signs. After expanding
+the finite products, the mean is zero unless
+$a/q-b/r$ is an integer. Viewed modulo one, the two
+reduced fractions have the same denominator and numerator
+in that case (including the class zero for denominator one).
+Thus $q=r$ and $a=b$, and the remaining sum is $c_q(-h)=c_q(h)$.
+Taking $r=1$ and then $h=0$ proves the last assertions.
+\end{proof}
+
+These basic identities are classical; see Ramanujan's
+original paper \cite{ramanujansums} and \cite{apostol}.
+We prove the subsequent PPZ applications explicitly,
+including the conditions which permit interchange of
+infinite series and arithmetic means.
+
+\section{An absolutely convergent expansion of the PPZ coefficients}
+
+\begin{definition}[Ramanujan coordinates]
+For the rational PPZ kernel put
+\begin{equation}\label{eq:ramalpha}
+ \alpha_q=\sum_{k\ge1}\frac{C_{qk}}{qk},\qquad q\ge1.
+\end{equation}
+The series is absolutely convergent by
+Theorem~\ref{thm:Cpositive}.
+\end{definition}
+
+\begin{theorem}[Ramanujan expansion]\label{thm:ramppz}
+For every fixed $n\ge1$,
+\[
+ \boxed{\displaystyle B_n=\sum_{q\ge1}\alpha_q c_q(n).}
+\]
+The series converges absolutely. Moreover
+\[
+ \frac{\zeta(2)}{16q^2}<\alpha_q<
+       \frac{2\zeta(2)}{q^2},\qquad
+ \alpha_q=\frac{\zeta(2)}{q^2}+O(2^{-q}/q).
+\]
+\end{theorem}
+\begin{proof}
+The two-sided bound follows by applying
+Theorem~\ref{thm:Cpositive} term by term. In the
+asymptotic formula write $C_m=1/m+e_m$ as in
+Proposition~\ref{prop:decay}, with $e_m=O(2^{-m})$;
+summing $e_{qk}/(qk)$ proves the estimate.
+For fixed $n$, Lemma~\ref{lem:divindicator} gives
+\[
+ B_n=\sum_{d\ge1}\frac{C_d}{d}\sum_{q\mid d}c_q(n).
+\]
+This double sum is absolutely convergent, since
+$|c_q(n)|\le\sigma_1(n)$ and
+$\sum_d d_2(d)/d^2=\zeta(2)^2$, the latter identity
+following by absolutely convergent multiplication
+of two series for $\zeta(2)$. Interchanging sums,
+then putting $d=qk$, yields the claimed expansion.
+\end{proof}
+
+\begin{remark}[Comparison with classical Ramanujan series]
+For the partition kernel $(1-z)^{-1}$, the coefficients
+$C_n=1/n$ give $\alpha_q=\zeta(2)/q^2$ and
+$B_n=\sigma_{-1}(n)$. Thus Theorem~\ref{thm:ramppz}
+specializes to Ramanujan's original expansion
+$\sigma_{-1}(n)=\zeta(2)\sum_{q\ge1}c_q(n)/q^2$.
+The general mechanism for expanding a divisor sum
+in this way is classical (compare \cite{delange}).
+The PPZ-specific content is the identification and
+estimation of the coordinates arising from the zeta kernel.
+The bound $|c_q(n)|\le q$ alone does not prove uniform
+absolute convergence in $n$; no such assertion is used.
+\end{remark}
+
+\begin{proposition}[Inverting the Ramanujan coordinates]
+\label{prop:raminversion}
+For each $n\ge1$,
+\[
+ C_n=n\sum_{k\ge1}\mu(k)\alpha_{nk}.
+\]
+The sum converges absolutely. Thus the entire sequence
+of Ramanujan coordinates determines the logarithmic
+Taylor coefficients of the kernel.
+\end{proposition}
+\begin{proof}
+Substitute \eqref{eq:ramalpha} into the right-hand side.
+Absolute convergence of the double sum follows from
+$|C_{nkl}/(nkl)|\le 2/(nkl)^2$. Regrouping with $m=kl$
+produces
+\[
+ n\sum_m\frac{C_{nm}}{nm}\sum_{k\mid m}\mu(k).
+\]
+The inner sum vanishes except when $m=1$, giving $C_n$.
+\end{proof}
+
+\section{Mean-square approximation and uniqueness}
+
+We work first with any complex sequence $C_n$ such that
+$|C_n|\le L/n$ for some finite $L>0$, and let
+$B_n=\sum_{d\mid n}C_d$. The rational PPZ kernel is the
+case $L=2$. For $X\ge1$ define the divisibility truncation
+$B^{[X]}_n=\sum_{d\mid n,\ d\le X} C_d$.
+This is periodic with period dividing the least common
+multiple of $1,\ldots,\lfloor X\rfloor$.
+
+\begin{lemma}[Summable divisor-pair majorant]
+\label{lem:divpair}
+Write $[d,e]$ for the least common multiple of $d,e$.
+Then
+\[
+ \sum_{d,e\ge1}\frac{|C_d C_e|}{[d,e]}<\infty,\qquad
+ \|B-B^{[X]}\|_{B^2}\longrightarrow0 .
+\]
+In addition,
+\[
+ \sum_{\substack{d>X\\ e\ge1}}\frac{|C_d C_e|}{[d,e]}
+       =O_L\bigl((1+\log X)/X\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Since $[d,e]=de/(d,e)$, the first double sum is
+bounded by $L^2\sum_{d,e}(d,e)/(d^2e^2)$.
+Putting $d=gu$, $e=gv$ with $g=(d,e)$ bounds the latter
+by $\zeta(3)\zeta(2)^2$ upon dropping $(u,v)=1$.
+For the tail, use
+$(d,e)\le\sum_{k\mid d,\ k\mid e}k$, giving
+$\sum_e(d,e)/e^2\le\zeta(2)\sum_{k\mid d}1/k$
+which is at most $\zeta(2)(1+\log d)$.
+Integral comparison gives the stated estimate.
+For any $N$, expansion of the square of the omitted
+sum and the bound
+$N^{-1}\sum_{n\le N}\mathbf1_{d\mid n}\mathbf1_{e\mid n}
+\le1/[d,e]$ imply
+\[
+ \frac1N\sum_{n\le N}|B_n-B^{[X]}_n|^2
+ \le \sum_{d,e>X}\frac{|C_d C_e|}{[d,e]} .
+\]
+The right side tends to zero by absolute convergence.
+\end{proof}
+
+\begin{theorem}[Mean-square expansion]
+\label{thm:rammean}
+Under the condition $C_n=O(1/n)$, put
+$\alpha_q=\sum_{k\ge1}C_{qk}/(qk)$ as before.
+Then
+\begin{align}
+ M(B)&=\alpha_1,&
+ M(Bc_q)&=\varphi(q)\alpha_q,\label{eq:carmichael}\\
+ M(|B|^2)&=\sum_{q\ge1}\varphi(q)|\alpha_q|^2.
+ \label{eq:parsevalppz}
+\end{align}
+Moreover, with $S_Q(n)=\sum_{q\le Q}\alpha_q c_q(n)$,
+\[
+ M(|B-S_Q|^2)=\sum_{q>Q}\varphi(q)|\alpha_q|^2
+                      =O_L(Q^{-2}).
+\]
+In particular the coefficients $\alpha_q$ are uniquely
+determined by the means in \eqref{eq:carmichael}, or
+equivalently by the expansion in this mean-square sense.
+\end{theorem}
+\begin{proof}
+For finite $X$, the divisibility indicator formula gives
+\[
+ B^{[X]}_n=\sum_{q\le X}\alpha_q^{[X]}c_q(n),\qquad
+ \alpha_q^{[X]}=\sum_{\substack{k\ge1\\qk\le X}}\frac{C_{qk}}{qk},
+\]
+and $\alpha_q^{[X]}=0$ for $q>X$.
+The coefficients converge pointwise to $\alpha_q$ and
+satisfy $|\alpha_q^{[X]}|,|\alpha_q|\le L\zeta(2)/q^2$.
+Hence $\sum_q\varphi(q)|\alpha_q^{[X]}-\alpha_q|^2\to0$
+by dominated convergence.
+For means of $B^{[X]}$, its correlations with $c_q$,
+and its squared modulus, apply finite orthogonality.
+Lemma~\ref{lem:divpair} and Cauchy--Schwarz allow passage
+to $X\to\infty$ uniformly in the limsup over $N$:
+the mean error against the bounded $c_q$ tends to zero,
+and the difference of the mean squares is bounded by
+$\|B-B^{[X]}\|_{B^2}(\|B\|_{B^2}+\|B^{[X]}\|_{B^2})$
+in limsup, which tends to zero.
+The two norms in the last parentheses are bounded by the
+same convergent divisor-pair sum. This proves existence
+and the formulas for the means. Apply these arguments to
+$B-S_Q$, or expand its squared modulus using
+\eqref{eq:carmichael} and finite orthogonality, to get
+the final equality. Its tail is bounded by a constant
+times $\sum_{q>Q}q^{-3}=O(Q^{-2})$.
+\end{proof}
+
+The same expansion is pointwise absolutely convergent,
+by the proof of Theorem~\ref{thm:ramppz} with the bound
+$L/n$. The mean-square result is stronger in a different
+direction: it establishes a quantitative mean-square tail
+without assuming a uniform pointwise expansion.
+
+\begin{remark}[Why the kernel sequence itself is different]
+In the rational case $C_n=O(1/n)$, so $M(|C|^2)=0$.
+For every fixed $q$, $M(Cc_q)=0$ as well by
+Cauchy--Schwarz. The sequence can therefore be nonzero
+pointwise and nevertheless have all mean Ramanujan
+coordinates zero. The meaningful spectral expansion
+here is for the divisor sum $B$, with reconstruction
+of $C$ by Proposition~\ref{prop:raminversion}.
+\end{remark}
+
+\section{The PPZ shifted-correlation theorem}
+
+\begin{definition}
+For a real sequence $B_n$ and fixed integer $h\ge0$,
+its shifted correlation, when it exists, is
+\[
+ \mathcal R_B(h)=\lim_{N\to\infty}\frac1N
+                            \sum_{n=1}^N B_n B_{n+h}.
+\]
+The centered correlation is
+$\mathcal K_B(h)=\mathcal R_B(h)-M(B)^2$.
+The correlation at zero is the second moment, and the
+centered correlation at zero is the variance.
+\end{definition}
+
+\begin{theorem}[PPZ correlation and explicit error]
+\label{thm:ppzcorr}
+For a real sequence $C_n=O(1/n)$ and its divisor sum $B_n$,
+the following formulas hold for all $h\ge0$:
+\begin{align}
+ \mathcal R_B(h)
+ &=\sum_{\substack{d,e\ge1\\(d,e)\mid h}}
+                 \frac{C_d C_e}{[d,e]}
+   =\sum_{q\ge1}\alpha_q^2 c_q(h),\label{eq:corrformula}\\
+ \frac1N\sum_{n=1}^N B_n B_{n+h}
+ &=\mathcal R_B(h)+O_{L,h}\left(\frac{(1+\log N)^2}{N}\right).
+ \label{eq:correrror}
+\end{align}
+For $h=0$ every positive integer divides $h$.
+The spectral series in \eqref{eq:corrformula} converges
+absolutely and uniformly as a function of $h$.
+\end{theorem}
+\begin{proof}
+Expanding the finite sum by divisors gives
+\[
+ \frac1N\sum_{d\le N,\ e\le N+h}C_d C_e
+       \#\{1\le n\le N:d\mid n,\ e\mid n+h\}.
+\]
+The simultaneous congruences $n\equiv0\bmod d$ and
+$n\equiv-h\bmod e$ have a solution precisely when
+$(d,e)\mid h$, by B\'ezout's identity. In that case the
+solutions form one residue class modulo $[d,e]$.
+Their number in an interval of length $N$ is
+$N/[d,e]+O(1)$, with an absolute error bounded by one.
+Thus the normalized counting error is at most
+$N^{-1}(\sum_{d\le N}|C_d|)(\sum_{e\le N+h}|C_e|)$,
+which is $O_{L,h}((1+\log N)^2/N)$. Completing the truncated
+double main term to the full absolutely convergent series
+has error $O_L((1+\log N)/N)$ by Lemma~\ref{lem:divpair}.
+This proves the divisor formula and \eqref{eq:correrror}.
+
+For the spectral formula, first expand $B^{[X]}$ in
+its finite Ramanujan series. The shifted orthogonality
+of Theorem~\ref{thm:ramorth} gives its correlation as
+$\sum_{q\le X}(\alpha_q^{[X]})^2 c_q(h)$.
+The difference of correlations of $B$ and $B^{[X]}$
+tends to zero by Cauchy--Schwarz and Lemma~\ref{lem:divpair}.
+For the shifted sequence, the mean of the squared tail
+over $n+h$ is bounded by $(N+h)/N$ times its mean over
+$1\le n\le N+h$, so the same estimate holds for fixed $h$.
+Finally $|c_q(h)|\le q$ for every $h$ and
+$|\alpha_q^{[X]}|,|\alpha_q|\le L\zeta(2)/q^2$.
+Dominated convergence with majorant a constant times
+$q^{-3}$ proves the spectral formula, including uniform
+absolute convergence.
+\end{proof}
+
+\begin{remark}
+Equation~\eqref{eq:corrformula} is a Ramanujan-series
+version of the Wiener--Khintchine correlation identity;
+see \cite{gadiyarpadma} for the classical context.
+Its proof here does not rely on conjectural correlations
+of the von Mangoldt function. In particular,
+\eqref{eq:correrror} is an estimate for the PPZ divisor
+sum, not for prime-pair counts.
+\end{remark}
+
+\section{Mean, variance and structure of the correlations}
+
+\begin{corollary}[The partition-growth constant as a mean]
+\label{cor:ramgrowthmean}
+For the rational kernel,
+\[
+ M(B)=D_0(1)
+   =\int_0^1\frac{\log g(t)}{t}\,dt.
+\]
+Consequently Theorem~\ref{thm:PPZgrowth} can be written
+as
+\[
+ \log A_n=2\sqrt{M(B)n}+o(\sqrt n).
+\]
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:rammean}, $M(B)=\alpha_1
+=\sum_k C_k/k=D_0(1)$.
+The integral expression was proved in
+Lemma~\ref{lem:d0positive}; substitution in
+Theorem~\ref{thm:PPZgrowth} gives the assertion.
+\end{proof}
+
+\begin{corollary}[Variance and centered correlation]
+\label{cor:ramvariance}
+For the rational PPZ coefficients,
+\[
+ \mathcal K_B(h)=\sum_{q\ge2}\alpha_q^2 c_q(h),\qquad
+ \mathcal K_B(0)=\sum_{q\ge2}\varphi(q)\alpha_q^2>0.
+\]
+Moreover $|\mathcal K_B(h)|\le\mathcal K_B(0)$.
+\end{corollary}
+\begin{proof}
+Separate $q=1$ in \eqref{eq:corrformula}, use
+$c_q(0)=\varphi(q)$ and Theorem~\ref{thm:ramppz}.
+The variance is strictly positive since $\alpha_2>0$.
+The last inequality follows from $|c_q(h)|\le\varphi(q)$.
+\end{proof}
+
+\begin{proposition}[Dependence on divisibility of the shift]
+\label{prop:shiftdiv}
+If $h,h'\ge1$ and $h\mid h'$, then
+$\mathcal R_B(h)\le\mathcal R_B(h')$ in the rational case.
+The maximum over nonnegative shifts is attained at zero.
+In particular
+\[
+ \mathcal R_B(1)=
+ \sum_{\substack{d,e\ge1\\(d,e)=1}}\frac{C_dC_e}{de}.
+\]
+\end{proposition}
+\begin{proof}
+The divisor-pair formula has nonnegative summands in the
+rational case. If $(d,e)\mid h$ then $(d,e)\mid h'$
+and every pair is admitted for $h=0$. For $h=1$
+the admissible pairs are precisely coprime pairs and
+$[d,e]=de$.
+\end{proof}
+
+\begin{proposition}[Non-decay along selected shifts]
+\label{prop:nondecay}
+For $h_m=m!$ one has
+\[
+ \mathcal K_B(h_m)\longrightarrow\mathcal K_B(0)>0,
+ \qquad
+ \lim_{H\to\infty}\frac1H\sum_{h=1}^H\mathcal K_B(h)=0.
+\]
+\end{proposition}
+\begin{proof}
+For each fixed $q$, $q\mid m!$ for all sufficiently
+large $m$, so $c_q(m!)=\varphi(q)$. Dominated convergence
+in the uniformly absolutely convergent centered-correlation
+series proves the first assertion.
+For the second, each $q\ge2$ has mean-zero Ramanujan sum
+by Theorem~\ref{thm:ramorth}. Uniform convergence permits
+termwise averaging, proving the claimed limit.
+\end{proof}
+
+The arithmetic correlations therefore retain periodic
+structure even at arbitrarily large shifts. A claim
+of ordinary decay to zero with the size of the shift
+would be false.
+
+\section{Arithmetic progressions and limitations of prime detection}
+
+\begin{proposition}[Means along arithmetic progressions]
+\label{prop:ramprogression}
+Let $m\ge1$, $0\le a<m$, and consider positive integers
+$n=a+mk$ as $k$ ranges over the positive integers.
+For the rational PPZ kernel,
+\[
+ \lim_{N\to\infty}\frac1N\sum_{k=1}^N B_{a+mk}
+   =\sum_{\substack{d\ge1\\(d,m)\mid a}}
+                     C_d\frac{(d,m)}{d}.
+\]
+If $(a,m)=1$, the right-hand side is
+$\sum_{(d,m)=1}C_d/d$, independent of the reduced class $a$.
+\end{proposition}
+\begin{proof}
+For fixed $d$, the condition $d\mid a+mk$ is solvable
+precisely when $(d,m)\mid a$, and the solutions form
+one residue class modulo $d/(d,m)$.
+Its frequency up to $N$ equals $(d,m)/d+O(1/N)$.
+Expand by divisors through $a+mN$; the normalized error
+is $O_L((1+\log(a+mN))/N)$.
+The infinite main term is absolutely convergent because
+$(d,m)\le m$ and $C_d=O(1/d)$. Its omitted tail tends to
+zero, which proves the limit and the coprime case.
+\end{proof}
+
+The first prime criterion of Chapter~\ref{ch:ppzarithmetic}
+now has the exact Ramanujan representation
+\[
+ B_n-C_n-C_1
+  =\sum_{q\ge1}\alpha_q c_q(n)-C_n-C_1 .
+\]
+For $n\ge2$ its vanishing is equivalent to primality
+by Theorem~\ref{thm:firstprime}. The representation is
+an identity rather than an efficient primality test.
+Indeed the elementary pointwise tail estimate
+\[
+ \left|B_n-\sum_{q\le Q}\alpha_q c_q(n)\right|
+ \le 2\zeta(2)\sigma_1(n)\sum_{q>Q}q^{-2}
+ \le \frac{2\zeta(2)\sigma_1(n)}{Q}
+\]
+does not furnish a truncation bound polynomial in the
+binary length of $n$ with which to separate the first
+generation's prime and composite cases.
+Further, computing Ramanujan sums by their divisor formula
+can itself involve divisor data. No new prime-distribution
+or complexity result is claimed.
+
+\section{Extension to number fields and higher generations}
+
+\begin{proposition}[Conditional Dedekind extension]
+Suppose the normalized Dedekind kernel $g_K$ is zero-free
+on the open unit disk. Then the first-generation
+logarithmic coefficients $B_{K,n}$ admit the pointwise
+absolute and mean-square expansions, with
+\[
+ \alpha_{K,q}=\sum_{k\ge1}\frac{C_{K,qk}}{qk},
+ \qquad B_{K,n}=\sum_{q\ge1}\alpha_{K,q}c_q(n).
+\]
+The mean, inversion and correlation formulas of this
+chapter hold with these coefficients, and the mean-square
+and correlation error bounds hold with constants depending
+on the fixed field and, in the shifted case, on $h$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:fielddirichlet}, in the zero-free
+disk case $C_{K,n}$ is a finite sum of terms of the form
+$\omega^n/n$ with $|\omega|=1$, plus exponentially decaying
+terms. In particular $C_{K,n}=O_K(1/n)$.
+The coefficients are real by conjugation and normalization.
+All proofs in Sections 9.2--9.4 involving absolute
+bounds apply with a field-dependent $L$, and the
+inversion formula uses only absolute convergence.
+\end{proof}
+
+The strict positivity, nonzero variance, and the comparison
+of shifts using positivity are not consequences of the
+general absolute bounds alone. Nor is the zero-free
+disk condition automatic for an arbitrary number field.
+
+\begin{proposition}[Obstacle in higher generations]
+For the rational kernel and $j\ge2$ the mean of
+$b_{j,n}$ is not finite: more precisely
+$N^{-1}\sum_{n\le N}b_{j,n}\to+\infty$.
+\end{proposition}
+\begin{proof}
+By positivity, $b_{j,n}=(d_j*C)(n)\ge C_1d_j(n)$.
+Since $d_j(n)\ge d_2(n)$ for $j\ge2$ (append ones to
+each ordered pair), it suffices to note that
+\[
+ \frac1N\sum_{n\le N}d_2(n)
+ =\frac1N\sum_{d\le N}\lfloor N/d\rfloor
+ \ge\sum_{d\le N}\frac1d-1\longrightarrow\infty .
+\]
+\end{proof}
+
+Thus the unnormalized higher-generation sequences
+cannot admit the same finite-mean and finite-mean-square
+analysis. Renormalization or subtraction of appropriate
+mean terms is a separate problem. This is compatible with
+the increasing pole order at $s=1$ of the higher
+Dirichlet series established in Chapter~\ref{ch:generations}.
+The final chapter will summarize the arithmetic and analytic
+extensions over number fields and separate established
+theorems from the remaining research directions.

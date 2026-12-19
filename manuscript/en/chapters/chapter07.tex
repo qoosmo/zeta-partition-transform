@@ -1,0 +1,599 @@
+\chapter{Arithmetic properties of PPZ coefficients and prime factorization}
+\label{ch:ppzarithmetic}
+
+We now study the information about an integer carried by the
+coefficients of the power-substitution products. In particular,
+we shall prove positivity for the rational logarithmic
+coefficients, rather than assume it, and obtain criteria for
+primality that use either one or two successive generations.
+We then describe the precise factorization information encoded in
+the generation polynomials. Except when explicitly indicated,
+these results do not rely on a theorem locating the nontrivial
+zeros on the critical line.
+
+\section{Hadamard factorization and logarithmic coefficients}
+
+Recall the completed function $\xi_K(s)=s(s-1)\Lambda_K(s)$
+of Chapter 4. Its zeros, counted with multiplicity, are exactly
+the nontrivial zeros of $\zeta_K$. In the following sums, each
+zero appears with its multiplicity.
+
+\begin{theorem}[Classical Hadamard factorization]
+\label{thm:hadamardK}
+The function $\xi_K$ is entire of order one. In particular,
+$\sum_\rho|\rho|^{-2}<\infty$, and
+\[
+ \frac{\xi_K(z)}{\xi_K(0)}
+ =\exp(\beta_K z)\prod_\rho
+       (1-z/\rho)\exp(z/\rho),
+ \qquad \beta_K=\frac{\xi_K'(0)}{\xi_K(0)} .
+\]
+The product converges locally uniformly. Here the order of a
+nonconstant entire function $u$ is defined as
+$\limsup_{R\to\infty}\log\log M_u(R)/\log R$, where
+$M_u(R)=\max_{|z|=R}|u(z)|$.
+\end{theorem}
+\begin{proof}[Reference for the theorem]
+The order-one assertion for completed Hecke $L$-functions,
+including the Dedekind zeta function of the trivial character,
+and their canonical products are classical; see
+\cite{lagariasodlyzko}, Section 5, and \cite{ivic} for the
+rational case. Hadamard's factorization theorem for an
+entire function of order one with nonzero value at zero
+gives the displayed canonical product of genus at most one
+(in genus one notation). The exponent of convergence of
+the zeros is at most one, so the sum of inverse squared
+moduli converges. Logarithmic differentiation at zero,
+where every canonical factor has derivative zero, identifies
+the exponential coefficient.
+\end{proof}
+
+\begin{lemma}[Sum over zeros]\label{lem:betazero}
+One has
+\[
+ -\beta_K=\sum_{\rho}\Re(1/\rho).
+\]
+The sum on the right is absolutely convergent and nonnegative.
+\end{lemma}
+\begin{proof}
+Write $\rho=u+iv$, with $0<u<1$. Then
+$\Re(1/\rho)=u/|\rho|^2$, which proves convergence and
+nonnegativity. Logarithmic differentiation of the product
+in Theorem~\ref{thm:hadamardK} at $z=1$ gives
+\[
+ \frac{\xi_K'(1)}{\xi_K(1)}
+ =\beta_K+\sum_\rho\left(\frac1{1-\rho}+\frac1\rho\right).
+\]
+The summand is $1/(\rho(1-\rho))$ and its series
+converges absolutely. The functional equation gives
+$\xi_K'(1)/\xi_K(1)=-\beta_K$. The multiset of zeros is
+invariant under $\rho\mapsto1-\rho$, and $\beta_K$ is real
+by conjugation. Taking real parts yields the claimed identity.
+\end{proof}
+
+\begin{theorem}[Explicit PPZ logarithmic coefficients]
+\label{thm:zeroscoeff}
+For a number field of signature $(r_1,r_2)$ and absolute
+discriminant $D$, the coefficients of $\log g_K$ satisfy
+\begin{align}
+ C_{K,1}
+ &=1+\beta_K-\tfrac12\log D
+   +\tfrac{r_1}{2}(\log\pi+\gamma)
+   +r_2(\log(2\pi)+\gamma), \label{eq:CKzeroone}\\
+ nC_{K,n}
+ &=1+(-1)^{n+1}\zeta(n)(r_1/2^n+r_2)
+        -\sum_\rho\rho^{-n},\qquad n\ge2. \label{eq:CKzeros}
+\end{align}
+All sums in \eqref{eq:CKzeros} converge absolutely and
+are real. The signs and archimedean factors depend on
+the normalization of the kernel.
+\end{theorem}
+\begin{proof}
+From the definition of $g_K$ and the gamma factors of
+Chapter 4, use $\Gamma(1+w)=w\Gamma(w)$ and normalize
+both sides at zero to obtain the identity of germs
+\[
+ g_K(z)=\frac{\xi_K(z)}{\xi_K(0)}
+ \frac{D^{-z/2}\pi^{r_1 z/2}(2\pi)^{r_2 z}}
+ {(1-z)\Gamma(1+z/2)^{r_1}\Gamma(1+z)^{r_2}} .
+\]
+Indeed the powers of $z$ contributed by $z(z-1)$ and
+the $r_1+r_2$ gamma poles yield exactly the order
+$r_1+r_2-1$ removed in $g_K$.
+From the canonical product, the logarithmic germ of
+$\xi_K(z)/\xi_K(0)$ has first coefficient $\beta_K$
+and coefficients $-\sum_\rho\rho^{-n}/n$ for $n\ge2$.
+Expansion and termwise summation are justified on a sufficiently
+small closed disk by $\sum|\rho|^{-2}<\infty$.
+The gamma expansion
+\[
+ \log\Gamma(1+w)=-\gamma w+
+       \sum_{n\ge2}(-1)^n\zeta(n)w^n/n
+\]
+follows from the Weierstrass product (see \cite{ww}).
+Combining it with $\log(1-z)=-\sum_{n\ge1}z^n/n$
+proves the two formulas. The reality of the zero sums
+follows by pairing complex conjugates.
+\end{proof}
+
+\section{Positivity and quantitative bounds over the rationals}
+
+In this section denote $C_{\mathbb Q,n}$ by $C_n$, and
+similarly for $A_n$ and $B_n$. The first coefficient is
+$C_1=\log(2\pi)$ by Theorem~\ref{thm:stieltjesQ}.
+The problem is to control all the other coefficients,
+including the contribution of the nontrivial zeros.
+
+\begin{lemma}[A bound independent of RH]\label{lem:zerosbound}
+For the nontrivial zeros of the Riemann zeta function,
+\[
+ \sum_\rho|\rho|^{-2}<\frac{197}{392}.
+\]
+Consequently for every $n\ge2$,
+$\left|\sum_\rho\rho^{-n}\right|<\frac{197}{392}14^{2-n}$.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:CKzeroone}, with $K=\mathbb Q$
+and $C_1=\log(2\pi)$, gives
+\[
+ S:=-\beta_{\mathbb Q}=1+\gamma/2-\tfrac12\log(4\pi).
+\]
+Since $\gamma<1$ (by integral comparison for the harmonic
+sums) and $\log(4\pi)>5/2$, one has $S<1/4$.
+By the classical first-zero bound used in
+Proposition~\ref{prop:decay}, $|v|>14$ for every
+nontrivial zero $\rho=u+iv$. Invariance under
+$\rho\mapsto1-\overline\rho$ and Lemma~\ref{lem:betazero}
+give
+\[
+ 2S=\sum_\rho\left(
+ \frac{u}{u^2+v^2}+\frac{1-u}{(1-u)^2+v^2}\right)
+ \ge\sum_\rho\frac1{v^2+1}.
+\]
+On the other hand,
+$|\rho|^{-2}\le v^{-2}\le(197/196)/(v^2+1)$.
+Thus the asserted bound on the sum of squares follows.
+For the second inequality use
+$|\rho|^{-n}\le14^{2-n}|\rho|^{-2}$ and the triangle
+inequality.
+\end{proof}
+
+\begin{theorem}[Strict positivity]\label{thm:Cpositive}
+For every positive integer $n$,
+\[
+ \boxed{\qquad \frac1{16n}< C_n<\frac2n .\qquad}
+\]
+In particular, all logarithmic coefficients of every
+PPZ generation of the rational kernel are strictly positive.
+\end{theorem}
+\begin{proof}
+For $n=1$, $1<C_1=\log(2\pi)<2$.
+For $n\ge2$, equation~\eqref{eq:CKzeros} becomes
+\[
+ nC_n=1+\frac{(-1)^{n+1}\zeta(n)}{2^n}
+             -\sum_\rho\rho^{-n}.
+\]
+The real series for $\zeta$ is decreasing on $(1,\infty)$.
+Hence $\zeta(n)/2^n\le\zeta(2)/4=\pi^2/24<5/12$.
+By Lemma~\ref{lem:zerosbound},
+\[
+ 1-\frac5{12}-\frac{197}{392}
+     <nC_n<1+\frac5{12}+\frac{197}{392}.
+\]
+The lower bound is greater than $1/16$ and the upper
+bound is less than $2$. Positivity of each generation
+follows from \eqref{eq:genb}, since $d_j(1)=1$ and the
+other weights are nonnegative.
+\end{proof}
+
+\begin{corollary}[Divisor-sum estimates]
+\label{cor:Bbounds}
+Define $\sigma_{-1}(n)=\sum_{d\mid n}1/d$.
+Then $\sigma_{-1}(n)/16<B_n<2\sigma_{-1}(n)$.
+More precisely, writing $e_n=C_n-1/n$ as in Chapter 6,
+\[
+ B_n=\sigma_{-1}(n)+\sum_{d\mid n}e_d,
+ \qquad \left|B_n-\sigma_{-1}(n)\right|
+        \le \sum_{m\ge1}|e_m|<\infty .
+\]
+\end{corollary}
+\begin{proof}
+Sum Theorem~\ref{thm:Cpositive} over the divisors of $n$,
+using \eqref{eq:BC}. The exponential decay established
+in Proposition~\ref{prop:decay} proves the last assertion.
+\end{proof}
+
+\section{Two prime-detection identities}
+
+\begin{definition}[First-generation defect]
+For $n\ge2$, define
+\[
+ \delta_n=B_n-C_n-C_1.
+\]
+\end{definition}
+
+\begin{theorem}[First-generation primality criterion]
+\label{thm:firstprime}
+For $n\ge2$,
+\[
+ \delta_n=\sum_{\substack{d\mid n\\1<d<n}}C_d ,
+ \qquad n\text{ is prime}\ \Longleftrightarrow\ \delta_n=0.
+\]
+If $n$ is composite, $\delta_n>1/(16\sqrt n)$.
+\end{theorem}
+\begin{proof}
+The first identity follows by separating the two distinct
+divisors $1$ and $n$ in \eqref{eq:BC}. If $n$ is prime
+the sum is empty. If $n$ is composite it has a proper
+divisor $d$ with $2\le d\le\sqrt n$; every term in
+the sum is positive by Theorem~\ref{thm:Cpositive}.
+The contribution of this divisor exceeds $1/(16d)$,
+which proves both the converse and the quantitative bound.
+\end{proof}
+
+\begin{example}
+For primes $p,q$ with $p\ne q$, the identities give
+\[
+ \delta_p=0,\qquad \delta_{p^2}=C_p,\qquad
+ \delta_{pq}=C_p+C_q,\qquad
+ \delta_{p^3}=C_p+C_{p^2}.
+\]
+The coefficients therefore encode weighted information
+about proper divisors, not merely their number.
+\end{example}
+
+\begin{definition}[Second-generation defect]
+For $n\ge2$, define
+\[
+ \eta_n=b_{2,n}-2b_{1,n}+b_{0,n}.
+\]
+\end{definition}
+
+\begin{theorem}[Uniform separation]\label{thm:secondprime}
+For $n\ge2$ one has
+\begin{equation}\label{eq:secondprime}
+ \eta_n=\sum_{\substack{a,b\ge2,\ d\ge1\\abd=n}}C_d .
+\end{equation}
+Consequently
+\[
+ \begin{cases}
+ \eta_n=0,& n\text{ prime},\\
+ \eta_n\ge C_1,& n\text{ composite}.
+ \end{cases}
+\]
+If $n$ is a product of two primes counted with multiplicity,
+then $\eta_{p^2}=C_1$ and $\eta_{pq}=2C_1$ for $p\ne q$.
+\end{theorem}
+\begin{proof}
+Set $v=\boldsymbol 1-\varepsilon$, so that $v(1)=0$
+and $v(n)=1$ for $n>1$. By the convolution law,
+$b_2-2b_1+b_0=v*v*C$, which expands into
+\eqref{eq:secondprime}. A prime admits no factorization
+$abd=n$ with $a,b\ge2$. For a composite $n$, choose
+$a,b\ge2$ with $ab=n$ and $d=1$. This gives a contribution
+equal to $C_1$, and all remaining contributions are positive.
+For a square of a prime the only triple is $(p,p,1)$;
+for two distinct primes there are exactly two, corresponding
+to their two orders.
+\end{proof}
+
+\begin{remark}
+The distinction between the two criteria is substantial.
+The bound in the first decreases as $n$ grows, whereas
+the second is separated from zero by the fixed constant
+$\log(2\pi)$. This gives a stable decision rule if the
+three logarithmic coefficients can be evaluated with
+certified accuracy. It is not yet a method for evaluating
+those coefficients in polynomial time.
+\end{remark}
+
+\section{Higher differences and ordered factorizations}
+
+Keep $v=\boldsymbol 1-\varepsilon$ and for integers
+$k\ge0$ define $h_k=v^{*k}$, $h_0=\varepsilon$.
+Thus $h_k(n)$ counts ordered factorizations of $n$ into
+exactly $k$ integers greater than one, with the empty
+factorization allowed only for $n=1$.
+These are the classical ordered-factorization counts
+(compare \cite{klazarluca}), now used to express finite
+differences of PPZ generations.
+
+\begin{definition}[Finite differences]
+For a sequence $u(j)$ in the generation index, set
+$(\Delta u)(j)=u(j+1)-u(j)$ and
+$\Delta^k=\Delta\circ\cdots\circ\Delta$ ($k$ times),
+with $\Delta^0$ the identity. For each $n$, put
+\[
+ W_{k,n}=(\Delta^k b_{\bullet,n})(0)
+   =\sum_{i=0}^k(-1)^{k-i}\binom{k}{i}b_{i,n}.
+\]
+\end{definition}
+
+\begin{theorem}[Newton expansion of generations]
+\label{thm:newtonppz}
+For every $j,k\ge0$ and $n\ge1$,
+\begin{align}
+ (\Delta^k b_{\bullet,n})(j)&=(h_k*d_j*C)(n),\\
+ W_{k,n}&=(h_k*C)(n),\label{eq:Wconv}\\
+ Q_n(X)&=\sum_{k=0}^{\Omega(n)}W_{k,n}\binom Xk .
+ \label{eq:NewtonQ}
+\end{align}
+Here $\binom Xk=X(X-1)\cdots(X-k+1)/k!$ is a polynomial
+for $k>0$, and $\binom X0=1$.
+\end{theorem}
+\begin{proof}
+Use $d_{j+1}-d_j=v*d_j$ and the convolution law
+$b_j=d_j*C$. Induction gives the first two formulas.
+The binomial theorem in the commutative convolution ring
+gives $d_j=(\varepsilon+v)^{*j}=
+\sum_{k=0}^j\binom jk h_k$.
+The sum truncates at $\Omega(n)$ after convolution
+with $C$, because each factor greater than one contributes
+at least one prime factor with multiplicity. This proves
+\eqref{eq:NewtonQ} at each nonnegative integer $X=j$.
+Both sides are polynomials by Theorem~\ref{thm:generationdegree},
+so equality holds identically.
+\end{proof}
+
+\begin{corollary}[Recovering the total multiplicity]
+\label{cor:OmegaW}
+For the rational kernel, $W_{k,n}>0$ exactly when
+$0\le k\le\Omega(n)$, and it vanishes for $k>\Omega(n)$.
+For $1\le k\le\Omega(n)$, in fact $W_{k,n}\ge C_1$.
+If $m=\Omega(n)$ and $n=\prod_p p^{a_p}$, then
+\[
+ W_{m,n}=C_1\frac{m!}{\prod_{p\mid n}a_p!}.
+\]
+\end{corollary}
+\begin{proof}
+For $k=0$ one has $W_{0,n}=C_n>0$.
+For $1\le k\le m$, group the $m$ prime factors
+of $n$ into $k$ nonempty ordered groups; their products
+give a factorization counted by $h_k(n)$. Thus
+$W_{k,n}\ge h_k(n)C_1\ge C_1$.
+If $k>m$, all terms of the convolution vanish.
+If $k=m$, every ordered factorization into $m$ factors
+consists entirely of primes. No proper divisor of $n$
+has this many prime factors, so only the coefficient
+$C_1$ contributes. The number of arrangements of the
+multiset of prime factors is the displayed multinomial
+coefficient, by elementary counting.
+\end{proof}
+
+\begin{example}
+At $n=p^3$, the Newton coefficients are
+$W_{0,n}=C_{p^3}$,
+$W_{1,n}=C_1+C_p+C_{p^2}$,
+$W_{2,n}=2C_1+C_p$ and $W_{3,n}=C_1$.
+At $n=pqr$ for three distinct primes the highest
+Newton coefficient is $6C_1$. The degree is three in
+both cases, but the highest coefficients differ.
+\end{example}
+
+\section{Recovering the factorization pattern}
+
+The degree counts the number of prime factors with
+multiplicity. We now show how to recover the complete
+multiset of multiplicities using convolution inversion.
+This does not mean that the individual prime values can
+be recovered without additional data.
+
+\begin{lemma}[Dirichlet inverse]
+If an arithmetic function $a$ satisfies $a(1)\ne0$,
+then it has a unique inverse for Dirichlet convolution.
+This inverse $a^{*-1}$ is given recursively by
+\[
+ a^{*-1}(1)=1/a(1),\qquad
+ a^{*-1}(n)=-\frac1{a(1)}
+   \sum_{\substack{d\mid n\\d>1}}a(d)a^{*-1}(n/d)
+ \quad(n>1).
+\]
+\end{lemma}
+\begin{proof}
+The expression is obtained by solving
+$(a*a^{*-1})(n)=\varepsilon(n)$ for the term of
+the sum with $d=1$. All remaining arguments are
+strictly smaller than $n$. Induction gives existence
+and uniqueness, and commutativity gives a two-sided inverse.
+\end{proof}
+
+\begin{proposition}[Extraction of unweighted counts]
+\label{prop:deconvolution}
+If $C_1\ne0$, then
+\[
+ d_j=C^{*-1}*b_j,\qquad h_k=C^{*-1}*W_k,
+\]
+where $W_k(n)=W_{k,n}$.
+Moreover
+\[
+ R_n(X)=\sum_{k=0}^{\Omega(n)}h_k(n)\binom Xk .
+\]
+\end{proposition}
+\begin{proof}
+The first two identities follow by multiplying the
+convolution formulas by $C^{*-1}$. The last follows
+from the same convolution binomial theorem, evaluated
+at nonnegative integers and continued as a polynomial.
+\end{proof}
+
+\begin{theorem}[Recovery of the multiset of exponents]
+\label{thm:pattern}
+For $n>1$, let $n=\prod_p p^{a_p}$, with $a_p>0$
+for $p\mid n$. For $l\ge0$, set
+$m_l=\operatorname{ord}_{X=-l} R_n(X)$, the multiplicity
+of $-l$ as a polynomial root (zero if it is not a root).
+Then
+\[
+ m_l=\#\{p\mid n:a_p\ge l+1\},\qquad
+ m_{l-1}-m_l=\#\{p\mid n:a_p=l\}\quad(l\ge1).
+\]
+Thus $R_n$ determines the entire multiset of prime exponents.
+In particular $m_0$ counts the distinct prime divisors.
+\end{theorem}
+\begin{proof}
+By the product expression for $R_n$ in Chapter 6, each
+prime $p$ contributes exactly the simple roots
+$0,-1,\ldots,-(a_p-1)$ from its factor
+$X(X+1)\cdots(X+a_p-1)/a_p!$.
+Multiplication adds multiplicities, giving the first formula.
+Taking differences yields the second.
+\end{proof}
+
+\begin{example}
+For $n=p^2q^3$ with distinct primes,
+\[
+ R_n(X)=\frac{X^2(X+1)^2(X+2)}{12}.
+\]
+Its root multiplicities at $0,-1,-2$ are respectively
+$2,2,1$. They show that precisely one exponent equals
+two and precisely one equals three. The actual prime
+values $p,q$ do not appear in $R_n$.
+\end{example}
+
+\begin{corollary}
+For $n>1$, $R_n$ has a simple zero at zero precisely when
+$n$ is a prime power. Also $n$ is square-free precisely
+when $R_n(X)=X^{\Omega(n)}$.
+\end{corollary}
+\begin{proof}
+The first assertion follows from $m_0=1$. The second
+follows because square-free means every exponent is one,
+equivalently none of the factors has a negative root.
+\end{proof}
+
+\section{Consequences for the Taylor coefficients}
+
+\begin{proposition}[Positivity and growth of $A_n$]
+\label{prop:Apositive}
+For the rational PPZ function $F$, all $A_n$ are positive.
+Moreover $A_{n+1}>A_n$ for every $n\ge0$, and
+\[
+ A_n\ge \frac{C_1(C_1+1)\cdots(C_1+n-1)}{n!}
+        \quad(n\ge1).
+\]
+In particular, the lower bound is asymptotic to
+$n^{C_1-1}/\Gamma(C_1)$.
+\end{proposition}
+\begin{proof}
+Since $B_n\ge C_1$ for every $n$, the factorization
+\[
+ F(z)=(1-z)^{-C_1}\exp\left(
+            \sum_{n\ge1}(B_n-C_1/n)z^n\right)
+\]
+holds as formal series. The second factor has nonnegative
+Taylor coefficients, with constant term one: its exponent
+has nonnegative coefficients. The first factor has
+coefficients $t_n=(C_1)_n/n!$, where
+$(u)_n=u(u+1)\cdots(u+n-1)$ and $(u)_0=1$.
+The binomial series follows by differentiating
+$(1-z)^{-C_1}$ successively. As $C_1>1$,
+$t_{n+1}/t_n=(C_1+n)/(n+1)>1$.
+Convolving the increasing positive sequence $(t_n)$
+with the nonnegative coefficients of the second factor
+preserves strict increase and gives $A_n\ge t_n$.
+The asymptotic follows from Stirling's formula for
+$\Gamma(n+C_1)/(\Gamma(C_1)\Gamma(n+1))$.
+\end{proof}
+
+The Taylor coefficients and the logarithmic coefficients
+carry equivalent formal information: the recurrence
+\eqref{eq:arec} gives $A_n$ from $B_1,\ldots,B_n$ and can
+be solved for $B_n$ as
+\[
+ B_n=A_n-\frac1n\sum_{k=1}^{n-1}k B_k A_{n-k}.
+\]
+Thus a primality criterion stated in terms of $B_n$ can
+be translated into the ordinary Taylor coefficients,
+but the computation may require earlier coefficients.
+
+\section{Certified decisions and complexity limitations}
+
+\begin{proposition}[Sufficient numerical precision]
+Suppose $\widehat b_{i,n}$ approximates the rational
+$b_{i,n}$ with absolute error at most $1/16$ for
+$i=0,1,2$. Then the test
+\[
+ \widehat b_{2,n}-2\widehat b_{1,n}
+                  +\widehat b_{0,n}<1/2
+\]
+holds if and only if $n$ is prime, for every $n\ge2$.
+\end{proposition}
+\begin{proof}
+The error in the displayed linear combination is at
+most $4/16=1/4$. For a prime the true value is zero.
+For a composite it is at least $C_1>1$ by
+Theorem~\ref{thm:secondprime}, so the computed value
+exceeds $3/4$. These two intervals are disjoint and
+separated by the proposed threshold.
+\end{proof}
+
+A deterministic algorithm for this task is an algorithm
+whose output is completely determined by its input.
+Its running time is polynomial in the input length if the
+number of bit operations is bounded by a polynomial in
+$\ell=\lfloor\log_2 n\rfloor+1$, the binary length of $n$.
+The preceding proposition gives a sufficient accuracy,
+not a bound on the cost of obtaining that accuracy.
+Using the divisor sums to compute $b_{j,n}$ requires
+information about divisors; using the power-series recurrence
+through degree $n$ processes $n$ indices, exponential
+in $\ell$. Neither route yields a polynomial-time PPZ
+algorithm. The classical deterministic polynomial-time
+primality result is already known by Agrawal, Kayal and
+Saxena \cite{aks}. Our question is whether the PPZ
+representation admits an independent efficient evaluation
+method. This remains open in the present investigation.
+
+\section{Scope over general number fields}
+
+The finite-difference and convolution identities hold
+over any number field with $C$ replaced by $C_K$.
+However Theorem~\ref{thm:Cpositive} is specific to the
+rational kernel. Equation~\eqref{eq:CKzeros} explains one
+obstruction: the archimedean contribution from complex
+places changes sign with parity.
+
+\begin{proposition}[A parity obstruction]
+Suppose every nontrivial zero of $\zeta_K$ has modulus
+strictly greater than one. Then
+\[
+ n C_{K,n}=1+(-1)^{n+1}r_2+o(1),\quad n\to\infty .
+\]
+In particular, if $r_2\ge2$, all sufficiently large even
+indices have negative logarithmic coefficients.
+\end{proposition}
+\begin{proof}
+For $n\ge2$, each $|\rho|^{-n}$ is bounded by
+$|\rho|^{-2}$ and tends to zero as $n$ increases.
+The summable bound from Theorem~\ref{thm:hadamardK}
+gives $\sum_\rho\rho^{-n}\to0$ by dominated convergence.
+Also $\zeta(n)\to1$ and $\zeta(n)r_1/2^n\to0$.
+Substitution in \eqref{eq:CKzeros} completes the proof.
+\end{proof}
+
+\begin{remark}
+The inequality on zero moduli in the last proposition is
+an explicit hypothesis, not a consequence merely of RH
+for the field. No positivity assertion is made when
+$r_2=1$ at large even indices, since the displayed main term
+then vanishes. For all fields, the generation degree
+criterion of Theorem~\ref{thm:generationdegree} remains
+valid if $C_{K,1}\ne0$, even when some coefficients are
+negative. The first- and second-generation zero tests
+require the separate control of possible cancellations.
+\end{remark}
+
+\section{Conclusion}
+
+The rational PPZ coefficients admit an unconditional
+positivity proof based on classical information about the
+zeros of $\zeta$. This yields a direct prime criterion
+and a second-generation criterion with uniform separation.
+The higher finite differences encode ordered
+factorizations, and convolution inversion recovers the
+polynomial recording the multiset of prime exponents.
+These are exact arithmetic statements, rather than
+complexity or novelty claims. In the next chapter we
+shall investigate the other combinatorial structure
+inherent in the PPZ product: additive partitions and the
+connection with classical generating functions of Ramanujan.

@@ -1,0 +1,618 @@
+\chapter{Tate's global argument and the Dedekind zeta function}
+\label{ch:global}
+
+The preceding chapters supply the algebraic, topological and measure-theoretic
+ingredients of the global theory. We now prove analytic continuation, the
+functional equation and the analytic class number formula by the method of
+Tate \cite{tate,weil,neukirch}. We restrict the global argument to the
+trivial multiplicative character: this is sufficient for the Dedekind
+zeta function. The broader theory of Hecke $L$-functions would require
+additional character-dependent local calculations.
+
+Throughout, $K$ denotes a number field of degree $d=r_1+2r_2$,
+$D=|D_K|$, $J_K=\mathbb A_K^\times$ with its idele topology,
+and $C_K=J_K/K^\times$. The measures and Fourier transform are
+those of Chapters~\ref{ch:local} and~\ref{ch:adeles}. Write
+\[
+V_K=\operatorname{vol}(C_K^1)=\frac{2^{r_1}h_K R_K}{w_K}.
+\]
+In particular, $V_K>0$. All powers of a positive real number $t$
+with complex exponent $s$ mean $t^s=\exp(s\log t)$, with real logarithm.
+
+\section{Global zeta integrals and absolute convergence}
+
+\begin{definition}[Global zeta integral]
+For $f\in\mathcal S(\mathbb A_K)$ and $s\in\mathbb C$, whenever
+the integral is absolutely convergent, set
+\[
+Z_K(f,s)=\int_{J_K} f(x)|x|_{\mathbb A}^{s}\,d^\times x.
+\]
+The test function on the additive adeles is restricted here to
+the multiplicative idele group. The integral is the Mellin
+transform, that is, integration against a complex power of
+the positive module.
+\end{definition}
+
+\begin{proposition}[Absolute convergence and factorization]
+\label{prop:globalabs}
+The integral $Z_K(f,s)$ converges absolutely for $\Re s>1$ and
+is holomorphic there. If $f=\prod_v f_v$ is a product of local test
+functions, with $f_v=\mathbf1_{\mathcal O_v}$ at almost every
+finite place, then
+\begin{equation}\label{eq:globalfactor}
+ Z_K(f,s)=\prod_v Z_{K_v}(f_v,1,s),\qquad \Re s>1.
+\end{equation}
+If the archimedean Schwartz factor does not split into local
+factors, its contribution is a joint integral.
+\end{proposition}
+\begin{proof}
+By linearity and the triangle inequality it suffices to
+consider a factorizable test function of Chapter~\ref{ch:adeles}.
+Let $S$ be a finite set of places containing the archimedean
+places and all the finite places where $f_v\ne\mathbf1_{\mathcal O_v}$.
+For any finite set $T\supseteq S$, integrate over the open subgroup
+\[
+J(T)=\prod_{v\in T}K_v^\times
+       \times\prod_{v\notin T}\mathcal O_v^\times.
+\]
+For $\sigma=\Re s>1$, Tonelli's theorem applied to the
+absolute value gives a joint archimedean integral, finitely
+many local nonarchimedean integrals at $S$, and
+$\prod_{v\in T\setminus S}(1-q_v^{-\sigma})^{-1}$.
+The joint archimedean integral is finite: for any $M>0$,
+Schwartz decay bounds the absolute value of the test function
+by a constant times $\prod_{v\mid\infty}(1+|x_v|_{\mathrm{eucl}})^{-M}$,
+where $|\cdot|_{\mathrm{eucl}}$ is ordinary real or complex modulus.
+In polar coordinates each factor is integrable near zero
+for $\sigma>0$, and at infinity for $M$ sufficiently large.
+The finite exceptional integrals converge by the local
+shell calculation of Chapter~\ref{ch:local}.
+The remaining product is bounded by $\zeta(\sigma)^d$,
+as in Theorem~\ref{thm:euler}.
+
+The subgroups $J(T)$ exhaust $J_K$ along an increasing sequence
+of finite sets (the places are countable). Monotone convergence
+gives absolute integrability on the full group. Fubini's theorem
+on $J(T)$ and dominated convergence in the limit give
+\eqref{eq:globalfactor}. No division by a possibly zero local
+integral is involved.
+
+For holomorphy, on any compact subset of $\Re s>1$, take
+$1<a\leq\Re s\leq b$. Then $|x|_{\mathbb A}^{\Re s}$
+is bounded by $|x|_{\mathbb A}^a+|x|_{\mathbb A}^b$.
+The integrable majorant just established permits integration
+around triangular contours and application of Morera's theorem.
+\end{proof}
+
+\begin{definition}[Standard global test function]
+Let $f_K^0$ be the product of the standard local functions:
+$e^{-\pi x^2}$ at real places, $e^{-2\pi |z|^2}$ at complex
+places, and $\mathbf1_{\mathcal O_v}$ at finite places. Put
+\[
+G_K(s)=\Gamma_{\mathbb R}(s)^{r_1}
+        \Gamma_{\mathbb C}(s)^{r_2}.
+\]
+\end{definition}
+
+\begin{corollary}[Dedekind zeta as a global integral]
+\label{cor:standardglobal}
+For $\Re s>1$,
+\[
+ Z_K(f_K^0,s)=G_K(s)\zeta_K(s).
+\]
+Moreover, $f_K^0(0)=1$ and $\widehat f_K^0(0)=D^{-1/2}$.
+\end{corollary}
+\begin{proof}
+The first identity follows from \eqref{eq:globalfactor},
+the local Euler integrals and Proposition~\ref{prop:gamma}.
+At the infinite places the Gaussians are self-dual and take
+the value one at zero. At a finite place, the Fourier transform
+of the ring-of-integers indicator is
+$q_v^{-\delta_v/2}\mathbf1_{\mathfrak d_v^{-1}}$, where
+$\mathfrak d_v$ is the local different of valuation $\delta_v$.
+Its value at zero is $q_v^{-\delta_v/2}$. The product is
+$D^{-1/2}$ by \eqref{eq:disclocal}.
+\end{proof}
+
+\section{Unfolding and decay on the idele-class group}
+
+\begin{lemma}[Unfolding]\label{lem:unfold}
+If $\Re s>1$, then
+\begin{equation}\label{eq:unfold}
+ Z_K(f,s)=\int_{C_K}\Theta_f(c)|c|_{\mathbb A}^{s}
+                       \,d^\times c.
+\end{equation}
+The integral on the quotient is absolutely convergent.
+\end{lemma}
+\begin{proof}
+For a representative $x\in J_K$ of $c$, the quotient
+integration formula \eqref{eq:weilquotient} with
+counting measure on $K^\times$, applied first to the
+absolute value, gives
+\[
+\int_{J_K}|f(x)||x|_{\mathbb A}^\sigma d^\times x
+ =\int_{C_K}\sum_{\alpha\in K^\times}|f(\alpha x)|
+                     |c|_{\mathbb A}^\sigma d^\times c.
+\]
+The left-hand side is finite by Proposition~\ref{prop:globalabs}.
+The product formula makes the weight independent of the
+representative. Applying the same formula to the integrable
+complex function gives \eqref{eq:unfold}.
+\end{proof}
+
+For decay it is convenient to choose a different splitting of
+the module from that of Chapter~\ref{ch:adeles}: let
+$a(t)\in J_K$ have finite coordinates one and at every
+archimedean place the positive scalar $t^{1/d}$. Its module is
+$t^{(r_1+2r_2)/d}=t$. This splitting preserves the volume and
+the disintegration of Haar measure established in Chapter 3.
+
+\begin{lemma}[Uniform rapid decay]\label{lem:globaldecay}
+For every $f\in\mathcal S(\mathbb A_K)$ and every real $A>0$
+there exists a constant $C_{f,A}$ such that
+\begin{equation}\label{eq:decay}
+ \sup_{c\in C_K^1}|\Theta_f(ca(t))|
+       \leq C_{f,A}t^{-A},\qquad t\geq1.
+\end{equation}
+The same estimate holds for the sum of absolute values of
+the terms defining $\Theta_f$.
+\end{lemma}
+\begin{proof}
+The quotient map $J_K^1\to C_K^1$ is open. As $J_K^1$ is
+locally compact, the images of relatively compact open
+neighborhoods cover $C_K^1$. Compactness
+(Theorem~\ref{thm:compactc}) gives a finite subcover, so there
+is a compact set $B\subset J_K^1$ mapping onto $C_K^1$.
+It suffices to bound the sum for representatives $x\in B$.
+
+Reduce by linearity to $f=f_\infty f_{\mathrm{fin}}$.
+The finite support of $f_{\mathrm{fin}}$ is compact and the
+finite projections of $x^{-1}$ for $x\in B$ form a compact
+set. Their products with that support are contained in a
+compact subset of the finite adeles. Any such compact subset
+lies in a set $m^{-1}\prod_{v\nmid\infty}\mathcal O_v$
+for some positive rational integer $m$: these open subgroups
+with $m=n!$ exhaust the finite adeles, and compactness
+selects one. Therefore if $f_{\mathrm{fin}}(\alpha x)\ne0$
+then $\alpha\in m^{-1}\mathcal O_K$.
+Its Minkowski image is a full lattice $L$.
+For $x\in B$, the archimedean multiplication operators and
+their inverses range over compact sets of invertible real
+linear operators. With a Euclidean norm $\|\cdot\|$
+on $K_\infty$, there exists $b>0$ such that
+$\|x_\infty y\|\geq b\|y\|$ for all $y$ and all $x\in B$.
+
+For every $M>0$, boundedness of the finite factor and
+Schwartz decay give
+\[
+ \sum_{\alpha\in K^\times}|f(\alpha x a(t))|
+ \leq C_M\sum_{y\in L\setminus\{0\}}
+                   (1+bt^{1/d}\|y\|)^{-M}.
+\]
+A full lattice has a positive minimum distance between
+distinct points; enclosing disjoint balls of fixed radius
+around points in a ball of radius $R$ gives
+$\#\{y\in L:\|y\|\leq R\}=O((1+R)^d)$.
+Summing over dyadic shells shows that
+$\sum_{y\ne0}\|y\|^{-M}$ is finite for $M>d$.
+The displayed sum is therefore $O(t^{-M/d})$ uniformly
+in $x$. Choose $M>d$ and $M\ge dA$.
+\end{proof}
+
+\begin{definition}[Large-module integral]
+Write $C_{K,\geq1}=\{c\in C_K:|c|_{\mathbb A}\geq1\}$
+and define
+\[
+H_f(s)=\int_{C_{K,\geq1}}\Theta_f(c)|c|_{\mathbb A}^{s}d^\times c.
+\]
+\end{definition}
+
+\begin{corollary}\label{cor:entireH}
+The function $H_f$ is entire, meaning holomorphic on
+all of $\mathbb C$.
+\end{corollary}
+\begin{proof}
+Disintegrate the integral over $C_K^1\times[1,\infty)$.
+On a compact set of parameters with $\Re s\leq b$,
+Lemma~\ref{lem:globaldecay} gives the bound
+$V_K C_{f,A}\int_1^\infty t^{b-A}dt/t$ with $A>\max(b,0)$.
+The same argument with a factor $(\log t)^n$ permits
+differentiation under the integral for every $n\geq0$.
+Equivalently, Morera's theorem applies.
+\end{proof}
+
+\section{Tate's global functional equation}
+
+\begin{theorem}[Tate's theorem for the trivial character]
+\label{thm:globaltate}
+For every $f\in\mathcal S(\mathbb A_K)$, $Z_K(f,s)$ admits a
+unique meromorphic continuation to $\mathbb C$, given by
+\begin{equation}\label{eq:tatesplit}
+\boxed{Z_K(f,s)=H_f(s)+H_{\widehat f}(1-s)
+ +V_K\left(\frac{\widehat f(0)}{s-1}-\frac{f(0)}{s}\right).}
+\end{equation}
+Its only possible poles are simple ones at $0$ and $1$, with
+residues $-V_Kf(0)$ and $V_K\widehat f(0)$ respectively.
+It satisfies, as an identity of meromorphic functions,
+\begin{equation}\label{eq:tatefe}
+Z_K(f,s)=Z_K(\widehat f,1-s).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $\Re s>1$, split \eqref{eq:unfold} at module one.
+The boundary has measure zero by the product decomposition
+with $dt/t$. The part with module at least one equals $H_f(s)$.
+In the other part, use the scaled Poisson summation
+identity \eqref{eq:theta}:
+\[
+ \Theta_f(c)=|c|_{\mathbb A}^{-1}\Theta_{\widehat f}(c^{-1})
+                   +|c|_{\mathbb A}^{-1}\widehat f(0)-f(0).
+\]
+Inversion preserves Haar measure on the abelian group $C_K$:
+it takes Haar measure to a positive scalar multiple of itself,
+and applying inversion twice forces that scalar to be one.
+For the first term the substitution $c'=c^{-1}$ therefore
+gives $H_{\widehat f}(1-s)$. For the two constant terms
+disintegration of Haar measure gives
+\[
+ V_K \widehat f(0)\int_0^1t^{s-1}\frac{dt}{t}
+      -V_K f(0)\int_0^1t^s\frac{dt}{t}.
+\]
+Both integrals converge for $\Re s>1$ and equal
+$(s-1)^{-1}$ and $s^{-1}$ respectively. All exchanges
+are justified by Proposition~\ref{prop:globalabs},
+Lemma~\ref{lem:unfold} and the decay estimate. This proves
+\eqref{eq:tatesplit} in the original half-plane.
+The right-hand side is meromorphic on $\mathbb C$ by
+Corollary~\ref{cor:entireH}; the identity theorem gives
+uniqueness and inspection gives the residues.
+
+Fourier inversion in our convention gives
+$\widehat{\widehat f}(x)=f(-x)$. Reindexing by $\alpha\mapsto-\alpha$
+therefore gives $H_{\widehat{\widehat f}}=H_f$, and
+$\widehat{\widehat f}(0)=f(0)$.
+Apply \eqref{eq:tatesplit} to $\widehat f$ at $1-s$:
+its two entire terms are interchanged and its polar term is
+\[
+ V_K\left(\frac{f(0)}{-s}-\frac{\widehat f(0)}{1-s}\right)
+ =V_K\left(\frac{\widehat f(0)}{s-1}-\frac{f(0)}{s}\right).
+\]
+This proves \eqref{eq:tatefe}.
+\end{proof}
+
+\begin{remark}
+The two poles originate in the zero terms of Poisson
+summation. In passing from additive Fourier duality to
+multiplicative Mellin integration, inversion of the module
+changes the exponent $s-1$ into $1-s$. This is the precise
+origin of the reflection $s\mapsto1-s$. Merely multiplying
+local functional equations would not establish global
+continuation, since the Euler products at $s$ and $1-s$
+have disjoint half-planes of absolute convergence.
+\end{remark}
+
+\section{Analytic continuation of the Dedekind zeta function}
+
+We recall the classical Weierstrass representation of the
+gamma function \cite{ww}:
+\[
+\frac{1}{\Gamma(s)}
+ =s e^{\gamma s}\prod_{n\geq1}(1+s/n)e^{-s/n},
+\qquad
+\gamma=\lim_{N\to\infty}\left(\sum_{n=1}^N\frac1n-\log N\right).
+\]
+Here $\gamma$ is Euler's constant. The product converges locally
+uniformly since its factors differ from one by $O(n^{-2})$ on
+compact sets. In particular the reciprocal gamma function
+is entire with simple zeros at $0,-1,-2,\ldots$ and no
+others. Thus $\Gamma$ has no zeros, has simple poles at the
+nonpositive integers, and $\Gamma(s)\sim1/s$ at zero.
+
+\begin{definition}[Completed zeta function]
+With the convention in Chapter~\ref{ch:local}, define
+\[
+\Lambda_K(s)=D^{s/2}G_K(s)\zeta_K(s)
+\]
+initially for $\Re s>1$. The factor $D^{s/2}$ is forced by
+the different, not inserted arbitrarily.
+\end{definition}
+
+\begin{theorem}[Dedekind analytic continuation and functional equation]
+\label{thm:dedekindglobal}
+The function $\Lambda_K$ has a meromorphic continuation to
+$\mathbb C$ with simple poles precisely at $0,1$, of residues
+$-V_K,+V_K$, and
+\begin{equation}\label{eq:dedekindfe}
+\boxed{\Lambda_K(s)=\Lambda_K(1-s).}
+\end{equation}
+The function $\zeta_K$ has a meromorphic continuation to
+$\mathbb C$ with a unique pole, simple, at $s=1$.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{cor:standardglobal} and Theorem~\ref{thm:globaltate},
+$\Lambda_K(s)=D^{s/2}Z_K(f_K^0,s)$ gives a meromorphic extension,
+with the indicated residues. At the finite places use
+\eqref{eq:localstandard}, and at the infinite places the
+self-duality of the Gaussians. Taking their product in
+the half-plane $\Re u>1$ gives
+\[
+ Z_K(\widehat f_K^0,u)=D^{u-1/2}G_K(u)\zeta_K(u).
+\]
+Both sides continue meromorphically by the result already
+proved for the standard integral, so the identity holds
+on $\mathbb C$. Setting $u=1-s$ in \eqref{eq:tatefe} gives
+$Z_K(f_K^0,s)=D^{1/2-s}Z_K(f_K^0,1-s)$, which is exactly
+\eqref{eq:dedekindfe} after multiplication by $D^{s/2}$.
+
+The quotient $\zeta_K(s)=D^{-s/2}G_K(s)^{-1}\Lambda_K(s)$
+is meromorphic because the inverse gamma factors are entire.
+At zero they vanish to order $r_1+r_2\geq1$, canceling the
+pole of $\Lambda_K$. At one none vanishes, so the pole remains.
+There are no other possible poles.
+\end{proof}
+
+\section{The analytic class number formula and the expansion at zero}
+
+\begin{theorem}[Analytic class number formula]\label{thm:classone}
+\begin{equation}\label{eq:classone}
+\boxed{\operatorname{Res}_{s=1}\zeta_K(s)
+=\frac{2^{r_1}(2\pi)^{r_2}h_K R_K}{w_K\sqrt D}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $\Gamma(1)=1$ and $\Gamma(1/2)=\sqrt\pi$,
+we have $\Gamma_{\mathbb R}(1)=1$ and
+$\Gamma_{\mathbb C}(1)=(2\pi)^{-1}$.
+Hence the residue of $\Lambda_K$ at one equals
+$\sqrt D(2\pi)^{-r_2}\operatorname{Res}_{s=1}\zeta_K(s)$.
+By Theorem~\ref{thm:dedekindglobal} it also equals $V_K$.
+Substitute the volume formula \eqref{eq:idelecovol}.
+\end{proof}
+
+\begin{theorem}[Leading Taylor coefficient at the origin]
+\label{thm:classzero}
+Put $r=r_1+r_2-1$, the rank of the unit group. Then
+\begin{equation}\label{eq:classzero}
+\boxed{\operatorname{ord}_0\zeta_K=r,\qquad
+ \lim_{s\to0}\frac{\zeta_K(s)}{s^r}=-\frac{h_KR_K}{w_K}.}
+\end{equation}
+For $r=0$ the first assertion means that $\zeta_K(0)\ne0$.
+\end{theorem}
+\begin{proof}
+At zero, $\Lambda_K(s)=-V_K/s+O(1)$,
+$D^{s/2}=1+O(s)$, $\Gamma_{\mathbb R}(s)=2/s+O(1)$,
+and $\Gamma_{\mathbb C}(s)=1/s+O(1)$.
+Thus
+\[
+ \zeta_K(s)=-2^{-r_1}V_K s^{r_1+r_2-1}
+                 +O(s^{r_1+r_2}).
+\]
+The leading coefficient is nonzero and its value follows
+from the volume formula. This proves the two assertions.
+\end{proof}
+
+\begin{example}[Three exact specializations]
+For $K=\mathbb Q$ the class number formula gives residue one
+and $\zeta(0)=-1/2$. For $K=\mathbb Q(i)$ it gives residue
+$\pi/4$ and $\zeta_K(0)=-1/4$. For the real quadratic field
+$K=\mathbb Q(\sqrt5)$, with $\varepsilon=(1+\sqrt5)/2$,
+the residue is $2\log\varepsilon/\sqrt5$, and
+$\zeta_K(0)=0$, $\zeta_K'(0)=-\tfrac12\log\varepsilon$.
+These use the invariants of Chapter~\ref{ch:arithmetic}.
+The last example explains why simply setting a constant
+multiple of $\zeta_K(0)$ equal to one is impossible in
+positive unit rank.
+\end{example}
+
+\section{Zeros, the critical strip and the Riemann hypothesis}
+
+\begin{definition}[Order of a zero]
+For a meromorphic function $F$ not identically zero, its order
+at $s_0$ is the integer $m$ such that
+$F(s)=(s-s_0)^m U(s)$ locally with $U$ holomorphic and
+$U(s_0)\ne0$. Positive $m$ is the multiplicity of a zero,
+negative $m$ represents a pole, and $m=0$ means that $F$ is
+holomorphic and nonzero at $s_0$.
+\end{definition}
+
+\begin{proposition}[Nonvanishing on and to the right of the line one]
+\label{prop:zeroline}
+The Dedekind zeta function has no zeros for $\Re s\geq1$.
+\end{proposition}
+\begin{proof}
+For $\Re s>1$ the Euler product of Theorem~\ref{thm:euler}
+has the absolutely convergent logarithmic expression
+\begin{equation}\label{eq:logzetak}
+ L(s)=\sum_{\mathfrak p}\sum_{m\geq1}
+           \frac{N(\mathfrak p)^{-ms}}{m},
+ \qquad \zeta_K(s)=e^{L(s)}.
+\end{equation}
+Indeed, the double absolute sum is bounded by the sum of
+$N(\mathfrak p)^{-\sigma}/(1-N(\mathfrak p)^{-\sigma})$,
+finite for $\sigma>1$. Thus the exponential is nonzero.
+
+Suppose $\zeta_K(1+it)=0$ for some real $t\ne0$.
+For $\sigma>1$, using
+$3+4\cos u+\cos(2u)=2(1+\cos u)^2\geq0$ termwise in
+\eqref{eq:logzetak} yields
+\[
+ |\zeta_K(\sigma)|^3
+ |\zeta_K(\sigma+it)|^4
+ |\zeta_K(\sigma+2it)|\geq1.
+\]
+If the alleged zero has multiplicity $m\geq1$,
+the product is $O((\sigma-1)^{4m-3})$ as $\sigma\downarrow1$:
+the first factor has a pole of order three,
+the second vanishes to order $4m$, and the last is bounded
+since $2t\ne0$. Its limit is zero, a contradiction.
+The point $1$ itself is a pole, not a zero.
+\end{proof}
+
+\begin{corollary}[Trivial zeros]\label{cor:trivialzeros}
+For negative integers $-n$, $n\geq1$, the order is
+\[
+\operatorname{ord}_{-n}\zeta_K=
+\begin{cases}
+r_1+r_2,&n\text{ even},\\
+r_2,&n\text{ odd}.
+\end{cases}
+\]
+At zero the order is given by \eqref{eq:classzero}.
+There are no other zeros in $\Re s\leq0$.
+\end{corollary}
+\begin{proof}
+For $\Re s<0$ we have $\Re(1-s)>1$. There $\Lambda_K(1-s)$
+is finite and nonzero by the preceding proposition and the
+gamma function properties. The functional equation therefore
+makes $\Lambda_K(s)$ finite and nonzero.
+The only zeros from division by $G_K(s)$ occur at the
+poles of its factors: the real gamma factor has simple
+poles at nonpositive even integers and the complex gamma
+factor at all nonpositive integers. This gives the
+stated orders, including the case of order zero.
+For $s=it$ with $t\ne0$, the same argument uses the
+nonvanishing at $1-it$ and the absence of gamma poles there
+or at $it$. The point zero requires separate treatment
+because $\Lambda_K$ has a pole there.
+\end{proof}
+
+\begin{definition}[Nontrivial zeros and critical line]
+The zeros of $\zeta_K$ in the open strip $0<\Re s<1$ are
+called nontrivial. This region is the critical strip; its
+central vertical line $\Re s=1/2$ is the critical line.
+Define the entire function
+\[
+ \xi_K(s)=s(s-1)\Lambda_K(s).
+\]
+With the convention here no further constant is included.
+\end{definition}
+
+\begin{proposition}[Symmetries of nontrivial zeros]
+The function $\xi_K$ is entire and satisfies
+\[
+\xi_K(1-s)=\xi_K(s),\qquad
+\xi_K(\overline s)=\overline{\xi_K(s)}.
+\]
+Its zeros are exactly the nontrivial zeros of $\zeta_K$,
+with the same multiplicities.
+Consequently any nontrivial zero $\rho$ occurs together with
+$1-\rho,\overline\rho,1-\overline\rho$, with equal
+multiplicities (some of these points may coincide).
+\end{proposition}
+\begin{proof}
+The factors $s(s-1)$ cancel the simple poles at zero and
+one; in fact $\xi_K(0)=\xi_K(1)=V_K$. The reflection follows
+because $(1-s)(-s)=s(s-1)$. Complex conjugation follows
+first from the Dirichlet series with real coefficients,
+the real gamma integral and the positive discriminant,
+then everywhere by continuation.
+The gamma factors are finite and nonzero in the open strip.
+Outside it, the preceding nonvanishing results and the
+functional equation show that $\Lambda_K$ does not vanish
+at any regular point. The canceled poles yield nonzero
+values. Composition by reflection or conjugation preserves
+the multiplicity of a zero by the local power series.
+\end{proof}
+
+\begin{definition}[Riemann hypothesis for a number field]
+\label{def:grh}
+The classical assertion denoted here by $\mathrm{RH}(K)$ is:
+\[
+ \boxed{\forall\rho\in\mathbb C,\quad
+ 0<\Re\rho<1,\ \zeta_K(\rho)=0
+ \quad\Longrightarrow\quad \Re\rho=\tfrac12.}
+\]
+The assertion for every number field is often called the
+extended or generalized Riemann hypothesis for Dedekind
+zeta functions. For $K=\mathbb Q$ it reduces to the
+classical Riemann hypothesis. Broader versions of GRH
+concern other families of $L$-functions; this manuscript
+distinguishes those formulations from $\mathrm{RH}(K)$.
+\end{definition}
+
+\begin{remark}
+Neither the functional equation nor the symmetry of the
+zeros proves $\mathrm{RH}(K)$. A collection of four points
+off the critical line can obey both symmetries exactly.
+The proof of Tate's global theorem does not locate the
+zeros within the strip. Historically the formulation above
+was an open conjecture; its recent research status is
+addressed separately below, not inferred from the proof
+in this chapter.
+\end{remark}
+
+\section{From the classical theory to PPZ}
+\label{sec:ppztransition}
+
+The analytic class number formula at zero gives a canonical
+way of removing the possible zero of $\zeta_K$ at the origin.
+For $r=r_1+r_2-1$, define
+\begin{equation}\label{eq:gk}
+g_K(z)=-\frac{w_K}{h_KR_K}\frac{\zeta_K(z)}{z^r}
+\quad(z\ne0),\qquad g_K(0)=1.
+\end{equation}
+By Theorem~\ref{thm:classzero}, the singularity at zero is
+removable. The function is meromorphic on $\mathbb C$ and has
+only a simple pole at one; in particular it is holomorphic on
+$\mathbb D=\{z\in\mathbb C:|z|<1\}$.
+For the rational field, $g_{\mathbb Q}(z)=-2\zeta(z)$.
+
+We shall study the following power-substitution product, called
+PPZ in this manuscript:
+\begin{equation}\label{eq:ppzintro}
+ F_K(z)=\prod_{k=1}^{\infty}g_K(z^k),\qquad z\in\mathbb D.
+\end{equation}
+The indices here are positive integers, not primes or prime
+ideals as in the Euler product. The Taylor coefficients of
+$g_K$ depend on analytic information at zero; the product
+combines those coefficients across all positive powers of
+the complex variable.
+
+\begin{lemma}[Well-defined initial product]
+The product \eqref{eq:ppzintro} converges locally uniformly
+on $\mathbb D$ to a holomorphic function with $F_K(0)=1$.
+\end{lemma}
+\begin{proof}
+For every $0<a<1$, the quotient $(g_K(w)-1)/w$ extends
+holomorphically over zero and is bounded for $|w|\le a$,
+by some $M_a$. Hence
+\[
+ \sup_{|z|\le a}|g_K(z^k)-1|\le M_a a^k.
+\]
+Write $u_k(z)=g_K(z^k)-1$. For $n>m$,
+$|\prod_{k=m+1}^n(1+u_k)-1|
+\le\exp(\sum_{k=m+1}^n|u_k|)-1$,
+by expanding the finite product and bounding by the positive
+product. Also the partial products are uniformly bounded by
+$\exp(\sum_{k\geq1}M_a a^k)$. It follows that the partial
+products are uniformly Cauchy on $|z|\le a$. Their limit is
+holomorphic by the Weierstrass convergence theorem and is
+one at zero. This argument does not require the individual
+factors to be zero-free on the disk.
+\end{proof}
+
+\subsection*{Opening of Part II: recent developments and research programme}
+
+This concludes the classical theory underlying my 2014 Master's
+dissertation. Part II begins in Chapter~\ref{ch:ppz} with the
+modern results on the location of zeta zeros, including
+Theorems~\ref{thm:rhmodern} and~\ref{thm:erhmodern}.
+The historically classical exposition relies on sources
+available by 2014; the dated external results and verification
+reports belong to the 2026 research context, not the
+original dissertation. No recent zero-location theorem is
+used in the classical deductions above.
+
+The subsequent chapters will develop the PPZ construction
+systematically, starting with Taylor coefficients and
+product identities, then investigating iterations, Dirichlet
+series associated to coefficient sequences, arithmetic
+properties and information on the zeros. The local-uniform
+convergence proof above supplies only the initial analytic
+foundation. Any further identities will require proofs;
+their novelty relative to established product transforms
+will require a literature review. Numerical computations
+will serve as checks and sources of conjectures, never as
+substitutes for proofs. In particular, PPZ will be studied
+on its own mathematical merits, rather than being presented
+as a proof of any of the assertions on zeta zeros.

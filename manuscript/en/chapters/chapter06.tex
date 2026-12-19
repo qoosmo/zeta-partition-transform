@@ -1,0 +1,569 @@
+\chapter{Successive generations of PPZ and associated Dirichlet series}
+\label{ch:generations}
+
+The preceding chapter associates a holomorphic product and two
+sequences of logarithmic coefficients with a normalized zeta
+function. We now study two distinct operations: iteration of the
+power-substitution transform and reconstruction of normalized
+kernels from the meromorphic continuation of Dirichlet series.
+The former is defined for every normalized holomorphic function;
+the latter requires additional analytic hypotheses.
+
+\section{Dirichlet convolution and ordered factorizations}
+
+\begin{definition}
+An arithmetic function is a map from $\mathbb N^*=\{1,2,\ldots\}$
+to $\mathbb C$. For two such functions define their Dirichlet
+convolution by
+\[
+(a*b)(n)=\sum_{d\mid n}a(d)b(n/d).
+\]
+Write $\boldsymbol 1(n)=1$ and $\varepsilon(1)=1$,
+$\varepsilon(n)=0$ for $n>1$. An arithmetic function $a$
+is multiplicative if $a(1)=1$ and $a(mn)=a(m)a(n)$ whenever
+$\gcd(m,n)=1$.
+\end{definition}
+
+\begin{lemma}
+Dirichlet convolution is commutative and associative, with
+identity $\varepsilon$. The convolution of multiplicative
+functions is multiplicative. If $\mu$ is the M\"obius function,
+then $\boldsymbol 1*\mu=\varepsilon$.
+\end{lemma}
+\begin{proof}
+Substitution $d\mapsto n/d$ proves commutativity, and both
+$(a*b)*c$ and $a*(b*c)$ expand as
+$\sum_{ijk=n}a(i)b(j)c(k)$, a finite sum. The identity is
+immediate. For coprime $m,n$, each divisor of $mn$ has a
+unique expression $d_1d_2$ with $d_1\mid m$, $d_2\mid n$;
+this proves multiplicativity. By definition $\mu(1)=1$,
+$\mu(n)=0$ if a prime square divides $n$, and otherwise
+$\mu(n)=(-1)^k$ if $n$ is a product of $k$ distinct primes.
+For $n>1$ with $k$ distinct prime divisors the sum
+$\sum_{d\mid n}\mu(d)=(1-1)^k=0$, proving the last identity.
+See also \cite{apostol}.
+\end{proof}
+
+\begin{definition}
+For $j\geq0$ put $d_j=\boldsymbol 1^{*j}$, with $d_0=\varepsilon$.
+For $j\geq1$, $d_j(n)$ is the number of ordered $j$-tuples of
+positive integers whose product is $n$. Entries equal to one
+are allowed. Write $\tau=d_2$ for the divisor-counting function.
+\end{definition}
+
+\begin{proposition}\label{prop:dj}
+If $n=\prod_p p^{a_p}$, then for $j\geq1$,
+\[
+d_j(n)=\prod_{p\mid n}\binom{j+a_p-1}{a_p}.
+\]
+Moreover $d_j(n)\le n^{j-1}$.
+\end{proposition}
+\begin{proof}
+The tuple-counting interpretation follows by induction from
+the convolution definition. For each prime independently we
+distribute $a_p$ indistinguishable exponents among $j$ positions.
+The nonnegative solutions of $x_1+\cdots+x_j=a_p$ correspond
+to arrangements of $a_p$ objects and $j-1$ separators, giving
+the binomial coefficient. The first $j-1$ entries each belong
+to $\{1,\ldots,n\}$ and determine the last entry, giving the
+bound.
+\end{proof}
+
+\section{Iterated PPZ transforms}
+
+\begin{definition}[Generation index]
+Let $f\in\mathcal H_1(\mathbb D)$ as in Chapter~\ref{ch:ppz}.
+Set $F_0=f$, $F_j=\mathcal T(F_{j-1})$ for $j\geq1$, and
+\[
+F_j(z)=1+\sum_{n\geq1}a_{j,n}z^n,\qquad
+\log F_j(z)=\sum_{n\geq1}b_{j,n}z^n.
+\]
+Logarithms here are germs vanishing at zero (or formal series).
+Thus $b_{0,n}=C_n$, $b_{1,n}=B_n$, and $a_{1,n}=A_n$ in
+the notation of Definition~\ref{def:ppzcoeff}.
+\end{definition}
+
+\begin{theorem}[Iterated product and coefficient law]
+\label{thm:iteration}
+For $j\geq1$ one has
+\begin{align}
+F_j(z)&=\prod_{k\geq1} f(z^k)^{d_j(k)},\quad |z|<1,
+\label{eq:weightedppz}\\
+b_{j,n}&=\sum_{d\mid n}d_j(n/d)C_d,\label{eq:genb}\\
+n a_{j,n}&=\sum_{m=1}^n m b_{j,m}a_{j,n-m},
+\qquad a_{j,0}=1.\label{eq:gena}
+\end{align}
+The product converges locally uniformly. For $0<|z_0|<1$,
+\[
+\operatorname{ord}_{z_0}F_j
+=\sum_{k\geq1} d_j(k)\operatorname{ord}_{z_0^k}f.
+\]
+\end{theorem}
+\begin{proof}
+In formal power series each coefficient receives contributions
+from finitely many factors. Substitution and multiplication
+therefore yield \eqref{eq:weightedppz} by induction: the
+new exponent at $k$ is $\sum_{d\mid k}d_{j-1}(d)=d_j(k)$.
+Analytically fix $0<q<1$. As in Theorem~\ref{thm:transform},
+$|f(z^k)-1|\le M_q q^k$ on $|z|\le q$. For all sufficiently
+large $k$ the logarithm of that factor is bounded by
+$2M_q q^k$. The series $\sum k^{j-1}q^k$ converges, so
+the weighted tail is the exponential of a uniformly
+convergent series of holomorphic logarithms. It is nonzero.
+The finite initial product accounts for the zeros, with
+multiplicities as in Theorem~\ref{thm:transform}.
+The identity of Taylor series implies the identity of
+holomorphic functions. Comparing logarithmic coefficients
+gives \eqref{eq:genb}; differentiating $F_j=\exp(\log F_j)$
+gives \eqref{eq:gena}.
+\end{proof}
+
+\begin{example}[The first three generations]
+With the argument $n$ suppressed, the first, second and third
+logarithmic sequences are
+\[
+ b_1=\boldsymbol 1*C,\qquad b_2=\tau*C,\qquad
+ b_3=d_3*C .
+\]
+In particular, for a prime $p$ and integer $j\geq0$,
+\begin{align*}
+b_{j,1}&=C_1,& b_{j,p}&=C_p+jC_1,\\
+b_{j,p^2}&=C_{p^2}+jC_p+\binom{j+1}{2}C_1.
+\end{align*}
+For distinct primes $p,q$ we obtain
+$b_{j,pq}=C_{pq}+j(C_p+C_q)+j^2C_1$.
+The Taylor coefficients of each generation start with
+$a_{j,1}=C_1$, $a_{j,2}=b_{j,2}+C_1^2/2$ and
+$a_{j,3}=b_{j,3}+C_1 b_{j,2}+C_1^3/6$.
+\end{example}
+
+\begin{corollary}[Recovery of earlier generations]
+For $0\leq i\leq j$, $b_i=\mu^{*(j-i)}*b_j$.
+\end{corollary}
+\begin{proof}
+Convolve \eqref{eq:genb} with the appropriate power of $\mu$
+and use $\mu*\boldsymbol 1=\varepsilon$.
+\end{proof}
+
+\section{Polynomial dependence on the generation}
+
+\begin{definition}
+For a positive integer $n=\prod_p p^{a_p}$ define
+$\Omega(n)=\sum_p a_p$, counting prime factors with multiplicity.
+Define the polynomial
+\[
+R_n(X)=\prod_{p\mid n}\frac{X(X+1)\cdots(X+a_p-1)}{a_p!},
+\quad R_1(X)=1 .
+\]
+\end{definition}
+
+\begin{theorem}\label{thm:generationdegree}
+For every $n\geq1$, $b_{j,n}$ is the value at $j$ of the
+polynomial $Q_n(X)=\sum_{d\mid n}R_{n/d}(X)C_d$.
+If $C_1\ne0$, then $\deg Q_n=\Omega(n)$, with leading
+coefficient $C_1/\prod_{p\mid n}a_p!$.
+In particular, for $n>1$, $n$ is prime if and only if
+$\deg Q_n=1$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:dj} gives $d_j(n)=R_n(j)$ including
+$j=0$ by the empty-convolution convention. If $d>1$ divides
+$n$, then $\Omega(n/d)=\Omega(n)-\Omega(d)<\Omega(n)$.
+Consequently only the $d=1$ term contributes to the
+highest degree, with the asserted coefficient.
+Unique factorization gives the prime criterion.
+\end{proof}
+
+\begin{remark}
+For $K=\mathbb Q$, Theorem~\ref{thm:stieltjesQ} gives
+$C_1=\log(2\pi)\ne0$. This degree criterion is therefore
+unconditional in the rational case. It is not a complexity
+claim: the cost of obtaining coefficients at an index $n$
+must be measured in terms of $\log n$, not $n$.
+\end{remark}
+
+The universal polynomials of Chapter~\ref{ch:ppz} are
+compatible with every generation. For the rational kernel,
+\eqref{eq:CstieltjesQ} gives
+\[
+ b_{j,n}=\sum_{d\mid n}d_j(n/d)K_d
+ -\sum_{d\mid n}d_j(n/d)P_d(x_1,\ldots,x_d).
+\]
+The corresponding formula over a number field follows by
+using \eqref{eq:CstieltjesK}. Thus the Stieltjes-polynomial
+family and the generation-polynomial family play distinct
+roles: the former changes kernel coordinates, whereas the
+latter encodes ordered factorizations.
+
+\section{The rational logarithmic coefficients and their decay}
+
+We establish the analytic estimates required to form ordinary
+Dirichlet series. In this section $g=-2\zeta$ and $C_n$ denotes
+its logarithmic coefficients.
+
+\begin{lemma}\label{lem:realpos}
+For $0<t<1$, $g(t)>1$.
+\end{lemma}
+\begin{proof}
+For $\Re s>0$, $s\ne1$, analytic continuation gives
+\[
+\zeta(s)=\lim_{N\to\infty}
+\left(\sum_{n=1}^N n^{-s}-\frac{N^{1-s}}{1-s}\right).
+\]
+Indeed, the differences between $n^{-s}$ and
+$\int_n^{n+1}x^{-s}dx$ form a locally uniformly convergent
+series on $\Re s>0$: differentiation bounds each difference
+by $|s| n^{-\Re s-1}$. The limit agrees with $\zeta(s)$
+for $\Re s>1$, so uniqueness of continuation proves the formula.
+For $u(x)=x^{-t}$, integration by parts twice on each interval
+$[k,k+1]$ yields
+\[
+\sum_{n=1}^N u(n)=\int_1^N u(x)\,dx+
+\frac{u(1)+u(N)}2+E_N,
+\quad
+E_N=\sum_{k=1}^{N-1}\int_k^{k+1}
+\frac{(x-k)(k+1-x)}2u''(x)\,dx .
+\]
+Since $u''>0$ and the quadratic weight is at most $1/8$,
+$0\le E_N\le(u'(N)-u'(1))/8\le t/8$. Taking the limit,
+\[
+\zeta(t)\le-\frac1{1-t}+\frac12+\frac t8<-\frac12.
+\]
+Multiplication by $-2$ gives the result.
+\end{proof}
+
+\begin{proposition}[Removal of the pole]\label{prop:decay}
+Put $H(z)=(1-z)g(z)$, continued at $z=1$.
+Then $H$ is entire, $H(0)=1$, $H(1)=2$, and
+\[
+e_n:=[z^n]\log H=C_n-\frac1n.
+\]
+For every fixed $2<R<4$,
+\begin{equation}\label{eq:expdecay}
+ e_n=\frac{(-1)^{n+1}}{n2^n}+O_R(R^{-n}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The pole and its residue follow from
+Theorem~\ref{thm:dedekindglobal}. The negative trivial
+zeros at $-2,-4$ are simple by Corollary~\ref{cor:trivialzeros}.
+The classical location of the first positive ordinate of a
+nontrivial zero (approximately $14.134725$)
+is recorded in \cite{korolev}; in particular no such zero
+has modulus at most four. The real interval $(0,1)$ is
+zero-free by Lemma~\ref{lem:realpos}; the remaining real
+and boundary cases follow from Chapter 4.
+Hence $H/(1+z/2)$, continued across $-2$, is
+holomorphic and zero-free for $|z|<4$, with value one at zero.
+A holomorphic logarithm exists on this simply connected disk.
+Its Taylor coefficients are $O_R(R^{-n})$ by Cauchy's
+coefficient formula. Add the Taylor series of
+$\log(1+z/2)$ to obtain \eqref{eq:expdecay}.
+The first identity follows from $\log(1-z)=-\sum_{n\ge1}z^n/n$.
+\end{proof}
+
+\section{Associated Dirichlet series}
+
+\begin{definition}
+A Dirichlet series attached to an arithmetic function $a$
+is the series $\sum_{n\geq1}a(n)n^{-s}$, where
+$n^{-s}=\exp(-s\log n)$ for the real natural logarithm.
+We write
+\[
+D_j(s)=\sum_{n\geq1}b_{j,n}n^{-s},\qquad
+E(s)=\sum_{n\geq1}e_n n^{-s}.
+\]
+Thus $D_0=D_C$ and $D_1=D_B$ in the rational case.
+The notation for a Dirichlet series will also denote its
+meromorphic continuation when explicitly specified.
+\end{definition}
+
+\begin{lemma}\label{lem:d0positive}
+$D_0$ converges absolutely for $\Re s>0$, and
+\[
+D_0(s)=\zeta(s+1)+E(s),\qquad E\text{ entire}.
+\]
+In particular $D_0$ has only a simple pole at $s=0$,
+of residue one, and $D_0(1)>0$.
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:decay} gives $C_n=1/n+O(2^{-n})$.
+For each compact set of $s$ the factors $n^{-s}$ grow at
+most as a fixed power of $n$; exponential decay therefore
+gives locally uniform convergence for $E$ on $\mathbb C$.
+Splitting the coefficients proves the identity and the
+pole assertion. Finally
+\[
+D_0(1)=\sum_{n\geq1}\frac{C_n}{n}
+       =\int_0^1\frac{\log g(t)}t\,dt.
+\]
+Termwise integration is justified by
+$\sum |C_n|/n<\infty$; the real logarithm agrees with
+the branch vanishing at zero by positivity. The integrand
+is strictly positive by Lemma~\ref{lem:realpos}.
+\end{proof}
+
+\begin{theorem}[Dirichlet-series law]\label{thm:dirichletgen}
+For $j\geq1$ the series $D_j$ converges absolutely for
+$\Re s>1$, where
+\begin{equation}\label{eq:dirichletgen}
+ D_j(s)=\zeta(s)^jD_0(s)
+       =\zeta(s)^j\bigl(\zeta(s+1)+E(s)\bigr).
+\end{equation}
+The right-hand side gives its meromorphic continuation to
+$\mathbb C$. Its only poles are a simple pole at zero with
+residue $(-1/2)^j$ and a pole at one of exact order $j$,
+with leading Laurent coefficient $D_0(1)$.
+\end{theorem}
+\begin{proof}
+For $\sigma=\Re s>1$,
+$\sum d_j(n)n^{-\sigma}=\zeta(\sigma)^j<\infty$
+by rearrangement of the positive $j$-fold product.
+Also $\sum |C_n|n^{-\sigma}<\infty$.
+Absolute convergence of the double sum obtained from
+\eqref{eq:genb} permits rearrangement into the product,
+giving \eqref{eq:dirichletgen}. The continuation follows
+from Lemma~\ref{lem:d0positive}. At zero $\zeta(0)=-1/2$,
+and at one $\zeta$ has simple pole of residue one,
+whereas $D_0(1)>0$. These facts prove the orders and
+leading coefficients.
+\end{proof}
+
+\begin{corollary}[Zeros and quotients]\label{cor:genzeros}
+If $\rho$ is a zero of $\zeta$ of order $m$, then
+\[
+\operatorname{ord}_\rho D_j
+=jm+\operatorname{ord}_\rho D_0.
+\]
+The meromorphic quotient satisfies $D_{j+1}/D_j=\zeta$.
+\end{corollary}
+\begin{proof}
+A zero of $\zeta$ is distinct from zero and one.
+There all factors in \eqref{eq:dirichletgen} are holomorphic,
+so orders add. The quotient identity holds wherever its
+denominator is nonzero, hence meromorphically everywhere.
+\end{proof}
+
+\begin{remark}
+The zeros inherited from $\zeta$ need not exhaust the zeros
+of $D_j$. The factor $D_0$ can introduce additional zeros.
+In particular the quotient identity transfers statements
+about $\zeta$ but does not by itself give a new proof of a
+zero-location theorem.
+\end{remark}
+
+\section{New kernels reconstructed from Dirichlet series}
+
+\begin{definition}[Dirichlet feedback]
+In the rational case define the normalized kernels
+\[
+ L(z)=zD_0(z),\qquad M_j(z)=(-2)^j zD_j(z)
+ \quad(j\geq1),\qquad N_j(z)=(1-z)^j M_j(z),
+\]
+with all removable singularities filled in.
+This construction uses analytic continuation in the
+Dirichlet variable $s$, which is then renamed $z$. It is
+not the iteration $F_j=\mathcal T(F_{j-1})$.
+\end{definition}
+
+\begin{proposition}\label{prop:feedback}
+$L$ and every $N_j$ are entire and normalized at zero.
+$M_j$ is normalized at zero, holomorphic on $\mathbb D$,
+and has only a pole of order $j$ at one. Moreover
+\[
+M_j=g^jL,\qquad N_j=H^jL .
+\]
+Consequently their PPZ transforms are well-defined on
+$\mathbb D$.
+\end{proposition}
+\begin{proof}
+The identities follow directly from
+\eqref{eq:dirichletgen} and the definitions. All the
+analytic and normalization assertions follow from
+Theorem~\ref{thm:dirichletgen}, including the exact pole
+order since $L(1)=D_0(1)>0$.
+Apply Theorem~\ref{thm:transform} to each kernel.
+\end{proof}
+
+\begin{definition}[Logarithmic moments]
+For $m\geq0$ put
+\[
+\mathcal M_m=\sum_{n\geq1} e_n(\log n)^m,
+\]
+where $(\log n)^0=1$ also at $n=1$. These series converge
+absolutely by exponential decay. Define
+\[
+y_k=\frac{(-1)^k}{(k-1)!}
+   (\gamma_{k-1}+\mathcal M_{k-1}),\qquad k\geq1.
+\]
+\end{definition}
+
+\begin{theorem}[Second coefficient dictionary]
+\label{thm:feedbackpolys}
+For the polynomials $P_n$ and $\mathscr P_n$ of
+Chapter~\ref{ch:ppz} the normalized kernels satisfy
+\begin{align*}
+L(z)&=1-\sum_{k\ge1}y_kz^k,\\
+[z^n]\log L&=-P_n(y_1,\ldots,y_n),\\
+[z^n]\log M_j&=jC_n-P_n(y_1,\ldots,y_n),\\
+[z^n]\log N_j&=je_n-P_n(y_1,\ldots,y_n).
+\end{align*}
+Their PPZ transforms have logarithmic coefficients
+\begin{align*}
+[z^n]\log\mathcal T(L)&=-\mathscr P_n(y_1,\ldots,y_n),\\
+[z^n]\log\mathcal T(M_j)&=jB_n-\mathscr P_n(y_1,\ldots,y_n),\\
+[z^n]\log\mathcal T(N_j)&=
+ j\sum_{d\mid n}e_d-\mathscr P_n(y_1,\ldots,y_n).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Exponential decay justifies termwise differentiation,
+so $E^{(m)}(0)=(-1)^m\mathcal M_m$.
+Multiplying the Laurent expansion \eqref{eq:stieltjes}
+of $\zeta(1+z)$ and the Taylor expansion of $E$ by $z$
+gives the first equality. The definition \eqref{eq:univpoly}
+of $P_n$ gives the second. The two product identities in
+Proposition~\ref{prop:feedback} give the next two by
+addition of logarithmic germs. Finally the divisor-sum
+identity \eqref{eq:BC} applied to each kernel proves
+the displayed PPZ coefficients.
+\end{proof}
+
+For instance the first three terms of $\log L$ are
+$-y_1$, $-y_2-y_1^2/2$ and
+$-y_3-y_1y_2-y_1^3/3$.
+The same polynomials link different stages, with different
+inputs. An indefinite repetition of the feedback construction
+requires a separate convergence and continuation analysis;
+it is not implied by the existence of the kernels above.
+
+\section{Extension to number fields: analytic hypotheses}
+
+Let $K$ be a number field and let $g_K$ be the normalized
+kernel of Definition~\ref{def:ppzkernel}. Denote its
+logarithmic coefficients by $C_{K,n}$ and the iterated
+coefficients by $b_{K,j,n}$. All formal identities and
+weighted products of the first three sections remain valid
+with these coefficients, without any zero-free hypothesis.
+Ordinary Dirichlet series, however, require additional care.
+
+\begin{proposition}[Interior-zero obstruction]\label{prop:interior}
+If $g_K$ has a zero in $\mathbb D$, then for every $j\ge0$
+the ordinary series $\sum_{n\ge1}b_{K,j,n}n^{-s}$
+diverges for every $s\in\mathbb C$.
+\end{proposition}
+\begin{proof}
+Let $r_0<1$ be the least modulus of a zero of $g_K$.
+Such a minimum exists because $g_K(0)=1$ and zeros
+are isolated. The logarithmic germ is holomorphic on
+$|z|<r_0$ but cannot extend as a holomorphic function
+through a zero on its boundary: exponentiating would
+produce a nonvanishing value there. Thus its Taylor
+radius is $r_0$. By Theorem~\ref{thm:iteration} the
+nearest zero of every $F_j$ also has modulus $r_0$:
+if $z^k$ is a zero then $|z|^k\ge r_0$, hence
+$|z|\ge r_0$; the $k=1$ factor attains equality.
+Cauchy--Hadamard gives
+$\limsup_{n\to\infty}|b_{K,j,n}|^{1/n}=1/r_0>1$.
+Multiplying terms by $n^{-s}$ leaves this limsup
+unchanged, so the terms do not tend to zero.
+\end{proof}
+
+\begin{theorem}[Zero-free disk case]\label{thm:fielddirichlet}
+Suppose $g_K$ is zero-free on $\mathbb D$. Write
+$H_K(z)=(1-z)g_K(z)$, an entire function with nonzero
+values at zero and one. Let $S_K$ be its finite set of
+zeros on $|z|=1$, with multiplicities $m_a$.
+Then for some $R>1$,
+\[
+C_{K,n}=\frac{1-\sum_{a\in S_K}m_a a^{-n}}{n}
+         +e_{K,n}^*,\qquad e_{K,n}^*=O(R^{-n}).
+\]
+The ordinary Dirichlet series $D_{K,0}$ converges
+absolutely for $\Re s>0$ and continues meromorphically
+to $\mathbb C$ with only a simple pole at zero of residue one.
+For $j\ge1$ the series $D_{K,j}$ converges absolutely for
+$\Re s>1$ and continues as
+\[
+D_{K,j}(s)=\zeta(s)^jD_{K,0}(s).
+\]
+\end{theorem}
+\begin{proof}
+The prescribed normalization removes the zero at the origin
+and the factor $1-z$ removes the simple pole at one.
+The remaining entire function has finitely many zeros on
+the compact unit circle by isolation. In particular
+$1\notin S_K$. After removing the factors
+$\prod_{a\in S_K}(1-z/a)^{m_a}$, the resulting entire
+function is zero-free on a slightly larger disk and equals
+one at zero. Cauchy's formula for its normalized logarithm
+gives the asserted expansion and estimate.
+
+For a complex number $\omega$ of modulus one with
+$\omega\ne1$, set $L_\omega(w)=\sum_{n\ge1}\omega^n n^{-w}$
+initially for $\Re w>1$. This function extends to an
+entire function. To verify this, integrate the geometric
+series termwise to obtain
+\[
+\Gamma(w)L_\omega(w)=\int_0^\infty
+ t^{w-1}\frac{\omega e^{-t}}{1-\omega e^{-t}}\,dt.
+\]
+The integral over $[1,\infty)$ is entire in $w$ by
+exponential decay, and the integrand factor following
+$t^{w-1}$ has a convergent Taylor series near zero since
+$1-\omega\ne0$. Subtracting its Taylor polynomial of
+degree $M$ near zero yields a remainder holomorphic
+after integration for $\Re w>-M-1$. Integrating each
+subtracted monomial yields at most a simple pole at
+$w=0,-1,\ldots,-M$. Multiplication by $1/\Gamma(w)$
+cancels these poles. Letting $M$ increase proves the
+entire continuation. It follows that
+\[
+ D_{K,0}(s)=\zeta(s+1)
+ -\sum_{a\in S_K}m_a L_{a^{-1}}(s+1)
+ +\sum_{n\ge1}e_{K,n}^*n^{-s}.
+\]
+The last summand is entire by exponential decay. This
+proves the pole assertion and absolute convergence.
+The convolution argument of Theorem~\ref{thm:dirichletgen}
+now proves the last formula.
+\end{proof}
+
+\begin{remark}
+The factor $\zeta(s)^j$ in the last theorem is the
+classical Riemann zeta function, not $\zeta_K(s)^j$:
+the power-substitution index is a positive integer.
+The pole at one may have smaller order if $D_{K,0}(1)=0$;
+indeed if $D_{K,0}$ vanishes there to order $m$, then
+the pole order is $\max(j-m,0)$. The residue at zero
+is $(-1/2)^j$. The zero-free-disk condition must not
+be inferred merely from the extended Riemann hypothesis,
+which constrains real parts rather than the moduli of zeros.
+\end{remark}
+
+Under the hypothesis of Theorem~\ref{thm:fielddirichlet},
+the kernel $L_K(z)=zD_{K,0}(z)$ is entire and normalized
+at zero. Its normalized higher counterparts are
+$(-2)^jzD_{K,j}(z)=g(z)^j L_K(z)$, with $g$ the rational
+kernel. Removing the pole at one produces $H(z)^jL_K(z)$.
+Thus even over a number field the feedback operation
+involves both the original Dedekind coefficients and the
+rational zeta function. This is distinct from the
+unconditional iterated products of $g_K$.
+
+\section{Conclusion and arithmetic programme}
+
+We have constructed successive PPZ generations, identified their
+logarithmic coefficients with iterated Dirichlet convolution,
+and shown how the Stieltjes polynomials govern kernels
+reconstructed from Dirichlet series. The degree criterion in
+Theorem~\ref{thm:generationdegree} gives a precise arithmetic
+question for the next chapter: how much information about
+factorization can be recovered without computing a full
+divisor sum? The next stages will study ordered factorizations,
+prime and prime-power criteria, and the partition and
+Ramanujan identities suggested by the product coefficients.
+We do not claim here either a new efficient primality
+algorithm or an unproved identity for Ramanujan's tau
+function. Those connections require their own definitions,
+proofs and comparison with the literature.

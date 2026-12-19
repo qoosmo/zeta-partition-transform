@@ -1,0 +1,603 @@
+\chapter{Partition functions, generating series and Ramanujan's identities}
+\label{ch:ppzpartitions}
+
+The product over positive integers in the PPZ construction
+suggests a second combinatorial interpretation, complementary
+to the multiplicative factorizations of Chapter~\ref{ch:ppzarithmetic}.
+Here the coefficient of a given power is governed by additive
+partitions. We establish the relation with weighted Euler
+products, derive a growth law for the rational PPZ coefficients
+and place Ramanujan's two classical arithmetic functions in the
+same formal framework. The modular properties of the classical
+functions are not automatically properties of PPZ.
+
+\section{Additive partitions and product coefficients}
+
+\begin{definition}[Partitions]
+A partition of $n\ge0$ is a sequence of nonnegative integers
+$(m_1,m_2,\ldots)$ of finite support such that
+$\sum_{k\ge1}km_k=n$. The integer $m_k$ is the multiplicity
+of the part $k$. Denote the set of partitions by $\mathcal P(n)$
+and put $p(n)=|\mathcal P(n)|$, with $p(0)=1$.
+The length of a partition is $\sum_k m_k$.
+\end{definition}
+
+The multiplicity description makes the ordinary partition
+generating function an instance of the PPZ transform
+of \eqref{eq:transform}:
+\[
+ P(z)=\sum_{n\ge0}p(n)z^n
+     =\prod_{k\ge1}(1-z^k)^{-1}
+     =\mathcal T((1-z)^{-1})(z).
+\]
+Indeed, expansion of each geometric factor chooses exactly
+one multiplicity $m_k$. For a general kernel
+$f(z)=\sum_{m\ge0}u_mz^m$ with $u_0=1$,
+Proposition~\ref{prop:partitioncoeff} gives
+\[
+ [z^n]\mathcal T(f)(z)=
+ \sum_{(m_k)\in\mathcal P(n)}\prod_{k\ge1}u_{m_k}.
+\]
+These are additive partitions of $n$; they are distinct
+from the ordered multiplicative factorizations of $n$
+counted by $d_j$ and $h_k$.
+
+\begin{example}
+For $n=4$ the five partitions are $4$, $3+1$, $2+2$,
+$2+1+1$, and $1+1+1+1$. The coefficient of the first
+PPZ generation is therefore
+\[
+ A_4=u_1+u_1^2+u_2+u_1u_2+u_4.
+\]
+In particular, taking every $u_m=1$ gives $p(4)=5$.
+\end{example}
+
+\section{The Euler exponent transform}
+
+\begin{definition}[Generalized Euler product]
+For an arithmetic function $w:\mathbb N^*\to\mathbb C$,
+define the formal Euler product
+\[
+ \mathcal E(w)(z)=\prod_{m\ge1}(1-z^m)^{-w(m)}
+       \in 1+z\mathbb C[[z]].
+\]
+The factor is defined using the formal logarithm and
+exponential. Its coefficient of $z^{ma}$ is
+$(w(m))_a/a!$, where $(x)_0=1$ and
+$(x)_a=x(x+1)\cdots(x+a-1)$ for $a\ge1$.
+\end{definition}
+
+The product is well-defined formally since, for any fixed
+degree, only finitely many factors are nonconstant modulo
+higher powers of $z$. Despite the name, this Euler product
+is over all positive integers, not only primes.
+
+\begin{theorem}[Existence and uniqueness of Euler coordinates]
+\label{thm:eulercoords}
+Let $U(z)\in1+z\mathbb C[[z]]$, with
+$\log U(z)=\sum_{n\ge1}c_nz^n$. There exists a unique
+arithmetic function $w$ such that $U=\mathcal E(w)$.
+It satisfies
+\begin{equation}\label{eq:eulercoords}
+ nc_n=\sum_{d\mid n}d\,w(d),\qquad
+ w(n)=\sum_{d\mid n}\frac{\mu(d)}{d}c_{n/d}.
+\end{equation}
+If $U$ has integer coefficients then $w(n)\in\mathbb Z$
+for every $n$; conversely, integer $w$ gives integer
+coefficients of $U$.
+\end{theorem}
+\begin{proof}
+The formal logarithm of $\mathcal E(w)$ is
+$\sum_{m,a\ge1}w(m)z^{ma}/a$. Comparing coefficients
+gives the first identity; M\"obius inversion yields the
+second, proving existence and uniqueness.
+For the integrality assertion, suppose $U\in1+z\mathbb Z[[z]]$.
+Choose $w(1)$ to match the first coefficient. Inductively
+divide $U$ by the product through index $m-1$.
+If the already chosen exponents are integers, the quotient
+has integer coefficients, since powers of $(1-z^k)$
+with integral exponent belong to $\mathbb Z[[z]]$.
+Its coefficient of $z^m$ is the uniquely required integer
+$w(m)$. Conversely, integral exponent factors have
+integral coefficients, and finite coefficientwise
+multiplication preserves integrality.
+\end{proof}
+
+\begin{remark}[Analytic interpretation]
+If $U$ is holomorphic, normalized at zero and zero-free on
+$\mathbb D$, its logarithm is holomorphic there. For any
+$0<q<r<1$, Cauchy's estimate gives $|c_n|\le M_r r^{-n}$.
+The second identity in \eqref{eq:eulercoords} gives
+$|w(n)|\le n M_r r^{-n}$. Consequently the series
+$\sum_m w(m)\log(1-z^m)$ converges absolutely and
+uniformly for $|z|\le q$. Exponentiating gives the analytic
+Euler product on $\mathbb D$. In the presence of interior
+zeros only the formal identity is asserted on the whole
+disk: a locally normally convergent exponential product
+of nonvanishing factors cannot have interior zeros.
+\end{remark}
+
+\section{Euler coordinates of successive PPZ generations}
+
+Recall from Chapter~\ref{ch:generations} that
+$b_j=d_j*C$ and $F_j=\mathcal T^j(f)$, with $F_0=f$.
+Write $w_j(n)$ for the Euler exponent of $F_j$.
+Let $\varphi(n)$ denote Euler's totient, the number of
+integers in $\{1,\ldots,n\}$ coprime to $n$. Put
+$v_\mu(n)=\mu(n)/n$ and $v_\varphi(n)=\varphi(n)/n$.
+
+\begin{theorem}[Euler exponents of PPZ]
+\label{thm:ppzeuler}
+For $j\ge0$,
+\begin{align}
+ w_j&=v_\mu*d_j*C,\label{eq:wjmu}\\
+ w_{j+1}&=\boldsymbol 1*w_j,\label{eq:wjnext}\\
+ w_j&=v_\varphi*d_{j-1}*C,\qquad j\ge1.
+ \label{eq:wjphi}
+\end{align}
+In particular, for the first generation,
+\[
+ w_1(n)=\sum_{d\mid n}\frac{\varphi(n/d)}{n/d}C_d .
+\]
+For the rational zeta kernel, all $w_j(n)>0$ for $j\ge1$.
+More precisely,
+\[
+ w_j(n)\ge w_1(n)\ge \frac{\varphi(n)}{n}C_1>0 .
+\]
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:eulercoords} gives $w_j=v_\mu*b_j$.
+Use $b_j=d_j*C$ and the convolution law to obtain
+\eqref{eq:wjmu} and \eqref{eq:wjnext}.
+Inclusion-exclusion on the prime divisors of $n$ proves
+$\sum_{d\mid n}\mu(d)/d=\prod_{p\mid n}(1-1/p)=\varphi(n)/n$,
+including $n=1$. Hence $v_\mu*\boldsymbol1=v_\varphi$,
+which proves \eqref{eq:wjphi}. Positivity follows from
+Theorem~\ref{thm:Cpositive}, and the $d=1$ term of $w_1$
+gives the lower bound. Finally \eqref{eq:wjnext} expresses
+$w_{j+1}(n)$ as a sum containing $w_j(n)$.
+\end{proof}
+
+\begin{example}
+For a prime $p$, one has $w_0(p)=C_p-C_1/p$ and
+$w_1(p)=C_p+(1-1/p)C_1$. In the rational case, an
+Euler exponent of the starting kernel may be negative.
+For instance $C_p=1/p+O(2^{-p})$ and $C_1>1$ imply that
+$w_0(p)<0$ for all sufficiently large primes. The PPZ
+transform turns these signed Euler coordinates into
+positive Euler coordinates in every positive generation.
+\end{example}
+
+\begin{corollary}[Weighted partition formula]\label{cor:weightedpart}
+For every $j\ge0$,
+\[
+ a_{j,n}=\sum_{(m_k)\in\mathcal P(n)}
+             \prod_{k\ge1}\frac{(w_j(k))_{m_k}}{m_k!}.
+\]
+For the rational kernel and $j\ge1$ all these weights
+are positive real numbers.
+\end{corollary}
+\begin{proof}
+Expand the generalized binomial series in each Euler
+factor and extract the coefficient of $z^n$.
+If $w_j(k)>0$ then each rising factorial is positive
+and division by $m_k!$ preserves its sign.
+\end{proof}
+
+When every $w_j(k)$ is a positive integer, the factor
+$(w_j(k))_a/a!$ counts multisets of $a$ objects drawn
+from $w_j(k)$ colours. For a general positive real
+exponent, the term is a weight, not an integer count.
+For example, $w_1(1)=C_1=\log(2\pi)$ lies strictly
+between one and two. Thus the rational PPZ sequence
+is not an ordinary coloured-partition counting function.
+
+\section{Dirichlet series and partition recurrences}
+
+\begin{proposition}[Dirichlet series of Euler exponents]
+\label{prop:weulerDS}
+For the rational kernel and $j\ge1$, the series
+$\mathcal W_j(s)=\sum_{n\ge1}w_j(n)n^{-s}$ converges
+absolutely for $\Re s>1$ and satisfies
+\[
+ \mathcal W_j(s)=\frac{D_j(s)}{\zeta(s+1)}
+    =\zeta(s)^j\left(1+\frac{E(s)}{\zeta(s+1)}\right).
+\]
+This identity gives a meromorphic continuation to
+$\mathbb C$.
+\end{proposition}
+\begin{proof}
+The series of $v_\mu$ converges absolutely for $\Re s>0$
+and equals $1/\zeta(s+1)$ there by the absolutely
+convergent Euler product. The series of $b_j$ converges
+absolutely for $\Re s>1$ by Theorem~\ref{thm:dirichletgen}.
+Apply the Dirichlet convolution identity
+$w_j=v_\mu*b_j$ and then the formula for $D_j$.
+The quotient of meromorphic functions has a meromorphic
+continuation since the denominator is not identically zero.
+\end{proof}
+
+\begin{proposition}[Weighted partition recurrence]
+\label{prop:partitionrec}
+For $U=\mathcal E(w)=\sum_{n\ge0}u_nz^n$, put
+$S_w(n)=\sum_{d\mid n}d\,w(d)$. Then
+\[
+ n u_n=\sum_{m=1}^n S_w(m)u_{n-m}.
+\]
+In particular $S_{w_j}(m)=m b_{j,m}$ for PPZ.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:eulercoords},
+$zU'(z)/U(z)=\sum_{m\ge1}S_w(m)z^m$.
+Multiply by $U(z)$ and compare coefficients.
+\end{proof}
+
+\begin{example}[Euler's partition recurrence]
+For the ordinary partition function $w(n)=1$, so that
+$S_w(n)=\sigma_1(n)=\sum_{d\mid n}d$. Thus
+$n p(n)=\sum_{m=1}^n\sigma_1(m)p(n-m)$.
+This is precisely the PPZ recurrence for the input
+$(1-z)^{-1}$, whose logarithmic coefficients are $1/n$.
+Euler's pentagonal number theorem also gives a sparse
+recurrence by multiplying $P(z)$ by its reciprocal:
+\[
+ \prod_{m\ge1}(1-z^m)=
+       \sum_{k\in\mathbb Z}(-1)^k z^{k(3k-1)/2}.
+\]
+For the classical theorem see \cite{andrews,dlmfpart}.
+Comparison of coefficients yields
+\[p(n)=\sum_{k\ne0}(-1)^{k+1}p(n-k(3k-1)/2)\]
+for $n\ge1$, with $p(m)=0$ for $m<0$.
+No comparably sparse recurrence is asserted for PPZ.
+\end{example}
+
+\section{Growth of the first rational PPZ coefficients}
+
+In this section we compare the growth of $A_n$ with that
+of $p(n)$. Recall that $g=-2\zeta$, $F=\mathcal T(g)$,
+and $a=D_0(1)=\sum_{n\ge1} C_n/n$. This constant is
+finite and positive by Lemma~\ref{lem:d0positive}.
+
+\begin{proposition}[Radial growth]\label{prop:radialppz}
+As $t\downarrow0$,
+\begin{equation}\label{eq:radialppz}
+ t\log F(e^{-t})\longrightarrow a.
+\end{equation}
+Moreover,
+\[
+ a=\int_0^1\frac{\log g(x)}{x}\,dx,
+ \qquad \zeta(2)<a\le \frac32\zeta(2).
+\]
+\end{proposition}
+\begin{proof}
+Using positivity of $C_n$ and summing a geometric series,
+\[
+ \log F(e^{-t})=\sum_{k,n\ge1}C_n e^{-knt}
+               =\sum_{n\ge1}\frac{C_n}{e^{nt}-1}.
+\]
+For each $n$, $t/(e^{nt}-1)\to 1/n$ and is bounded
+above by $1/n$. The summability of $C_n/n$ gives
+\eqref{eq:radialppz} by dominated convergence.
+The integral formula is Lemma~\ref{lem:d0positive}.
+
+To compare constants, use the trapezoidal remainder
+bound in Lemma~\ref{lem:realpos}: for $0<x<1$,
+$\zeta(x)=-1/(1-x)+1/2+E_x$ with $0\le E_x\le x/8$.
+Consequently
+\[
+ 1+x-\tfrac14 x(1-x)
+ \le (1-x)g(x)\le 1+x.
+\]
+The left-hand side exceeds one. Therefore
+\[
+ 0<a-\zeta(2)=\int_0^1\frac{\log((1-x)g(x))}{x}\,dx
+    \le\int_0^1\frac{\log(1+x)}x\,dx
+    =\tfrac12\zeta(2).
+\]
+The value of the first reference integral
+$\int_0^1-\log(1-x)\,dx/x=\zeta(2)$ and of the last
+integral follows by integrating their power series
+termwise (the integrated series converge absolutely).
+\end{proof}
+
+We give a self-contained logarithmic Tauberian argument
+to pass from radial growth to coefficient growth. The
+monotonicity needed below was established for PPZ in
+Proposition~\ref{prop:Apositive}.
+
+\begin{lemma}[A logarithmic Tauberian principle]
+\label{lem:logtauberian}
+Let $(u_n)_{n\ge0}$ be a positive nondecreasing real
+sequence with generating function $U$ convergent on
+$\mathbb D$. Suppose
+$\log U(e^{-t})=a/t+o(1/t)$ as $t\downarrow0$, with $a>0$.
+Then
+\[
+ \lim_{n\to\infty}\frac{\log u_n}{\sqrt n}=2\sqrt a .
+\]
+\end{lemma}
+\begin{proof}
+The upper bound follows from
+$u_n e^{-nt}\le U(e^{-t})$, by taking $t=\sqrt{a/n}$.
+
+For the lower bound define a probability measure on
+$\mathbb Z_{\ge0}$ by
+\[\mathbb P_t(N=m)=u_m e^{-tm}/U(e^{-t}).\]
+Fix $0<\delta<1$. We first prove that the probability of
+the interval
+\[I_t=[(1-\delta)a/t^2,(1+\delta)a/t^2]\]
+tends to one.
+For $0<\theta<1$, the upper tail satisfies
+\[
+ \mathbb P_t(N>(1+\delta)a/t^2)
+ \le \exp(-\theta(1+\delta)a/t)
+                  \frac{U(e^{-(1-\theta)t})}{U(e^{-t})}.
+\]
+This follows by applying Markov's inequality to
+$e^{\theta tN}$. After multiplying its logarithm by $t$,
+the upper bound tends to
+$a(1/(1-\theta)-1-\theta(1+\delta))$,
+which is negative for all sufficiently small positive
+$\theta$. For the lower tail apply Markov's inequality
+to $e^{-\theta tN}$; its corresponding limiting bound is
+$a(1/(1+\theta)-1+\theta(1-\delta))$, also negative
+for sufficiently small $\theta>0$. Both tails therefore
+tend to zero.
+
+For large $n$, choose $t=\sqrt{(1+\delta)a/n}$. The upper
+endpoint of $I_t$ is $n$, and its lower endpoint is
+$(1-\delta)a/t^2$. Since $u_m\le u_n$ when $m\le n$,
+\[
+ \tfrac12 U(e^{-t})\le
+ \sum_{m\in I_t\cap\mathbb Z}u_m e^{-tm}
+ \le (n+1)u_n e^{-(1-\delta)a/t}
+\]
+for all sufficiently large $n$. Taking logarithms and
+dividing by $\sqrt n$ gives
+\[
+ \liminf_{n\to\infty}\frac{\log u_n}{\sqrt n}
+ \ge (2-\delta)\sqrt{a/(1+\delta)}.
+\]
+Let $\delta\downarrow0$ and combine with the upper bound.
+\end{proof}
+
+\begin{theorem}[Logarithmic partition growth]
+\label{thm:PPZgrowth}
+For the first rational PPZ generation,
+\[
+ \boxed{\quad
+ \log A_n=2\sqrt{D_0(1)n}+o(\sqrt n).
+ \quad}
+\]
+Furthermore, the PPZ coefficients grow exponentially faster
+on the $\sqrt n$ scale than ordinary partition numbers:
+\[
+ \lim_{n\to\infty}\frac1{\sqrt n}\log\frac{A_n}{p(n)}
+      =2\bigl(\sqrt{D_0(1)}-\sqrt{\zeta(2)}\bigr)>0 .
+\]
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:radialppz} and
+Proposition~\ref{prop:Apositive} give the hypotheses of
+Lemma~\ref{lem:logtauberian}. For $P$, the same proof of
+radial growth with $C_n=1/n$ gives constant $\zeta(2)$.
+The numbers $p(n)$ are positive and nondecreasing:
+adding a part of size one is an injection from
+$\mathcal P(n)$ to $\mathcal P(n+1)$. Applying the lemma
+to $P$ and subtracting the limits completes the proof.
+Strict positivity follows from Proposition~\ref{prop:radialppz}.
+\end{proof}
+
+The classical Hardy--Ramanujan asymptotic is much more
+precise:
+\[p(n)\sim(4n\sqrt3)^{-1}\exp(\pi\sqrt{2n/3})\]
+(see \cite{andrews,dlmfpart}). The preceding theorem
+establishes only a logarithmic asymptotic for $A_n$;
+a multiplicative equivalent with an explicit prefactor
+requires further analysis of the PPZ generating function.
+
+\section{Ramanujan's partition identities and congruences}
+
+An identity in $\mathbb Z[[z]]$ is an equality of sequences
+of integer coefficients. Congruence modulo a positive
+integer $M$ means equality of all corresponding coefficients
+in the quotient ring $(\mathbb Z/M\mathbb Z)[[z]]$.
+
+\begin{theorem}[Classical Ramanujan congruences]
+For every integer $n\ge0$,
+\[
+ p(5n+4)\equiv0\pmod5,\quad
+ p(7n+5)\equiv0\pmod7,\quad
+ p(11n+6)\equiv0\pmod{11}.
+\]
+\end{theorem}
+\begin{proof}[References and example]
+These are classical identities of Ramanujan; see
+\cite{apostol,dlmfpart}. For the first one, Ramanujan's
+partition identity in the notation of this chapter is
+\[
+ \sum_{n\ge0}p(5n+4)z^n
+   =5\,P(z)^6/P(z^5)^5.
+\]
+Its right-hand side belongs to $5\mathbb Z[[z]]$ because
+$P(z^5)$ has constant term one and integer coefficients.
+For completeness, an alternative proof not requiring
+this extraction identity uses the Euler pentagonal theorem
+and the classical Jacobi identity
+\[
+ \prod_{m\ge1}(1-z^m)^3
+  =\sum_{l\ge0}(-1)^l(2l+1)z^{l(l+1)/2}
+\]
+(see \cite{andrews}). In characteristic five,
+$(1-z^m)^5=1-z^{5m}$, so
+$P(z)\equiv P(z^5)\prod_{m\ge1}(1-z^m)^4\pmod5$.
+Write the fourth power as the product of the Euler
+pentagonal series and the Jacobi series. A term of degree
+$k(3k-1)/2+l(l+1)/2$ congruent to four modulo five must
+satisfy
+\[
+ (6k-1)^2+3(2l+1)^2\equiv0\pmod5.
+\]
+Indeed the left side is $24$ times that degree plus four.
+Since the quadratic residues modulo five are $0,1,4$,
+this equation forces both squares to be zero. In particular
+$2l+1\equiv0\pmod5$, so the coefficient of every such
+term is divisible by five. Multiplication by $P(z^5)$
+preserves this vanishing in the residue class four.
+The other two congruences are invoked from the cited
+classical references.
+\end{proof}
+
+The integrality of the coefficients is crucial. The
+numbers $A_n$ for the rational PPZ kernel are real
+logarithmic and zeta-derived weights. No reduction of
+those real numbers modulo five is defined by the preceding
+identities. It is possible, however, to choose integral
+formal kernels; the Euler coordinate criterion
+of Theorem~\ref{thm:eulercoords} gives exactly the
+appropriate setting for such arithmetic specializations.
+
+\section{Ramanujan's tau function and a common family}
+
+We denote the divisor-counting function by $d_2$ in this
+section, to distinguish it from Ramanujan's tau function.
+
+\begin{definition}[Normalized discriminant]
+Define $\tau_R(n)$ by the formal identity
+\[
+ \Delta(z)=z\prod_{m\ge1}(1-z^m)^{24}
+          =\sum_{n\ge1}\tau_R(n)z^n .
+\]
+Thus $\Delta(z)/z=P(z)^{-24}=\mathcal T((1-z)^{24})(z)$.
+This is the usual normalized modular discriminant in
+the variable $z=e^{2\pi i u}$, $\Im u>0$; its leading
+coefficient is one. It differs by a scalar from some
+analytic conventions for the discriminant.
+\end{definition}
+
+\begin{proposition}[Tau recurrence]
+For $n\ge2$,
+\[
+ (n-1)\tau_R(n)=-24\sum_{m=1}^{n-1}
+                  \sigma_1(m)\tau_R(n-m),\qquad
+ \tau_R(1)=1.
+\]
+\end{proposition}
+\begin{proof}
+Apply Proposition~\ref{prop:partitionrec} with the
+constant Euler weight $w(m)=-24$ to $\Delta(z)/z$,
+and shift the coefficient index by one.
+\end{proof}
+
+The classical Hecke relation and congruence are
+\[
+ \tau_R(m)\tau_R(n)=
+   \sum_{d\mid\gcd(m,n)}d^{11}\tau_R(mn/d^2),
+ \qquad
+ \tau_R(n)\equiv \sigma_{11}(n)\pmod{691}.
+\]
+Here $\sigma_{11}(n)=\sum_{d\mid n}d^{11}$. These
+are classical modular-form results; see \cite{apostolmod,dlmfpart}.
+The formal recurrence alone does not imply the Hecke
+relation, nor does a generic PPZ kernel define a modular form.
+
+\begin{definition}[A two-parameter partition family]
+For the normalized rational kernel define
+\[
+ G_{x,y}(z)=P(z)^x F(z)^y
+          =\mathcal T((1-z)^{-x}g(z)^y)(z)
+          =\sum_{n\ge0}L_n(x,y)z^n .
+\]
+Complex powers here are defined as formal powers of
+normalized series; on $\mathbb D$ they are analytic
+powers using logarithms vanishing at zero.
+\end{definition}
+
+\begin{theorem}[Common coefficient recurrence]
+\label{thm:commonpart}
+The coefficients $L_n(x,y)$ are polynomials in $x,y$,
+with real coefficients and total degree at most $n$, and
+\begin{align*}
+ L_0(x,y)&=1,\\
+ n L_n(x,y)&=\sum_{m=1}^n
+   \bigl(x\sigma_1(m)+y\,m B_m\bigr)L_{n-m}(x,y).
+\end{align*}
+In particular,
+\[
+ L_n(1,0)=p(n),\qquad L_n(-24,0)=\tau_R(n+1),
+       \qquad L_n(0,1)=A_n .
+\]
+The Euler exponent of $G_{x,y}$ at $m$ is $x+yw_1(m)$.
+\end{theorem}
+\begin{proof}
+The identity of products follows from additivity of
+logarithms and the formal definition of $\mathcal T$.
+The logarithm of $G_{x,y}$ has coefficient
+$x\sigma_1(m)/m+y B_m$. Its exponential has coefficients
+polynomial in $x,y$ of degree at most $n$: in degree $n$
+at most $n$ positive-degree terms of the logarithm can
+contribute. Logarithmic differentiation gives the recurrence.
+The specializations follow from the definitions, and the
+Euler exponents are additive under multiplication and
+scale under powers.
+\end{proof}
+
+\begin{example}
+The first two nonconstant polynomials are
+\[
+ L_1=x+y C_1,\qquad
+ L_2=\tfrac12\bigl((x+yC_1)^2+3x+2yB_2\bigr).
+\]
+For $(x,y)=(-24,0)$ these equal $-24$ and $252$,
+which are $\tau_R(2)$ and $\tau_R(3)$.
+\end{example}
+
+\begin{corollary}[Convolution identities with tau and partitions]
+For every $n\ge0$,
+\[
+ \begin{aligned}
+ L_n(1,1)&=\sum_{k=0}^n p(k)A_{n-k},\\
+ L_n(-24,1)&=\sum_{k=0}^n\tau_R(k+1)A_{n-k}.
+ \end{aligned}
+\]
+More generally $L_n(x+x',y+y')=\sum_{k=0}^n
+L_k(x,y)L_{n-k}(x',y')$.
+\end{corollary}
+\begin{proof}
+Multiply the corresponding formal generating functions
+and apply the Cauchy coefficient product.
+\end{proof}
+
+These identities concern additive coefficient convolution,
+not Dirichlet convolution. In particular they do not
+imply multiplicativity of the PPZ coefficients. Already
+$A_1=C_1\ne1$; even normalizing this value would require
+additional arithmetic relations to obtain a multiplicative
+sequence.
+
+\section{Extension and future arithmetic questions}
+
+All formal Euler-coordinate formulas, weighted partition
+recurrences and two-parameter generating identities extend
+to $g_K$ by replacing $C,B,A$ with $C_K,B_K,A_K$.
+The analytic Euler representation is valid on $\mathbb D$
+under the zero-free hypothesis described above.
+Neither positivity nor the growth theorem follows
+unconditionally over arbitrary number fields:
+Chapter~\ref{ch:ppzarithmetic} demonstrated a parity
+obstruction to positivity when the signature has sufficiently
+many complex places.
+
+The chapter gives a precise link between multiplicative
+divisor sums and additive partitions. It also supplies a
+common generating-function setting for Euler's partition
+function, Ramanujan's tau function and PPZ coefficients.
+The classical modular identities are used at their classical
+specializations only. Investigating other integral
+specializations and possible modularity requires separate
+criteria. The next chapter will address a different
+Ramanujan construction, the Ramanujan sums, and use them
+to study arithmetic correlations of the PPZ coefficient
+sequences. The issue of priority for the PPZ-specific
+identities and logarithmic growth law remains to be checked
+against the literature on weighted partitions.

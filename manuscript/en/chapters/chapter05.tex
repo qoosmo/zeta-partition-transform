@@ -1,0 +1,778 @@
+\chapter{The PPZ transform and universal coefficient polynomials}
+\label{ch:ppz}
+
+We begin the research extension by describing the changed status
+of the Riemann hypothesis in December 2026. We then construct a
+transform of normalized holomorphic functions by power substitutions,
+determine its Taylor and logarithmic coefficients and derive
+explicit formulas in terms of the Stieltjes constants of the
+Riemann and Dedekind zeta functions. None of the coefficient
+identities in this chapter requires the recent theorems on zeros.
+
+\section{The new context of the Riemann hypothesis}
+
+At the time of the original Master 2 work in 2014, the assertion
+in Definition~\ref{def:grh} was a conjecture. The research
+literature of December 2026 records a different situation.
+We distinguish classical RH for $K=\mathbb Q$, its generalization
+to primitive Dirichlet characters, and the extension to arbitrary
+number fields. A Dirichlet character modulo $q$ is a character
+of $(\mathbb Z/q\mathbb Z)^\times$ extended by zero on integers
+not coprime to $q$; it is primitive if it is not induced
+from a character of a proper divisor of $q$.
+
+On 20 November 2026 Levent Alp\"oge announced, in collaboration
+with Anthropic's Claude, a formal proof of RH and of the
+Dirichlet-character generalization. Rubinstein's verification
+report \cite{rubinstein2026} records successful compilation,
+an audit of the axioms, kernel replay and independent kernel
+checking of the announced theorems. A shortened formal
+development followed on 25 November. The Clay Mathematics
+Institute acknowledged the developments in its statement of
+4 December \cite{clay2026}; the task of explaining and
+assessing the proof mathematically is distinct from machine checking.
+
+\begin{theorem}[Riemann hypothesis; Alp\"oge--Claude, 2026]
+\label{thm:rhmodern}
+Every nontrivial zero $\rho$ of $\zeta$ satisfies $\Re\rho=1/2$.
+\end{theorem}
+\begin{proof}[Reference for the proof]
+See the formal proof, verification reports and expository
+references collected in \cite{rubinstein2026,clay2026}.
+We invoke this as an external theorem rather than reproduce
+its formal development.
+\end{proof}
+
+A separate development by OpenAI, dated 11 December and released
+on 12 December 2026, gives an extension to number fields.
+The accompanying preprint and scope documentation
+\cite{dedekind2026} must be distinguished from the public
+comparator challenge files: the latter state proof
+obligations and deliberately leave placeholders to be filled
+by the solution modules. A comparator alone is not a proof.
+Rubinstein's report \cite{rubinsteinERH} and Sutherland's
+MIT verification report \cite{sutherlandERH} document successful
+independent checks of the solution development; Sutherland
+identifies the source revision, Lean and Mathlib versions,
+the checked statements and the audit outcome.
+
+\begin{theorem}[Extended Riemann hypothesis; OpenAI, 2026]
+\label{thm:erhmodern}
+For every number field $K$, if $\rho\in\mathbb C$ satisfies
+$0<\Re\rho<1$ and $\zeta_K(\rho)=0$, then $\Re\rho=1/2$.
+\end{theorem}
+\begin{proof}[Reference for the proof]
+See the preprint \cite{dedekind2026} and its accompanying
+Lean development, with independent verification reports
+\cite{rubinsteinERH,sutherlandERH}. The checked formulation
+specifies the Dedekind zeta function by holomorphy off $s=1$
+and agreement with the Dirichlet series for $\Re s>1$.
+Uniqueness of analytic continuation identifies it with
+the function of Theorem~\ref{thm:dedekindglobal}.
+\end{proof}
+
+\begin{remark}[Scope of the references]
+The historical names are retained, but the two statements
+are cited here as external theorems on the basis of
+the released formal developments and independent reports.
+We have not replayed those developments ourselves.
+Their broader implications for other families of
+$L$-functions, the exposition of the new proofs, and
+the institutional prize process remain separate matters.
+No PPZ result is attributed to those proofs. A statement
+proved without RH will continue to be identified as
+independent of RH.
+\end{remark}
+
+\section{The power-substitution transform}
+\label{sec:ppztransform}
+
+Let $\mathbb D=\{z\in\mathbb C:|z|<1\}$ and let
+$\mathcal H_1(\mathbb D)$ be the set of holomorphic functions
+$f:\mathbb D\to\mathbb C$ with $f(0)=1$. Local uniform
+convergence means uniform convergence on every compact
+subset of the domain.
+
+\begin{definition}[PPZ transform]
+For $f\in\mathcal H_1(\mathbb D)$ define
+\begin{equation}\label{eq:transform}
+\mathcal T(f)(z)=\prod_{k=1}^{\infty}f(z^k),
+\end{equation}
+as the limit of the natural partial products. PPZ is
+the working name for this power-substitution product
+applied to zeta functions. The indices are positive
+integers, not prime ideals. It differs from an Euler
+product and from products of shifted or dilated arguments.
+\end{definition}
+
+\begin{theorem}[Analytic definition and zeros]
+\label{thm:transform}
+For every $f\in\mathcal H_1(\mathbb D)$ the product
+\eqref{eq:transform} converges locally uniformly to
+$F\in\mathcal H_1(\mathbb D)$. For $z_0\in\mathbb D\setminus\{0\}$,
+\begin{equation}\label{eq:transformzeros}
+ \operatorname{ord}_{z_0}F
+      =\sum_{k\geq1}\operatorname{ord}_{z_0^k}f,
+\end{equation}
+where only finitely many terms are nonzero.
+In particular $F$ is zero-free on $\mathbb D$ if and
+only if $f$ is zero-free there.
+\end{theorem}
+\begin{proof}
+Fix $0<a<1$. Since $f(0)=1$, the function $(f(w)-1)/w$
+extends holomorphically to zero and is bounded by some
+$M_a$ on $|w|\le a$. Thus
+$|f(z^k)-1|\le M_a a^k$ for $|z|\le a$.
+The partial products are uniformly bounded by
+$\exp(M_a a/(1-a))$. The difference between the product
+through $N$ and through $M<N$ is bounded by that same
+constant times $\exp(\sum_{k>M}M_a a^k)-1$, which
+tends to zero uniformly. The Weierstrass convergence
+theorem gives a holomorphic limit, with value one
+at zero.
+
+For a fixed $z_0$, choose $a$ with $|z_0|<a<1$ and
+$N$ sufficiently large that $|f(z^k)-1|\le1/2$
+on $|z|\le a$ for $k>N$. The series for
+$\log(1+u)$ at $u=f(z^k)-1$ is well-defined and bounded
+in absolute value by $2M_a a^k$ there. The tail product
+is the exponential of the locally uniformly convergent
+sum of these logarithms, hence nowhere zero for $|z|<a$.
+All zeros and multiplicities therefore come from
+the first $N$ factors. At $z_0\ne0$, the derivative
+$kz_0^{k-1}$ of $z^k$ is nonzero; composition thus
+preserves zero multiplicity, and finite multiplication
+adds the orders. A zero of $f$ is already a zero
+of the first factor, proving the converse.
+\end{proof}
+
+\begin{corollary}[A sufficient condition for a natural boundary]
+\label{cor:boundaryin}
+If $f$ has a zero in $\mathbb D$, then $\mathcal T(f)$
+has the unit circle as a natural boundary: it admits
+no meromorphic continuation across any arc of that circle.
+\end{corollary}
+\begin{proof}
+If $f(w)=0$ with $w\in\mathbb D$, then $w\ne0$.
+Every $k$-th root of $w$ is a zero of $F$ by
+\eqref{eq:transformzeros}. Their moduli tend to one
+and their arguments are equally spaced, so every boundary
+point is approached by zeros. A meromorphic extension
+at such a point cannot have a pole, which has a
+punctured neighborhood without zeros. If it is
+holomorphic there, the identity theorem forces it to
+vanish identically near that point and hence forces
+$F$ to vanish identically on $\mathbb D$, contrary to
+$F(0)=1$. The condition is sufficient, not necessary.
+\end{proof}
+
+\begin{definition}[Zeta kernels and their PPZ functions]
+\label{def:ppzkernel}
+For a number field $K$, write $r=r_1+r_2-1$ and put
+\[
+g_K(z)=-\frac{w_K}{h_KR_K}\frac{\zeta_K(z)}{z^r},
+\qquad g_K(0)=1.
+\]
+The assigned value follows from Theorem~\ref{thm:classzero}.
+Define $F_K=\mathcal T(g_K)$. For $K=\mathbb Q$ write
+$g(z)=-2\zeta(z)$ and $F=\mathcal T(g)$.
+\end{definition}
+
+\begin{remark}
+The normalization is essential. For example
+$\prod_{k=1}^N\zeta(z^k)$ equals $(-1/2)^N$ times
+the normalized rational partial product, so tends locally
+uniformly to zero. For positive unit rank, normalization
+also removes the zero at the origin. No assumption
+about other Dedekind zeta zeros inside the disk is
+needed to define $F_K$.
+\end{remark}
+
+\section{Formal power series and the coefficient dictionary}
+
+For a commutative unital ring $R$, let $R[[z]]$ be its
+formal power series ring with multiplication by coefficient
+convolution. Write $[z^n]f$ for the coefficient of $z^n$.
+The $z$-adic topology is the topology in which a sequence
+converges if its coefficients through any fixed degree
+eventually stabilize. If $R$ is a $\mathbb Q$-algebra,
+the formal series
+\[
+\log(1+U)=\sum_{m\geq1}(-1)^{m-1}U^m/m,
+\qquad \exp U=\sum_{m\geq0}U^m/m!
+\]
+are defined when $U\in zR[[z]]$ because each coefficient
+is a finite sum. They are mutual inverses by formal
+differentiation and comparison of constant terms.
+The identities for logarithms of products follow by
+formal logarithmic differentiation in the same way.
+
+\begin{definition}[Coefficient notation]\label{def:ppzcoeff}
+For $f=1+\sum_{n\geq1}u_nz^n$ and $F=\mathcal T(f)$, write
+\[
+F=\sum_{n\geq0}A_nz^n,\quad
+\log f=\sum_{n\geq1}C_nz^n,\quad
+\log F=\sum_{n\geq1}B_nz^n,\qquad A_0=u_0=1.
+\]
+For $f=g_K$ we write $u_{K,n},A_{K,n},C_{K,n},B_{K,n}$
+when necessary; the rational case uses the unsubscripted
+symbols. Analytically the logarithms are the branches
+vanishing at zero, defined on a sufficiently small disk.
+A global logarithm on $\mathbb D$ is asserted only
+for a zero-free function. Formally there is no such
+restriction.
+\end{definition}
+
+\begin{proposition}[Formal product and partition expression]
+\label{prop:partitioncoeff}
+For every $f\in1+zR[[z]]$ the partial products
+$\prod_{k=1}^N f(z^k)$ converge in the $z$-adic topology
+and their limit satisfies
+\begin{equation}\label{eq:Anpartition}
+ A_n=\sum_{\substack{m_1,\ldots,m_n\geq0\\
+                  \sum_{k=1}^n k m_k=n}}
+             \prod_{k=1}^n u_{m_k},\qquad n\geq1.
+\end{equation}
+For holomorphic $f$ these are the Taylor coefficients
+of the analytic transform.
+\end{proposition}
+\begin{proof}
+For $k>n$, $f(z^k)\equiv1\pmod{z^{n+1}}$, so the
+coefficient of degree $n$ is unchanged by every subsequent
+factor. Expanding the first $n$ factors yields the finite
+sum \eqref{eq:Anpartition}. In the analytic case convergence
+of the coefficients follows from Cauchy's integral formula
+on a circle strictly inside the disk and local uniform
+convergence of the products.
+\end{proof}
+
+\begin{corollary}[Triangularity and coefficient rings]
+\label{cor:coeffrings}
+For each $n\geq1$ there is an integer polynomial $T_n$
+such that $A_n=u_n+T_n(u_1,\ldots,u_{n-1})$. Consequently
+\[
+ \mathbb Z[A_1,\ldots,A_n]=\mathbb Z[u_1,\ldots,u_n]
+\]
+as subrings generated over the image of $\mathbb Z$.
+\end{corollary}
+\begin{proof}
+The tuple $(m_1,m_2,\ldots,m_n)=(n,0,\ldots,0)$
+contributes $u_n$. In every other tuple $m_1<n$ and
+$m_k\le n/k<n$ for $k\geq2$. This proves the first
+assertion; the converse relation
+$u_n=A_n-T_n(u_1,\ldots,u_{n-1})$ gives the other
+inclusion inductively.
+\end{proof}
+
+\begin{example}
+The first four coefficients are
+\[
+\begin{aligned}
+ A_1&=u_1,\\
+ A_2&=u_2+u_1,\\
+ A_3&=u_3+u_1^2+u_1,\\
+ A_4&=u_4+u_1u_2+u_1^2+u_2+u_1.
+\end{aligned}
+\]
+In the zeta case $u_{K,n}=g_K^{(n)}(0)/n!$.
+The ring identity does not assert algebraic independence
+or transcendence of any particular coefficient.
+\end{example}
+
+\begin{proposition}[Lambert series and divisor convolution]
+\label{prop:lambert}
+Over a $\mathbb Q$-algebra,
+\begin{equation}\label{eq:lambertC}
+ \log F(z)=\sum_{k\geq1}\log f(z^k)
+    =\sum_{d\geq1}C_d\frac{z^d}{1-z^d}
+\end{equation}
+formally. Hence
+\begin{equation}\label{eq:BC}
+ \boxed{B_n=\sum_{d\mid n}C_d,\qquad
+ C_n=\sum_{d\mid n}\mu(d)B_{n/d}.}
+\end{equation}
+If $\log f$ is holomorphic on a disk $|z|<a\le1$
+and vanishes at zero, the analytic identities hold
+there, with absolute and local uniform convergence.
+\end{proposition}
+\begin{proof}
+Taking formal logarithms of finite products and passing
+to each fixed coefficient gives the first equality.
+Reordering is legitimate coefficientwise because only
+$kd=n$ contributes to degree $n$. The geometric series
+in $z^d$ gives the Lambert series (a series of terms
+$C_dz^d/(1-z^d)$). Thus $B_n$ is the divisor sum.
+
+The M\"obius function satisfies $\mu(1)=1$, is zero
+if a prime square divides its argument, and equals
+$(-1)^j$ on a product of $j$ distinct primes. The
+sum $\sum_{d\mid n}\mu(d)$ equals one for $n=1$
+and zero otherwise by the binomial theorem applied
+to the distinct prime divisors of $n$.
+Substituting the first identity into the second
+and applying this divisor identity proves inversion.
+These classical Lambert and M\"obius transformations
+\cite{apostol} are reproduced to specify our conventions.
+
+For the analytic assertion choose $0<b<R_0<a$.
+Cauchy's estimate gives $|C_d|\le M R_0^{-d}$ for a
+constant $M$. Then
+\[
+ \sum_{d,k\geq1}|C_d|b^{dk}
+ \leq\frac M{1-b}\sum_{d\geq1}(b/R_0)^d<\infty.
+\]
+Local uniform convergence permits rearrangement.
+Exponentiating the sum identifies it with $F$,
+so the sum is its normalized logarithm on that disk.
+\end{proof}
+
+\begin{proposition}[Coefficient recurrences]\label{prop:coeffrec}
+For $n\geq1$,
+\begin{align}
+ n u_n&=\sum_{j=1}^n jC_j u_{n-j},\label{eq:urec}\\
+ n A_n&=\sum_{j=1}^n jB_j A_{n-j}.\label{eq:arec}
+\end{align}
+\end{proposition}
+\begin{proof}
+The formal derivative of $f=\exp(\sum C_jz^j)$
+gives $zf'=f\sum jC_jz^j$. Taking the coefficient
+of degree $n$ proves the first identity, and applying
+it to $F$ proves the second. Because $u_0=1$, the
+first relation recursively determines $C_n$ from
+$u_1,\ldots,u_n$. Equation~\eqref{eq:BC} gives $B_n$;
+the second recurrence then computes $A_n$.
+\end{proof}
+
+\section{Universal logarithmic polynomials}
+\label{sec:universalpolys}
+
+We now introduce the family linking the Laurent expansion
+at one to the Taylor expansion at zero.
+
+\begin{definition}[Universal logarithmic polynomials]
+\label{def:univpoly}
+The polynomials $P_n\in\mathbb Q[X_1,\ldots,X_n]$ are
+specified by the formal identity
+\begin{equation}\label{eq:univpoly}
+ -\log\left(1-\sum_{j\geq1}X_jz^j\right)
+       =\sum_{n\geq1}P_n(X_1,\ldots,X_n)z^n.
+\end{equation}
+The $X_j$ are independent indeterminates; specializations
+are made after establishing the polynomial identities.
+This family is a logarithmic form of the classical
+Newton--Girard polynomials (see \cite{macdonald}).
+\end{definition}
+
+\begin{theorem}[Explicit formula and recurrence]\label{thm:univpoly}
+For every $n\geq1$,
+\begin{equation}\label{eq:polyexplicit}
+ P_n=\sum_{\substack{m_1,\ldots,m_n\geq0\\ \sum j m_j=n}}
+ \frac{(M-1)!}{m_1!\cdots m_n!}X_1^{m_1}\cdots X_n^{m_n},
+ \qquad M=\sum_{j=1}^n m_j.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:polyrec}
+ \boxed{nP_n=nX_n+\sum_{j=1}^{n-1}(n-j)X_jP_{n-j}.}
+\end{equation}
+Every monomial has weighted degree $n$ for the
+assignment of weight $j$ to $X_j$. The coefficients
+are nonnegative rationals; $nP_n$ has integer
+coefficients. Also $P_n=X_n$ plus a polynomial
+in $X_1,\ldots,X_{n-1}$.
+\end{theorem}
+\begin{proof}
+Put $X(z)=\sum_{j\geq1}X_jz^j$. Expand
+$-\log(1-X(z))=\sum_{M\geq1}X(z)^M/M$ by the
+multinomial theorem at degree $n$ to obtain
+\eqref{eq:polyexplicit}. The constraint gives $M\ge1$.
+Weighted homogeneity, nonnegativity and triangularity
+follow directly. Differentiating \eqref{eq:univpoly}
+and multiplying by $1-X(z)$ gives
+\[
+(1-X(z))\sum_{n\geq1}nP_nz^{n-1}=X'(z).
+\]
+The coefficient of degree $n-1$ gives \eqref{eq:polyrec}.
+Induction proves integrality of $nP_n$ because each
+$(n-j)P_{n-j}$ on its right is integral.
+\end{proof}
+
+\begin{example}
+The polynomials through degree four are
+\[
+\begin{aligned}
+ P_1&=X_1,\\
+ P_2&=X_2+X_1^2/2,\\
+ P_3&=X_3+X_1X_2+X_1^3/3,\\
+ P_4&=X_4+X_1X_3+X_2^2/2+X_1^2X_2+X_1^4/4.
+\end{aligned}
+\]
+These multivariate families are distinct from the
+one-variable divisor and ordered factorization polynomials
+to be introduced in a later chapter.
+\end{example}
+
+\begin{corollary}[Inverse triangular change of coordinates]
+\label{cor:polyinv}
+The families $X_1,\ldots,X_n$ and $P_1,\ldots,P_n$
+generate the same polynomial algebra over $\mathbb Q$.
+The inverse polynomials are specified by
+\[
+ \sum_{j\geq1}X_jz^j
+     =1-\exp\left(-\sum_{j\geq1}P_jz^j\right).
+\]
+\end{corollary}
+\begin{proof}
+Exponentiate \eqref{eq:univpoly} formally. Extracting
+degree $j$ proves the reverse inclusion in the
+algebra generated by the first $j$ polynomials; the
+forward inclusion follows by definition.
+\end{proof}
+
+\begin{definition}[Divisor-lifted universal polynomials]
+\label{def:polylift}
+For $n\geq1$ define
+\[
+ \mathscr P_n(X_1,\ldots,X_n)=
+                \sum_{d\mid n}P_d(X_1,\ldots,X_d).
+\]
+\end{definition}
+By the proof of \eqref{eq:BC},
+$P_n=\sum_{d\mid n}\mu(d)\mathscr P_{n/d}$, with
+the appropriate initial lists of variables understood.
+Unlike $P_n$, the lifted polynomial need not be
+weighted homogeneous; its homogeneous components
+have weights dividing $n$. In particular
+$n\mathscr P_n$ has integer coefficients, since
+$dP_d$ has integer coefficients and $n/d$ is integral.
+
+\section{Stieltjes constants and the rational case}
+\label{sec:stieltjesQ}
+
+\begin{definition}[Euler--Stieltjes constants]
+The classical Stieltjes constants $\gamma_m$ are the
+Laurent coefficients in the convention
+\begin{equation}\label{eq:stieltjes}
+ \zeta(s)=\frac1{s-1}
+       +\sum_{m\geq0}\frac{(-1)^m\gamma_m}{m!}(s-1)^m.
+\end{equation}
+The expansion after subtracting the pole is entire
+by Theorem~\ref{thm:dedekindglobal} for $K=\mathbb Q$.
+The equality $\gamma_0=\gamma$ with Euler's constant
+is classical \cite{ivic,dlmf}. Put
+$x_j=\gamma_{j-1}/(j-1)!$ for $j\geq1$.
+\end{definition}
+
+The sign convention matters: direct substitution in
+\eqref{eq:stieltjes} gives
+\begin{equation}\label{eq:rationalstieltkernel}
+ -z\zeta(1-z)=1-\sum_{j\geq1}x_jz^j.
+\end{equation}
+We next extract the contribution of the elementary
+and gamma factors of the functional equation.
+
+\begin{lemma}[Normalized gamma-ratio expansions]
+\label{lem:gammaratios}
+Define
+\[
+ U_{\mathbb R}(z)=(2\pi)^z
+ \frac{\Gamma(1-z)}{\Gamma(1-z/2)\Gamma(1+z/2)},
+ \qquad
+ U_{\mathbb C}(z)=(2\pi)^{2z}\frac{\Gamma(1-z)}{\Gamma(1+z)}.
+\]
+These functions are holomorphic and nonzero on $|z|<1$,
+with value one at zero. Their normalized logarithms satisfy
+\begin{align}
+\log U_{\mathbb R}(z)
+ &= (\log(2\pi)+\gamma)z
+    +\sum_{n\geq2}\frac{\zeta(n)}n
+       \left(1-\frac{1+(-1)^n}{2^n}\right)z^n,
+ \label{eq:realratio}\\
+\log U_{\mathbb C}(z)
+ &= 2(\log(2\pi)+\gamma)z
+    +\sum_{n\geq2}\frac{\zeta(n)}n(1-(-1)^n)z^n.
+ \label{eq:complexratio}
+\end{align}
+Furthermore the gamma factors of Chapter~\ref{ch:local}
+satisfy near zero
+\begin{equation}\label{eq:ratiogammas}
+ \frac{\Gamma_{\mathbb R}(1-z)}{\Gamma_{\mathbb R}(z)}
+ =\frac z2 U_{\mathbb R}(z),\qquad
+ \frac{\Gamma_{\mathbb C}(1-z)}{\Gamma_{\mathbb C}(z)}
+ =\frac z{2\pi}U_{\mathbb C}(z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Weierstrass product in Chapter~\ref{ch:global}
+and $\Gamma(1+w)=w\Gamma(w)$ give
+\[
+ \log\Gamma(1+w)=-\gamma w+
+       \sum_{n\geq2}\frac{(-1)^n\zeta(n)}n w^n
+       \qquad(|w|<1).
+\]
+Indeed the logarithm of the product yields
+$-\gamma w+\sum_{j\geq1}(w/j-\log(1+w/j))$;
+after Taylor expansion the double sum is absolutely
+convergent on every compact subdisk, since terms start
+in degree two. Substituting $w=-z,-z/2,z/2$ gives
+\eqref{eq:realratio} and substituting $w=-z,z$ gives
+\eqref{eq:complexratio}. All branches are normalized
+at zero.
+
+The duplication formula for the Euler gamma function
+\cite{ww,dlmf} gives
+\[
+ \Gamma((1-z)/2)\Gamma(1-z/2)
+     =2^z\sqrt\pi\,\Gamma(1-z).
+\]
+Using $\Gamma(z/2)=2\Gamma(1+z/2)/z$ and
+the definition of $\Gamma_{\mathbb R}$ gives
+the first ratio in \eqref{eq:ratiogammas}.
+Similarly $\Gamma(z)=\Gamma(1+z)/z$ proves
+the second. The constants reflect the normalization
+of Chapters 2--4.
+\end{proof}
+
+\begin{theorem}[First-generation logarithmic coefficients]
+\label{thm:stieltjesQ}
+In the rational case set $K_n=[z^n]\log U_{\mathbb R}(z)$.
+Then
+\[
+ K_1=\log(2\pi)+\gamma,\qquad
+ K_n=\frac{\zeta(n)}n\left(1-\frac{1+(-1)^n}{2^n}\right)
+ \quad(n\geq2).
+\]
+The desired coefficient formulas are
+\begin{align}
+ C_n&=K_n-P_n(x_1,\ldots,x_n),\label{eq:CstieltjesQ}\\
+ B_n&=\sum_{d\mid n}K_d-\mathscr P_n(x_1,\ldots,x_n).
+ \label{eq:BstieltjesQ}
+\end{align}
+\end{theorem}
+\begin{proof}
+The functional equation \eqref{eq:dedekindfe} for
+$K=\mathbb Q$ and \eqref{eq:ratiogammas} give
+$\zeta(z)=\tfrac z2 U_{\mathbb R}(z)\zeta(1-z)$.
+Multiplying by $-2$ and substituting
+\eqref{eq:rationalstieltkernel} yields
+\[
+ -2\zeta(z)=U_{\mathbb R}(z)
+       \left(1-\sum_{j\geq1}x_jz^j\right).
+\]
+Both factors have value one at zero. Taking the
+logarithm near zero and using Definition~\ref{def:univpoly}
+gives \eqref{eq:CstieltjesQ}. The divisor sum
+\eqref{eq:BC} implies \eqref{eq:BstieltjesQ}.
+\end{proof}
+
+\begin{example}[Exact first coefficients]
+\[
+\begin{aligned}
+ C_1&=\log(2\pi),\\
+ C_2&=\pi^2/24-\gamma_1-\gamma^2/2,\\
+ C_3&=\zeta(3)/3-\gamma_2/2-\gamma\gamma_1-\gamma^3/3,\\
+ C_4&=7\zeta(4)/32-\gamma_3/6-\gamma\gamma_2/2
+       -\gamma_1^2/2-\gamma^2\gamma_1-\gamma^4/4.
+\end{aligned}
+\]
+The divisor lift gives $B_1=C_1$, $B_2=C_1+C_2$,
+$B_3=C_1+C_3$ and $B_4=C_1+C_2+C_4$.
+These are exact tests of the signs and factorials,
+not numerical approximations.
+\end{example}
+
+\section{Extension to number fields}
+\label{sec:stieltjesK}
+
+Let $D=|D_K|$, $(r_1,r_2)$ the signature of $K$,
+$d=r_1+2r_2$ its degree and $r=r_1+r_2-1$.
+
+\begin{definition}[Generalized Stieltjes constants]
+\label{def:stieltjesK}
+Set $\kappa_K=\operatorname{Res}_{s=1}\zeta_K(s)>0$.
+Define $\gamma_{K,m}$ by
+\begin{equation}\label{eq:stieltjesK}
+ \zeta_K(s)=\frac{\kappa_K}{s-1}
+    +\sum_{m\geq0}\frac{(-1)^m\gamma_{K,m}}{m!}(s-1)^m.
+\end{equation}
+These constants are not divided by the residue.
+We use the residue-normalized variables
+\[
+ x_{K,j}=\frac{\gamma_{K,j-1}}{\kappa_K(j-1)!},
+ \qquad
+ S_K(z)=-\frac{z\zeta_K(1-z)}{\kappa_K}
+       =1-\sum_{j\geq1}x_{K,j}z^j.
+\]
+\end{definition}
+The pole-subtracted Laurent series and $S_K$ are entire;
+$S_K(0)=1$. The residue is given by the analytic
+class number formula. The coefficients are real by
+conjugation of the Dirichlet series and analytic continuation.
+
+\begin{theorem}[Exact factorization of the normalized kernel]
+\label{thm:Kkernel}
+Let
+\[
+ U_K(z)=D^{-z}U_{\mathbb R}(z)^{r_1}
+                       U_{\mathbb C}(z)^{r_2}.
+\]
+Then
+\begin{equation}\label{eq:Kkernel}
+ \boxed{g_K(z)=U_K(z)S_K(z).}
+\end{equation}
+The identity holds near zero and continues meromorphically
+where the expressions are defined; both factors have
+value one at zero.
+\end{theorem}
+\begin{proof}
+Rewrite the functional equation
+of Theorem~\ref{thm:dedekindglobal} as
+\[
+ \zeta_K(z)=D^{1/2-z}
+      \frac{G_K(1-z)}{G_K(z)}\zeta_K(1-z).
+\]
+Substituting the gamma ratios \eqref{eq:ratiogammas} gives
+\[
+ \zeta_K(z)=
+ \frac{\sqrt D}{2^{r_1}(2\pi)^{r_2}}
+     z^{r+1}U_K(z)\zeta_K(1-z).
+\]
+Substitute $\zeta_K(1-z)=-\kappa_K S_K(z)/z$.
+The class number formula \eqref{eq:classone} gives
+\[
+\frac{\sqrt D\,\kappa_K}{2^{r_1}(2\pi)^{r_2}}
+ =\frac{h_KR_K}{w_K}.
+\]
+Consequently $\zeta_K(z)=-(h_KR_K/w_K)z^r U_K(z)S_K(z)$.
+Definition~\ref{def:ppzkernel} gives \eqref{eq:Kkernel};
+meromorphic continuation completes the proof.
+The crucial constant is fixed by the residue
+calculation in Part I.
+\end{proof}
+
+\begin{definition}[Archimedean and discriminant coefficients]
+Put $K_{K,n}=[z^n]\log U_K(z)$. By Lemma~\ref{lem:gammaratios},
+\begin{align}
+ K_{K,1}&=d(\log(2\pi)+\gamma)-\log D,\label{eq:KKone}\\
+ K_{K,n}&=\frac{\zeta(n)}n\left[
+ r_1\left(1-\frac{1+(-1)^n}{2^n}\right)+r_2(1-(-1)^n)
+ \right],\quad n\geq2.\label{eq:KKrest}
+\end{align}
+The values on the right are ordinary Riemann zeta
+values, not Dedekind zeta values.
+\end{definition}
+
+\begin{theorem}[Universal coefficient formulas for all number fields]
+\label{thm:stieltjesK}
+For every $n\geq1$ and every number field $K$,
+\begin{align}
+ C_{K,n}&=K_{K,n}-P_n(x_{K,1},\ldots,x_{K,n}),
+ \label{eq:CstieltjesK}\\
+ B_{K,n}&=\sum_{d'\mid n}K_{K,d'}
+              -\mathscr P_n(x_{K,1},\ldots,x_{K,n}).
+ \label{eq:BstieltjesK}
+\end{align}
+The polynomial family is independent of the field.
+Its specialization depends on the field through the
+signature, discriminant and normalized Laurent coefficients.
+\end{theorem}
+\begin{proof}
+Near zero the logarithms of $g_K,U_K,S_K$ are holomorphic
+and have constant term zero. By \eqref{eq:Kkernel},
+$\log g_K=\log U_K+\log S_K$. Definition~\ref{def:univpoly}
+gives $[z^n]\log S_K=-P_n(x_{K,1},\ldots,x_{K,n})$.
+This proves \eqref{eq:CstieltjesK}.
+Proposition~\ref{prop:lambert} gives \eqref{eq:BstieltjesK}.
+The argument is local at zero, so it does not assume
+absence of zeros of $g_K$ in the unit disk.
+\end{proof}
+
+\begin{corollary}[The first generalized coefficients]
+\label{cor:Kfirst}
+With the conventions of Definition~\ref{def:ppzcoeff},
+\begin{align*}
+ C_{K,1}&=d(\log(2\pi)+\gamma)-\log D
+                   -\gamma_{K,0}/\kappa_K,\\
+ C_{K,2}&=r_1\zeta(2)/4-\gamma_{K,1}/\kappa_K
+                   -\gamma_{K,0}^2/(2\kappa_K^2).
+\end{align*}
+Moreover $B_{K,1}=C_{K,1}$ and $B_{K,2}=C_{K,1}+C_{K,2}$.
+\end{corollary}
+\begin{proof}
+Substitute $P_1=X_1$, $P_2=X_2+X_1^2/2$ and
+\eqref{eq:KKone}--\eqref{eq:KKrest}. The complex gamma
+ratio contributes zero in even degree because it is
+a quotient of reflected factors.
+\end{proof}
+
+\begin{example}[Comparison of signatures]
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$K$ & $(r_1,r_2)$ & $K_{K,1}$ & $K_{K,2}$\\
+\midrule
+$\mathbb Q$ & $(1,0)$ & $L$ & $\zeta(2)/4$\\
+$\mathbb Q(i)$ & $(0,1)$ & $2L-\log 4$ & $0$\\
+$\mathbb Q(\sqrt5)$ & $(2,0)$ & $2L-\log 5$ & $\zeta(2)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $L=\log(2\pi)+\gamma$. These are coefficients
+of $\log U_K$, not the full logarithmic coefficients:
+the Stieltjes-polynomial terms still need to be
+subtracted. Signatures and discriminants are those
+of Chapter 1. This distinction already explains
+why rational positivity estimates do not extend
+automatically to arbitrary fields.
+\end{example}
+
+\begin{corollary}[Triangular recovery of Laurent constants]
+\label{cor:stieltjesrecover}
+For fixed $K$, given the constants $K_{K,j}$,
+the first $n$ coefficients $B_{K,1},\ldots,B_{K,n}$
+determine $x_{K,1},\ldots,x_{K,n}$ by polynomial
+formulas with rational coefficients in these data,
+and conversely.
+\end{corollary}
+\begin{proof}
+First apply M\"obius inversion to recover $C_{K,j}$,
+then compute $P_j(x_{K,1},\ldots,x_{K,j})=K_{K,j}-C_{K,j}$.
+Corollary~\ref{cor:polyinv} recovers the variables.
+The converse is \eqref{eq:BstieltjesK}. This is an
+exact algebraic relation, not a claim about the bit
+complexity or numerical conditioning of evaluating constants.
+\end{proof}
+
+\section{Conclusion and organization of the research extension}
+
+The PPZ product is now constructed analytically and
+formally, and its three coefficient sequences are
+related by finite algebraic identities. The universal
+logarithmic polynomials and their divisor lifts give
+a uniform connection between the expansions at
+zero and one for every number field. The proofs of
+these results do not use Theorems~\ref{thm:rhmodern}
+or~\ref{thm:erhmodern}.
+
+The subsequent chapters will study the iteration of
+the transform and associated Dirichlet series;
+divisor and ordered factorization polynomials; the
+arithmetic of the coefficients, including primality and
+the accuracy requirements of semiprime recovery;
+integer partitions, modular forms and Ramanujan sums;
+singularities, coefficient asymptotics and spectral
+reconstruction of zeros. Extensions concerning orders
+of vanishing and analytic ranks will be distinguished
+from conjectures on algebraic ranks. We shall
+first examine the rational field, and investigate
+at each stage which results generalize to arbitrary
+$K$ and which require additional hypotheses.
+
+The formal logarithmic, Lambert and Newton identities
+used here belong to classical mathematics. Their
+particular combinations for the PPZ kernel and
+consequences for number fields are the object of
+study, not claims of priority. Later chapters will
+compare the results with existing literature and
+distinguish proofs, computational evidence, and
+open directions. No claim of a new proof of the
+Riemann hypothesis is made by this manuscript.
