@@ -21,3 +21,10 @@ reproducible Rust/PARI-GP checks of PPZ recurrences, prime criteria, ideal count
 residue degrees and finite-support arithmetic correlations. See
 [computation/README.md](computation/README.md) for commands and recorded results.
 Numerical checks are not substitutes for proofs.
+
+## Lean formalization
+
+The [Lean companion](lean/README.md) uses a pinned Lean 4 and Mathlib
+toolchain. The first Chapter 1 milestone comprises 37 kernel-checked
+theorems (no admitted proofs); [coverage and remaining obligations](lean/CHAPTER01_STATUS.md)
+distinguish verified statements from open formalization work.

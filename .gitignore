@@ -6,3 +6,8 @@
 *.toc
 *.synctex.gz
 target/
+
+# Lean build artifacts
+lean/.lake/
+*.olean
+*.ilean
